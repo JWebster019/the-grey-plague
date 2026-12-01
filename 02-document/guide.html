@@ -51,6 +51,7 @@ figcaption{color:var(--muted);font-size:.88rem;margin-top:.4rem}
 .check{display:inline-flex;align-items:center;gap:.5rem;margin-top:.6rem;font-size:.9rem;color:var(--muted);cursor:pointer}
 .check input{width:1.1rem;height:1.1rem;accent-color:var(--live)}
 .btn{display:inline-block;background:var(--gold);color:#1d1606;font-weight:800;text-decoration:none;border:0;border-radius:6px;padding:.55rem 1rem;margin:.3rem .4rem .3rem 0}
+.btn[aria-disabled=true]{opacity:.5;pointer-events:none}
 .btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
 code,kbd{font-family:ui-monospace,Consolas,monospace;background:var(--stone-3);border:1px solid var(--edge);border-radius:5px;padding:.05rem .4rem;font-size:.9em;color:var(--parch)}
 kbd{border-color:var(--gold);color:var(--gold);font-weight:700}
@@ -68,21 +69,22 @@ td:last-child{text-align:right;white-space:nowrap}
 footer{padding:2.5rem 0 3.5rem;color:var(--muted);font-size:.88rem;border-top:1px solid var(--edge);margin-top:3rem}
 @media (max-width:640px){.need{grid-template-columns:1fr}ol.steps>li{padding-left:1.1rem;padding-top:3.6rem}ol.steps>li::before{top:1rem}}
 @media (prefers-reduced-motion:reduce){.bar div{transition:none}}
-@media print{.progress,.check,.btn.ghost{display:none!important}body{background:#fff;color:#111}.card,ol.steps>li,details{background:#fff;border-color:#999}h1,h2,h3{color:#111}figure.missing{display:none}}
+@media print{.progress,.check,.btn[aria-disabled=true]{opacity:.5;pointer-events:none}
+.btn.ghost{display:none!important}body{background:#fff;color:#111}.card,ol.steps>li,details{background:#fff;border-color:#999}h1,h2,h3{color:#111}figure.missing{display:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <div class="kicker">Getting started · for new players</div>
-  <h1>From nothing installed to choosing your class</h1>
-  <p class="lead">This guide takes you from a computer without the game to standing in Brindle with your class picked and Lumina answering your questions. It takes about 10–15 minutes, most of it waiting for CurseForge to download.</p>
+  <h1>Join The Grey Plague</h1>
+  <p class="lead">This guide takes you from a computer with plain Minecraft to standing in Brindle with your class picked and Lumina answering your questions. It takes about 10–15 minutes, most of it waiting for CurseForge to download.</p>
   <nav class="toc" aria-label="On this page">
-    <a href="#before">Before you start</a><a href="#steps">Install and play</a><a href="#keys">Keys</a><a href="#trouble">Troubleshooting</a><a href="#files">Files</a>
+    <a href="#before">Before you start</a><a href="#steps">Install and play</a><a href="#keys">Keys</a><a href="#trouble">Troubleshooting</a><a href="#mods">Mod list</a><a href="#files">Backup install</a>
   </nav>
 </div></header>
 
 <div class="progress" aria-hidden="false"><div class="wrap">
-  <span id="prog-label" role="status" aria-live="polite">0 of 8 steps done</span>
+  <span id="prog-label" role="status" aria-live="polite">0 of 9 steps done</span>
   <div class="bar" aria-hidden="true"><div id="prog-bar"></div></div>
 </div></div>
 
@@ -91,8 +93,8 @@ footer{padding:2.5rem 0 3.5rem;color:var(--muted);font-size:.88rem;border-top:1p
 <section id="before">
   <h2>Before you start</h2>
   <div class="need">
-    <div class="card"><b>Minecraft: Java Edition</b>A paid Microsoft account. Bedrock, consoles and phones won't work.</div>
-    <div class="card"><b>The CurseForge app</b>Free from <a href="https://www.curseforge.com/download/app">curseforge.com</a>. It installs Minecraft 1.21.1 and NeoForge for you.</div>
+    <div class="card"><b>A Minecraft account</b>This guide assumes you already own Minecraft: Java Edition. Bedrock, consoles and phones won't work.</div>
+    <div class="card"><b>A Windows or Mac computer</b>Any computer that runs Minecraft Java runs this pack. Shaders are optional and off by default.</div>
     <div class="card"><b>A spot on the whitelist</b>Send Jack or Lauren your exact Minecraft username. You can't join until they add you.</div>
   </div>
   <p class="small">Who this is for: anyone joining our server for the first time. You don't need to know anything about mods.</p>
@@ -103,23 +105,32 @@ footer{padding:2.5rem 0 3.5rem;color:var(--muted);font-size:.88rem;border-top:1p
   <ol class="steps" id="step-list">
 
     <li id="s1">
-      <h3>Download the modpack</h3>
-      <div class="do">One zip holds every mod setting and our three own mods.</div>
-      <a class="btn" href="../downloads/The-Grey-Plague-1.0.zip" download>Download The Grey Plague 1.0 (.zip, 308 KB)</a>
-      <div class="expect"><b>You should see:</b> <code>The-Grey-Plague-1.0.zip</code> in your Downloads folder. Leave it zipped.</div>
+      <h3>Get CurseForge</h3>
+      <div class="do"><b>What it is:</b> CurseForge is a free app that installs Minecraft mods and modpacks for you. A modpack is a bundle of mods set to exact versions, so everyone on the server runs the same game. CurseForge downloads every mod, the right Minecraft version and the mod loader in one click.</div>
+      <div class="do"><ol><li>Download it from <a href="https://www.curseforge.com/download/app">curseforge.com/download/app</a>.</li><li>Install and open it.</li><li>Pick <b>Minecraft</b> from the list of games.</li></ol></div>
+      <figure><img src="screenshots/01-curseforge-home.png" alt="The CurseForge app open on the Minecraft page"><div class="slot">Screenshot 1 · CurseForge open on the Minecraft page</div><figcaption>CurseForge's Minecraft page, where your modpacks will live.</figcaption></figure>
+      <div class="expect"><b>You should see:</b> CurseForge's Minecraft page with a <b>My Modpacks</b> tab.</div>
     </li>
 
     <li id="s2">
-      <h3>Import it into CurseForge</h3>
-      <div class="do"><ol><li>Open CurseForge and pick <b>Minecraft</b>.</li><li>Click <b>Create Custom Profile</b>, then the small <b>Import</b> link.</li><li>Choose the zip you downloaded.</li></ol></div>
-      <figure><img src="screenshots/01-curseforge-import.png" alt="CurseForge's Create Custom Profile window with the Import link"><div class="slot">Screenshot 1 · CurseForge "Create Custom Profile" window, Import link circled</div><figcaption>Import sits under the profile name box, not on the main screen.</figcaption></figure>
-      <div class="expect"><b>You should see:</b> CurseForge downloading 28 mods and NeoForge, then a profile called <b>The Grey Plague</b> with a Play button.</div>
+      <h3>Install The Grey Plague modpack</h3>
+      <div class="do">Open the modpack link and install it into CurseForge.</div>
+      <a class="btn" href="#" id="pack-link" aria-disabled="true">The Grey Plague on CurseForge (link coming)</a>
+      <div class="do small">It installs Minecraft 1.21.1, NeoForge and the 28 mods listed under <a href="#mods">What gets installed</a>.</div>
+      <figure><img src="screenshots/02-profile-ready.png" alt="The Grey Plague profile in CurseForge with its Play button"><div class="slot">Screenshot 2 · The Grey Plague profile in My Modpacks, ready to play</div><figcaption>When the download finishes, the profile shows a Play button.</figcaption></figure>
+      <div class="expect"><b>You should see:</b> a profile called <b>The Grey Plague</b> under My Modpacks with a Play button.</div>
+    </li>
+
+    <li id="s2b">
+      <h3>Add our three custom mods</h3>
+      <div class="do">Three mods we made ourselves aren't on CurseForge, so you add them by hand. See <a href="#custom-jars">Our custom mods</a> at the end of this section.</div>
+      <div class="expect"><b>You should see:</b> three <code>.jar</code> files in the profile's <code>mods</code> folder next to the others.</div>
     </li>
 
     <li id="s3">
       <h3>Launch the game</h3>
-      <div class="do">Click <b>Play</b> on The Grey Plague profile. The first launch is slow.</div>
-      <figure><img src="screenshots/02-main-menu.png" alt="Minecraft main menu showing NeoForge and the loaded mods count"><div class="slot">Screenshot 2 · Minecraft main menu with NeoForge in the corner</div><figcaption>The bottom-left corner names NeoForge and the number of loaded mods.</figcaption></figure>
+      <div class="do">Click <b>Play</b> on The Grey Plague profile. The first launch is slow. Sign in with your Minecraft account if the launcher asks.</div>
+      <figure><img src="screenshots/03-main-menu.png" alt="Minecraft main menu showing NeoForge and the loaded mods count"><div class="slot">Screenshot 3 · Minecraft main menu with NeoForge in the corner</div><figcaption>The bottom-left corner names NeoForge and the number of loaded mods.</figcaption></figure>
       <div class="expect"><b>You should see:</b> the Minecraft main menu with no red error screen.</div>
     </li>
 
@@ -127,40 +138,60 @@ footer{padding:2.5rem 0 3.5rem;color:var(--muted);font-size:.88rem;border-top:1p
       <h3>Add the server</h3>
       <div class="do">Choose <b>Multiplayer → Add Server</b>, give it any name, and paste this address:</div>
       <div class="addr"><code id="addr">chords-myself.tun.ply.gg</code><button type="button" class="btn ghost" id="copy">Copy address</button><span class="small" id="copied" hidden>Copied</span></div>
-      <figure><img src="screenshots/03-server-list.png" alt="Multiplayer server list with The Grey Plague server and its ping bars"><div class="slot">Screenshot 3 · Multiplayer list showing the server with green ping bars</div><figcaption>Green bars mean the server is up.</figcaption></figure>
+      <figure><img src="screenshots/04-server-list.png" alt="Multiplayer server list with The Grey Plague server and its ping bars"><div class="slot">Screenshot 4 · Multiplayer list showing the server with green ping bars</div><figcaption>Green bars mean the server is up.</figcaption></figure>
       <div class="expect"><b>You should see:</b> the server in your list with green bars. A red X means it's off; see Troubleshooting.</div>
     </li>
 
     <li id="s5">
       <h3>Join, and say Yes to the resource pack</h3>
       <div class="do">Double-click the server. When the game asks about the server's resource pack, choose <b>Yes</b>. It loads the story characters' skins.</div>
-      <figure><img src="screenshots/04-arrive-brindle.png" alt="Player standing in the village of Brindle after joining"><div class="slot">Screenshot 4 · First view of Brindle after joining</div><figcaption>Brindle, where everyone starts.</figcaption></figure>
+      <figure><img src="screenshots/05-arrive-brindle.png" alt="Player standing in the village of Brindle after joining"><div class="slot">Screenshot 5 · First view of Brindle after joining</div><figcaption>Brindle, where everyone starts.</figcaption></figure>
       <div class="expect"><b>You should see:</b> you standing in the village of Brindle.</div>
     </li>
 
     <li id="s6">
       <h3>Talk to Herald Tobin</h3>
       <div class="do">Open the <b>Quest Book</b> (the book button in your inventory screen) to see your first quest. Then find Herald Tobin and right-click him.</div>
-      <figure><img src="screenshots/05-tobin-dialogue.png" alt="Herald Tobin's dialogue window"><div class="slot">Screenshot 5 · Herald Tobin's dialogue window</div><figcaption>Every story character talks through a window like this.</figcaption></figure>
+      <figure><img src="screenshots/06-tobin-dialogue.png" alt="Herald Tobin's dialogue window"><div class="slot">Screenshot 6 · Herald Tobin's dialogue window</div><figcaption>Every story character talks through a window like this.</figcaption></figure>
       <div class="expect"><b>You should see:</b> Tobin's dialogue, and your first quest, <b>Answer the Summons</b>, completes.</div>
     </li>
 
     <li id="s7">
       <h3>Choose your class</h3>
       <div class="do">Press <kbd>K</kbd>. Pick one of the 8 classes and unlock it. <b>This choice is final</b>, so read each one first.</div>
-      <figure><img src="screenshots/06-class-picker.png" alt="Class picker screen with the eight classes"><div class="slot">Screenshot 6 · Class picker with the 8 classes</div><figcaption>Hover a class to see what it changes.</figcaption></figure>
+      <figure><img src="screenshots/07-class-picker.png" alt="Class picker screen with the eight classes"><div class="slot">Screenshot 7 · Class picker with the 8 classes</div><figcaption>Hover a class to see what it changes.</figcaption></figure>
       <div class="expect"><b>You should see:</b> your starter gear in your inventory and your class's skill tree on <kbd>K</kbd> from now on. Spellcasters: hold <kbd>R</kbd> for the ability wheel and press <kbd>Q</kbd> to cast.</div>
     </li>
 
     <li id="s8">
       <h3>Ask Lumina for help</h3>
       <div class="do">Press <kbd>G</kbd> to open Lumina's journal and type a question, such as "Where do I go next?"</div>
-      <figure><img src="screenshots/07-lumina.png" alt="Lumina's journal with a question and her answer"><div class="slot">Screenshot 7 · Lumina's journal with a question and answer</div><figcaption>Lumina knows your class, quests and gear.</figcaption></figure>
+      <figure><img src="screenshots/08-lumina.png" alt="Lumina's journal with a question and her answer"><div class="slot">Screenshot 8 · Lumina's journal with a question and answer</div><figcaption>Lumina knows your class, quests and gear.</figcaption></figure>
       <div class="expect"><b>You should see:</b> an answer within a few seconds.</div>
       <div class="tip">Lumina runs on a small AI model, so she can be wrong. If she and the Quest Book disagree, trust the Quest Book.</div>
     </li>
   </ol>
   <p>That's it. Keep following the Quest Book. Tonight, the plague comes to Brindle.</p>
+
+  <h3 id="mods" style="margin-top:2rem">What gets installed</h3>
+  <p class="small">Minecraft Java <b>1.21.1</b> with <b>NeoForge 21.1.259</b>, plus these 28 mods from CurseForge. Don't update them inside CurseForge: the server expects these exact versions.</p>
+  <details open><summary>Story, quests and characters</summary><p>FTB Quests (the Quest Book) · FTB Library · FTB Teams · Easy NPC, with Easy NPC: Core and Easy NPC: Config UI (talking characters)</p></details>
+  <details><summary>Classes and magic</summary><p>Pufferfish's Skills (class picker and skill trees) · Pufferfish's Attributes (extra stats) · Iron's Spells 'n Spellbooks (spells and mana) · Iron's Lib · Curios API (accessory slots) · GeckoLib · playerAnimator</p></details>
+  <details><summary>Money and travel</summary><p>Lightman's Currency (coins, wallet, shops) · Waystones (fast travel) · Balm</p></details>
+  <details><summary>Map and helpers</summary><p>JourneyMap (map and waypoints) · JourneyMap Integration (waystones on the map) · Just Enough Items (item lookup) · Jade (shows what you're looking at) · AppleSkin (food info) · Mouse Tweaks · Controlling (search your keybinds) · Searchables · Architectury API</p></details>
+  <details><summary>Performance and looks (optional to use)</summary><p>Sodium (faster rendering) · Iris Shaders · Complementary Shaders - Unbound (shader pack, off by default)</p></details>
+
+  <div class="card" id="custom-jars" style="margin-top:1.2rem;border-left:4px solid var(--gold)">
+    <h3>Note: our custom mods (.jar files from GitHub)</h3>
+    <p>We built three small mods for this game. They aren't on CurseForge, so download them from this project's GitHub repository:</p>
+    <table>
+      <tr><td><b>rpg_assets 1.0.0</b><br><span class="small">Story character skins and quest art</span></td><td><a href="../downloads/rpg_assets-1.0.0.jar" download>.jar · 71 KB</a></td></tr>
+      <tr><td><b>rpg_guide 0.2.0</b><br><span class="small">Lumina, the AI companion journal (G)</span></td><td><a href="../downloads/rpg_guide-0.2.0.jar" download>.jar · 113 KB</a></td></tr>
+      <tr><td><b>rpg_keys 1.0.0</b><br><span class="small">Sets the key layout so nothing clashes</span></td><td><a href="../downloads/rpg_keys-1.0.0.jar" download>.jar · 4 KB</a></td></tr>
+    </table>
+    <p><b>To add them:</b> in CurseForge, right-click The Grey Plague profile, choose <b>Open Folder</b>, open the <code>mods</code> folder, and drop the three files in. Your browser may warn that a .jar "can harm your computer". These are ours, so choose Keep.</p>
+    <p class="small">Source code for all three is in the game's repository, <a href="https://github.com/JWebster019/RPG-Minecraft">JWebster019/RPG-Minecraft</a>.</p>
+  </div>
 </section>
 
 <section id="keys">
@@ -189,14 +220,9 @@ footer{padding:2.5rem 0 3.5rem;color:var(--muted);font-size:.88rem;border-top:1p
 </section>
 
 <section id="files">
-  <h2>Files</h2>
-  <p class="small">Our own mods are already inside the modpack. Download them separately only to update a profile you set up before: right-click the profile, choose <b>Open Folder</b>, then drop the jars into <code>mods</code>. Your browser may warn about .jar files; these are ours.</p>
-  <table>
-    <tr><td><b>The Grey Plague 1.0</b><br><span class="small">Modpack for CurseForge import</span></td><td><a href="../downloads/The-Grey-Plague-1.0.zip" download>.zip · 308 KB</a></td></tr>
-    <tr><td><b>rpg_guide 0.2.0</b><br><span class="small">Lumina's journal</span></td><td><a href="../downloads/rpg_guide-0.2.0.jar" download>.jar · 113 KB</a></td></tr>
-    <tr><td><b>rpg_assets 1.0.0</b><br><span class="small">Story character skins and quest art</span></td><td><a href="../downloads/rpg_assets-1.0.0.jar" download>.jar · 71 KB</a></td></tr>
-    <tr><td><b>rpg_keys 1.0.0</b><br><span class="small">Sets the key layout</span></td><td><a href="../downloads/rpg_keys-1.0.0.jar" download>.jar · 4 KB</a></td></tr>
-  </table>
+  <h2>Backup install</h2>
+  <p class="small">If the CurseForge link doesn't work, download the modpack as a zip instead. In CurseForge, click <b>Create Custom Profile</b>, then the <b>Import</b> link, and choose the zip. This zip already includes our three custom mods.</p>
+  <a class="btn ghost" href="../downloads/The-Grey-Plague-1.0.zip" download>The Grey Plague 1.0 (.zip · 308 KB)</a>
 </section>
 
 </main>

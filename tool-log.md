@@ -1,6 +1,36 @@
 # Tool log
 
-At least three tools investigated, at least two used successfully.
+Everyone and everything that built The Grey Plague, what each was used for, and what we had to correct. The handout asks for at least three tools investigated and at least two used successfully. Below, Claude and Ollama/Qwen3 were used; Llama 3.2 and Qwen3 (thinking build) were investigated and rejected.
+
+## Builders
+
+| Who | Role |
+|---|---|
+| **Jack** | Game systems, server, mods, testing, final decisions. Directed every AI session and approved each change before it went on the server. |
+| **Lauren** | Story and dialogue: the Nov 11 story handoff (41 story decisions and every character's lines), world and sign translation work, playtesting. |
+
+## AI tools
 
 | Tool and source | Version | Installed / enabled | Task and output evidence | Human correction | Usefulness |
 |---|---|---|---|---|---|
+| **Claude** (Anthropic), in Claude Code project threads with the game repo and the laptop server connected | Claude Code, web and desktop app | Project linked to the GitHub repo, Jack's desktop client folder and the laptop's server folder | Wrote and debugged the datapack, quests, NPC dialogue generator, and three custom mods (rpg_guide, rpg_travel, rpg_keys), plus this handoff. Evidence: 123 commits and PRs #1–#16 in [RPG-Minecraft](https://github.com/JWebster019/RPG-Minecraft), and [the changelog](04-prove/changelog.md). | Mostly iteration rather than rewrites. Quest exceptions were reworked so tasks complete automatically instead of needing checkmarks to click. Lumina's journal screen took several rounds to become intuitive. | High. Built almost all of the game logic. |
+| **Ollama + Qwen3 4B Instruct** (Lumina's brain) | Ollama 0.40.15, model `qwen3:4b-instruct` | Installed with winget on the server laptop (RTX 3050, 4 GB) and called by our rpg_guide mod | Answers player questions in Lumina's journal (G). Measured about 1.5 s warm, 8 s cold, 38 tokens/s. | It guessed keybinds even when told not to, so code now drops guessed keys. Its answers ran long and used emoji, so they're limited in the prompt. | Medium-high. Works offline and free, but a small model can be wrong. |
+| **Llama 3.2 3B** (investigated) | `llama3.2:3b` via Ollama | Pulled and tested on the laptop | Compared against Qwen3 for Lumina. | Faster, but it invented places and names, so it was rejected and kept only as a backup. | Low for this job. |
+| **Qwen3 4B, thinking build** (investigated) | `qwen3:4b` via Ollama | Pulled and tested | Compared for Lumina. | It ignored the setting that turns off its "thinking" output, so it was too slow and verbose. Rejected. | Not usable here. |
+
+## Game platform
+
+| Piece | Version | Why we chose it |
+|---|---|---|
+| **Minecraft: Java Edition** | **1.21.1**, pinned | Mods only exist for Java Edition. 1.21.1 is a version every mod we needed supports: FTB Quests, Easy NPC, Iron's Spells, Pufferfish's Skills, Waystones and Lightman's Currency. Pinning it means every player and the server run exactly the same game. |
+| **NeoForge** | **21.1.259** | The mod loader, which is what lets Minecraft run mods at all. We needed NeoForge because our core mods (FTB Quests, Easy NPC, Iron's Spells, Pufferfish's Skills) all have NeoForge 1.21.1 builds. It's the actively maintained successor to Forge, and our own three mods are built against it. We checked every mod for a NeoForge 1.21.1 build before adding it. One we wanted, the RPG Class Selection picker, was Fabric-only, so we built classes with Pufferfish's Skills instead. *(Jack: add anything else that drove the choice.)* |
+
+## Supporting tools
+
+| Tool | Used for |
+|---|---|
+| CurseForge app | Building and sharing the modpack profile |
+| GitHub | Code, history, pull requests, and hosting the custom .jar downloads and the NPC skin pack |
+| Easy NPC config | Story characters. Getting their custom skins to download automatically took manual setup as a server resource pack that players are required to accept. |
+| playit.gg | A tunnel so friends can reach the server on Jack's laptop |
+| OBS | Gameplay recording for the showcase video |

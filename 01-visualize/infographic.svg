@@ -130,7 +130,7 @@
   <text x="88" y="1162" fill="#b9b2a2" font-size="15">CurseForge app, Java Edition</text>
   <rect x="88" y="1180" width="274" height="44" rx="5" fill="#33373d"/>
   <text x="102" y="1208" fill="#efe8d6" font-size="15" font-weight="700">"The Grey Plague" modpack</text>
-  <text x="88" y="1254" fill="#d9b25c" font-size="14" font-weight="700">includes three of our own mods</text>
+  <text x="88" y="1254" fill="#d9b25c" font-size="14" font-weight="700">+ three custom mods (GitHub)</text>
   <g font-size="14" fill="#d8d1c0">
     <text x="88" y="1282">rpg_guide · Lumina's journal (G)</text>
     <text x="88" y="1306">rpg_assets · NPC skins</text>
