@@ -1,5 +1,5 @@
 import json,subprocess,re,sys,os
-os.chdir('/home/user/the-grey-plague/03-showcase/source/audio')
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'audio'))  # run: python3 make-scratch-mix.py
 T=json.load(open('../timeline.json'));M=T['music'];L=T['length']
 ins=['-i','the-last-music-box.mp3']+sum([['-i',v['file'].split('/')[1]] for v in T['voice']],[])
 (s1,s2)=M['segments']
