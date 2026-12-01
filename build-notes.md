@@ -16,9 +16,9 @@ Player's PC ──▶ public playit.gg address ──▶ playit.gg relay ──�
 - Only Minecraft game traffic is carried. The tunnel forwards one game service and nothing else on the laptop.
 
 ### 2. Remote administration over Tailscale
-- Jack manages the server laptop through **Tailscale**, a private, encrypted network that only his own signed-in devices can join.
-- Admin access, such as file changes, restarts and updates, goes through that private network. It is never exposed to the public internet, and it's separate from the game tunnel.
-- *(Jack: confirm this matches how you use Tailscale, and add anything else it's used for.)*
+- Jack reaches the server laptop remotely through **Tailscale**, a private, encrypted network that only his own signed-in devices can join.
+- He uses it to start and stop the server, update the server and the modpack, and run backups.
+- Admin access goes only through that private network. It's never exposed to the public internet, and it's separate from the game tunnel players use.
 
 ### 3. Whitelist: only invited players
 - The server runs with a **whitelist** that is **enforced**. Even someone who has the address is turned away unless an admin has added their Minecraft username.

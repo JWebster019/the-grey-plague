@@ -193,7 +193,7 @@ footer{padding:2.5rem 0 3.5rem;color:var(--muted);font-size:.88rem}
   <p class="sub">Layers described at a high level on purpose. Details that would help someone get around them aren't published. Full notes: <a href="../build-notes.md">build-notes.md</a>.</p>
   <ul class="limits">
     <li><h3>A tunnel, not an open door</h3>Players join through a playit.gg address. It points at playit's relay, so the laptop's home IP address is never shown, and no router ports are open.</li>
-    <li><h3>Private admin access</h3>The laptop is managed over Tailscale, a private encrypted network that only the owner's devices can join. Admin access never touches the public internet.</li>
+    <li><h3>Private admin access</h3>Starting, stopping, updating and backing up the server happen over Tailscale, a private encrypted network that only the owner's devices can join. Admin access never touches the public internet.</li>
     <li><h3>Invite-only whitelist</h3>The whitelist is enforced, so having the address isn't enough. Only usernames an admin adds can join, and only real Microsoft-verified accounts.</li>
     <li><h3>Questions stay local</h3>Lumina's AI model runs on the server laptop itself, so player questions aren't sent to an outside AI service.</li>
   </ul>
