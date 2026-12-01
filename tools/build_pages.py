@@ -24,6 +24,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES = [  # path, page title, crumb
     ("01-visualize/text-summary.md", "Text summary", "Part 1 · Visualize"),
     ("03-showcase/storyboard.md", "Showcase storyboard", "Part 3 · Showcase"),
+    ("03-showcase/source/voiceover-and-music.md", "Voice-over and music", "Part 3 · Showcase"),
     ("04-prove/test-report.md", "Test report", "Part 4 · Prove"),
     ("04-prove/changelog.md", "Changelog", "Part 4 · Prove"),
     ("04-prove/changelog-update-prompt.md", "Updating the changelog", "Part 4 · Prove"),

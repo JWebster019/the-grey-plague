@@ -1,6 +1,6 @@
 # Showcase storyboard (target: 60 seconds)
 
-**Audience:** a Minecraft player deciding whether to join. **Story:** the problem, how you play, the result. Captions on screen the whole way, so it works muted. Music is optional (owned or licensed only).
+**Audience:** a Minecraft player deciding whether to join. **Story:** the problem, how you play, the result. Captions on screen the whole way, so it works muted. Narration by an ElevenLabs voice and music from Suno, both labelled as AI-generated in the credits. The script, file names and music prompts are in [the voice-over and music notes](source/voiceover-and-music.md).
 
 | # | Scene | Time | On screen | Caption | Footage to record |
 |---|---|---|---|---|---|
@@ -12,6 +12,6 @@
 
 **Motion ideas:** an animated title card, a quick zoom into the class picker, the infographic's story path drawn in as a transition between scenes 2 and 4, and a captioned end card.
 
-**Tool plan:** edit in Remotion (React video), which gives captions, transitions and the diagram reveal in code. Source goes in `source/`. The ChatGPT trailer from Nov 30 stays a separate documentary asset; this video is a new cut.
+**Tool plan:** edit in Remotion (React video), which gives captions, transitions and the diagram reveal in code. Voice lines and music are placed on each scene's start time, with the music lowered under the voice. Source goes in `source/`. The ChatGPT trailer from Nov 30 stays a separate documentary asset; this video is a new cut.
 
 **Recording checklist (tonight):** 1080p, 30 or 60 fps, MP4. Make each clip 10–60 s with 2 s of stillness at both ends, named as in the "Footage to record" column.
