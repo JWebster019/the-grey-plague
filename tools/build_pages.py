@@ -47,7 +47,9 @@ NAV = [
     ("tool-log.html", "Tool log"),
 ]
 
-FONT = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&amp;display=swap">'
+# Pixelify Sans draws 2, 3 and 5 so they look like 8, so digits come from Jersey 15 (loaded with only the digits).
+FONT = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&amp;display=swap">\n'
+        '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&amp;text=0123456789&amp;display=swap">')
 
 
 def head():
