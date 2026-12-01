@@ -54,7 +54,7 @@ def svg(icon):
         for x, ch in enumerate(row):
             if ch != '.':
                 rects.append(f'<rect x="{x}" y="{y}" width="1" height="1" fill="{PAL[ch]}"/>')
-    return ('<svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">' + ''.join(rects) + '</svg>')
+    return ('<svg width="36" height="36" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">' + ''.join(rects) + '</svg>')
 
 
 # hearts = 10 + bonus/2 ; style tags drive the filter
