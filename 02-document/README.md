@@ -10,6 +10,7 @@ Take these with **F2** during a first-time run, then rename them as below and pu
 |---|---|
 | `01-curseforge-home.png` | CurseForge open on the Minecraft page |
 | `02-profile-ready.png` | The Grey Plague profile in My Modpacks with its Play button |
+| `02b-mods-folder.png` | The profile's mods folder with the three custom jars added (Win+Shift+S) |
 | `03-main-menu.png` | Minecraft main menu with NeoForge and the mod count |
 | `04-server-list.png` | Multiplayer list with the server and green ping bars |
 | `05-arrive-brindle.png` | First view of Brindle after joining |
