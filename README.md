@@ -12,6 +12,6 @@ Open **[index.html](index.html)** to navigate everything.
 | 03 Showcase | [03-showcase/](03-showcase/) | 40 | 30 to 90 second MP4 and its source |
 | 04 Prove | [04-prove/](04-prove/) | 30 | Two tested workflows, before/after evidence, changelog |
 
-Across all parts: [tool-log.md](tool-log.md) and [reflection.md](reflection.md).
+Across all parts: [tool-log.md](tool-log.md), [reflection.md](reflection.md) and [build-notes.md](build-notes.md) (hosting, access and security layers).
 
 Game source lives in the separate RPG-Minecraft repository.

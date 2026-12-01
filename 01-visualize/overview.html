@@ -98,7 +98,7 @@ footer{padding:2.5rem 0 3.5rem;color:var(--muted);font-size:.88rem}
 <body>
 <nav aria-label="Sections"><div class="wrap">
   <a class="brand" href="#top">THE GREY PLAGUE</a>
-  <a href="#glance">At a glance</a><a href="#story">Story</a><a href="#status">What works</a><a href="#limits">Limits</a><a href="#next">Next</a><a href="#ready">Ready to join?</a>
+  <a href="#glance">At a glance</a><a href="#story">Story</a><a href="#status">What works</a><a href="#security">Security</a><a href="#limits">Limits</a><a href="#next">Next</a><a href="#ready">Ready to join?</a>
 </div></nav>
 
 <header id="top"><div class="wrap">
@@ -184,6 +184,18 @@ footer{padding:2.5rem 0 3.5rem;color:var(--muted);font-size:.88rem}
     <li class="feature" data-status="plan"><span class="tag">Planned</span><h3>The Queen's throne room</h3><p>The Queen currently stands at a temporary spot for the final audience.</p><div class="src">Source: Reveal notes, Nov 29</div></li>
     <li class="feature" data-status="plan"><span class="tag">Planned</span><h3>Custom resource pack and music</h3><p>A custom look for the pack and original music. Not started.</p><div class="src">Source: mod log; pitch</div></li>
     <li class="feature" data-status="plan"><span class="tag">Planned</span><h3>Automatic world backups</h3><p>Backups are made by hand before each change; an automatic mod is still being chosen.</p><div class="src">Source: mod log, Nov 10</div></li>
+  </ul>
+</div></section>
+
+<!-- SECURITY -->
+<section id="security"><div class="wrap">
+  <h2>How the server is protected</h2>
+  <p class="sub">Layers described at a high level on purpose. Details that would help someone get around them aren't published. Full notes: <a href="../build-notes.md">build-notes.md</a>.</p>
+  <ul class="limits">
+    <li><h3>A tunnel, not an open door</h3>Players join through a playit.gg address. It points at playit's relay, so the laptop's home IP address is never shown, and no router ports are open.</li>
+    <li><h3>Private admin access</h3>The laptop is managed over Tailscale, a private encrypted network that only the owner's devices can join. Admin access never touches the public internet.</li>
+    <li><h3>Invite-only whitelist</h3>The whitelist is enforced, so having the address isn't enough. Only usernames an admin adds can join, and only real Microsoft-verified accounts.</li>
+    <li><h3>Questions stay local</h3>Lumina's AI model runs on the server laptop itself, so player questions aren't sent to an outside AI service.</li>
   </ul>
 </div></section>
 
