@@ -88,7 +88,7 @@ This lines up three moments in the video:
 - **About 0:47 to 0:54:** the drop sits under "Follow the trail, all the way to the top... and find out who is really behind the plague".
 - **0:54.3:** the hit lands on "The Grey Plague". Then the music plays out under the end card.
 
-The exact times are in [`timeline.json`](timeline.json), which the Remotion edit reads. [`audio/scratch-mix.mp3`](audio/scratch-mix.mp3) is a voice-plus-music test mix on that timeline. In it:
+The exact times are in [`timeline.json`](timeline.json), which the Remotion edit reads. [`audio/scratch-mix.mp3`](audio/scratch-mix.mp3) is a voice-plus-music test mix on that timeline, made by [`make-scratch-mix.py`](make-scratch-mix.py). In it:
 - Every voice line is levelled to the same loudness.
 - The music ducks under the voice by about 8 to 12 dB.
 - The whole mix sits at about -16 LUFS.
