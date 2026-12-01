@@ -1,6 +1,6 @@
 # Changelog
 
-Every entry below comes from the git history of the game repository, [JWebster019/RPG-Minecraft](https://github.com/JWebster019/RPG-Minecraft). Each one cites a commit hash or pull request.
+Every entry below comes from the git history of the game repository, JWebster019/RPG-Minecraft (private; ask Jack for access). Each one cites a commit hash or pull request.
 
 **How to read this.** The project has no version tags, so entries are grouped by date. `main` holds the work up to Oct 29 (PRs #1–#8). Everything from Nov 4 onward sits in open pull requests (#9–#16) that build on each other. That work is already running on the live server, which was deployed from those branches. Generated Dec 1, 2026 from all branches. See [changelog-update-prompt.md](changelog-update-prompt.md) to add new entries.
 
