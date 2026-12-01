@@ -416,6 +416,51 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
 </tbody>
 </table></div>
 <p>The two scene 1 lines are about 9 dB quieter than the rest (the soft and ominous reads), so the edit levels every line to the same loudness.</p>
+<h2 id="music-track-and-the-cut-dec-1">Music track and the cut (Dec 1)</h2>
+<p>The track is <strong>"The Last Music Box"</strong> (Suno, Jack's paid plan), <a href="audio/the-last-music-box.mp3"><code>audio/the-last-music-box.mp3</code></a>. It's 90 seconds at about 92 BPM, and it has this shape:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Time in track</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0:00–0:07</td>
+<td>Quiet music-box intro</td>
+</tr>
+<tr>
+<td>0:07</td>
+<td>Drums come in</td>
+</tr>
+<tr>
+<td>0:16–1:12</td>
+<td>Full build</td>
+</tr>
+<tr>
+<td>1:12–1:20</td>
+<td>Sudden drop: the low end falls away</td>
+</tr>
+<tr>
+<td>1:19.9</td>
+<td>The big hit, with everything back in</td>
+</tr>
+<tr>
+<td>1:29</td>
+<td>End</td>
+</tr>
+</tbody>
+</table></div>
+<p>To fit 64 seconds, the edit keeps 0:00–0:23 of the track. It then jumps exactly 10 bars ahead, to 0:48.7, with a 0.3 s crossfade on the beat, and plays to the end. I chose the jump point by comparing how alike the music sounds on each side of every bar-aligned cut.</p>
+<p>This lines up three moments in the video:
+- <strong>0:07:</strong> the drums enter as "Now the sick don't stay in their beds" begins.
+- <strong>About 0:47 to 0:54:</strong> the drop sits under "Follow the trail, all the way to the top... and find out who is really behind the plague".
+- <strong>0:54.3:</strong> the hit lands on "The Grey Plague". Then the music plays out under the end card.</p>
+<p>The exact times are in <a href="timeline.json"><code>timeline.json</code></a>, which the Remotion edit reads. <a href="audio/scratch-mix.mp3"><code>audio/scratch-mix.mp3</code></a> is a voice-plus-music test mix on that timeline. In it:
+- Every voice line is levelled to the same loudness.
+- The music ducks under the voice by about 8 to 12 dB.
+- The whole mix sits at about -16 LUFS.</p>
 <h2 id="mixing-the-two">Mixing the two</h2>
 <ul>
 <li>Keep the voice on top and lower the music by about 10 to 12 dB under each line. Bring it back up in the gaps.</li>

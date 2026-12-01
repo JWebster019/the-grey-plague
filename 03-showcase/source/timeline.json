@@ -1,0 +1,22 @@
+{
+  "_note": "Audio timeline for the showcase, in seconds of video time. Music: 'The Last Music Box' (Suno), source 0-23.42 then 48.68-89.5 with a 0.3 s crossfade, so music time = video time + 25.56 after the cut. The big hit (music 79.88) lands at 54.32 on 'The Grey Plague'.",
+  "length": 64.5,
+  "music": {"file": "audio/the-last-music-box.mp3", "segments": [{"from": 0, "to": 23.42, "at": 0}, {"from": 48.68, "to": 89.5, "at": 23.12}], "crossfade": 0.3, "fadeOutFrom": 62.4, "hit": 54.32},
+  "voice": [
+    {"file": "audio/vo-1a.mp3", "at": 0.4, "scene": 1},
+    {"file": "audio/vo-1b.mp3", "at": 6.8, "scene": 1, "why": "drums enter at 7.0"},
+    {"file": "audio/vo-2.mp3", "at": 12.6, "scene": 2},
+    {"file": "audio/vo-3.mp3", "at": 24.2, "scene": 3},
+    {"file": "audio/vo-4a.mp3", "at": 37.2, "scene": 4},
+    {"file": "audio/vo-4b.mp3", "at": 42.6, "scene": 4},
+    {"file": "audio/vo-5.mp3", "at": 47.76, "scene": 5, "why": "'The Grey Plague' (6.56 s in) lands on the hit at 54.32"}
+  ],
+  "scenes": [
+    {"n": 1, "name": "Problem", "from": 0, "to": 12.3},
+    {"n": 2, "name": "Pick a class", "from": 12.3, "to": 23.9},
+    {"n": 3, "name": "Pick a side", "from": 23.9, "to": 36.8},
+    {"n": 4, "name": "The world reacts", "from": 36.8, "to": 46.9},
+    {"n": 5, "name": "Result and title", "from": 46.9, "to": 58.3},
+    {"n": 6, "name": "End card", "from": 58.3, "to": 64.5}
+  ]
+}

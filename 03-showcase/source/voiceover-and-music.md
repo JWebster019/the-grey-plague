@@ -68,6 +68,31 @@ The seven lines are in [`audio/`](audio/). Total speech is 42.5 seconds, and eve
 
 The two scene 1 lines are about 9 dB quieter than the rest (the soft and ominous reads), so the edit levels every line to the same loudness.
 
+## Music track and the cut (Dec 1)
+
+The track is **"The Last Music Box"** (Suno, Jack's paid plan), [`audio/the-last-music-box.mp3`](audio/the-last-music-box.mp3). It's 90 seconds at about 92 BPM, and it has this shape:
+
+| Time in track | What happens |
+|---|---|
+| 0:00–0:07 | Quiet music-box intro |
+| 0:07 | Drums come in |
+| 0:16–1:12 | Full build |
+| 1:12–1:20 | Sudden drop: the low end falls away |
+| 1:19.9 | The big hit, with everything back in |
+| 1:29 | End |
+
+To fit 64 seconds, the edit keeps 0:00–0:23 of the track. It then jumps exactly 10 bars ahead, to 0:48.7, with a 0.3 s crossfade on the beat, and plays to the end. I chose the jump point by comparing how alike the music sounds on each side of every bar-aligned cut.
+
+This lines up three moments in the video:
+- **0:07:** the drums enter as "Now the sick don't stay in their beds" begins.
+- **About 0:47 to 0:54:** the drop sits under "Follow the trail, all the way to the top... and find out who is really behind the plague".
+- **0:54.3:** the hit lands on "The Grey Plague". Then the music plays out under the end card.
+
+The exact times are in [`timeline.json`](timeline.json), which the Remotion edit reads. [`audio/scratch-mix.mp3`](audio/scratch-mix.mp3) is a voice-plus-music test mix on that timeline. In it:
+- Every voice line is levelled to the same loudness.
+- The music ducks under the voice by about 8 to 12 dB.
+- The whole mix sits at about -16 LUFS.
+
 ## Mixing the two
 
 - Keep the voice on top and lower the music by about 10 to 12 dB under each line. Bring it back up in the gaps.
