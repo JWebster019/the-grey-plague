@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Grey Plague · Overview</title>
+<style>
+:root{
+  --stone:#1d2024;--stone-2:#26292e;--stone-3:#33373d;--edge:#3a3f45;
+  --parch:#efe8d6;--text:#d8d1c0;--muted:#a49d8d;--gold:#d9b25c;
+  --live:#7fb069;--test:#e0a83a;--plan:#8d8778;
+  --puri:#e07b2e;--merc:#8fc3e8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--stone);color:var(--text);font:16px/1.6 "Segoe UI",system-ui,-apple-system,sans-serif;
+  background-image:linear-gradient(45deg,rgba(255,255,255,.012) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.012) 75%);background-size:24px 24px}
+a{color:var(--gold)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:rgba(29,32,36,.96);border-bottom:1px solid var(--edge)}
+nav .wrap{display:flex;gap:1.2rem;overflow-x:auto;white-space:nowrap;padding-top:.7rem;padding-bottom:.7rem;font-size:.85rem;font-weight:700}
+nav a{color:var(--text);text-decoration:none}nav a:hover{color:var(--gold)}
+nav .brand{color:var(--gold);margin-right:auto;letter-spacing:.08em}
+header{padding:4.5rem 0 3rem;border-bottom:1px solid var(--edge)}
+.kicker{color:var(--gold);font-size:.78rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+h1{color:var(--parch);font-size:clamp(2.6rem,7vw,4.6rem);line-height:1;margin:.6rem 0 1rem;letter-spacing:-.03em}
+h2{color:var(--parch);font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.15;margin:0 0 .6rem}
+h3{color:var(--parch);margin:0 0 .4rem;font-size:1.1rem}
+.lead{font-size:1.15rem;max-width:680px}
+.meta{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem}
+.pill{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--edge);background:var(--stone-2);padding:.25rem .7rem;border-radius:999px;font-size:.85rem}
+section{padding:3.5rem 0;border-bottom:1px solid var(--edge);scroll-margin-top:3.5rem}
+.sub{color:var(--muted);max-width:720px}
+.card{background:var(--stone-2);border:1px solid var(--edge);border-radius:8px;padding:1.2rem 1.3rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.seg{display:inline-flex;border:1px solid var(--edge);border-radius:6px;overflow:hidden;margin:1rem 0}
+.seg button{background:transparent;color:var(--text);border:0;padding:.5rem 1rem;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--gold);color:#1d1606}
+.dot{width:.75rem;height:.75rem;border-radius:3px;display:inline-block;flex:none}
+.dot.live{background:var(--live)}.dot.test{background:var(--test)}.dot.plan{border:2px dashed var(--plan)}
+/* at a glance visual */
+.glance{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
+.glance .card b{display:block;color:var(--gold);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.3rem}
+.glance .big{color:var(--parch);font-size:1.6rem;font-weight:800;line-height:1.1}
+/* story stepper */
+.steps{display:grid;grid-template-columns:repeat(8,1fr);gap:.4rem;margin:1.4rem 0 1rem;position:relative}
+.steps::before{content:"";position:absolute;left:6%;right:6%;top:1.35rem;height:6px;background:var(--stone-3);border-radius:3px}
+.step{position:relative;background:none;border:0;color:var(--text);display:flex;flex-direction:column;align-items:center;gap:.4rem;padding:0;font-size:.82rem;font-weight:700;text-align:center}
+.step .n{width:2.7rem;height:2.7rem;border-radius:50%;display:grid;place-items:center;font-size:1.05rem;font-weight:800;color:#1b1b14;border:3px solid transparent}
+.step.live .n{background:var(--live)}.step.test .n{background:var(--test)}
+.step[aria-selected=true] .n{border-color:var(--parch);box-shadow:0 0 0 3px rgba(239,232,214,.2)}
+.step[aria-selected=true]{color:var(--parch)}
+.panel{display:grid;grid-template-columns:1.3fr 1fr;gap:1.2rem}
+.panel dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.35rem .9rem}
+.panel dt{color:var(--muted);font-size:.85rem}.panel dd{margin:0}
+.spoiler-row{display:flex;align-items:center;gap:.6rem;font-size:.9rem;color:var(--muted)}
+.spoiler-row input{width:1.1rem;height:1.1rem;accent-color:var(--gold)}
+.hidden-spoiler{filter:blur(6px);user-select:none}
+/* features */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0}
+.filters button{background:var(--stone-2);color:var(--text);border:1px solid var(--edge);border-radius:999px;padding:.4rem .9rem;font-weight:700;display:inline-flex;align-items:center;gap:.45rem}
+.filters button[aria-pressed=true]{border-color:var(--gold);color:var(--parch);background:var(--stone-3)}
+.count{color:var(--muted);font-weight:600}
+.features{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:.8rem;list-style:none;padding:0;margin:0}
+.feature{background:var(--stone-2);border:1px solid var(--edge);border-left:5px solid var(--live);border-radius:6px;padding:1rem 1.1rem}
+.feature[data-status=test]{border-left-color:var(--test)}
+.feature[data-status=plan]{border-left:5px dashed var(--plan)}
+.feature .tag{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.feature[data-status=live] .tag{color:var(--live)}.feature[data-status=test] .tag{color:var(--test)}.feature[data-status=plan] .tag{color:var(--plan)}
+.feature p{margin:.3rem 0 0;font-size:.93rem}
+.feature .src{color:var(--muted);font-size:.8rem;margin-top:.5rem}
+/* limits */
+.limits{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;list-style:none;padding:0;margin:1.2rem 0 0}
+.limits li{background:var(--stone-2);border:1px solid var(--edge);border-radius:6px;padding:1rem 1.1rem}
+/* checklist */
+.checklist{display:grid;gap:.1rem;max-width:720px}
+.checklist label{display:flex;gap:.8rem;align-items:flex-start;padding:.7rem 0;border-bottom:1px solid var(--edge);cursor:pointer}
+.checklist input{width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--live);flex:none}
+.checklist small{display:block;color:var(--muted)}
+.bar{height:10px;background:var(--stone-3);border-radius:5px;max-width:720px;overflow:hidden}
+.bar div{height:100%;width:0;background:var(--live);transition:width .2s}
+.ready{font-weight:800;color:var(--parch)}
+.ghost{background:transparent;border:1px solid var(--edge);color:var(--text);padding:.4rem .9rem;border-radius:6px;margin-top:1rem}
+code{background:var(--stone-3);padding:.1rem .35rem;border-radius:4px;font-size:.9em;color:var(--parch)}
+footer{padding:2.5rem 0 3.5rem;color:var(--muted);font-size:.88rem}
+[hidden]{display:none!important}
+@media (max-width:820px){
+  .glance{grid-template-columns:1fr 1fr}
+  .grid2,.panel,.limits{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(4,1fr);row-gap:1rem}
+  .steps::before{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar div{transition:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap">
+  <a class="brand" href="#top">THE GREY PLAGUE</a>
+  <a href="#glance">At a glance</a><a href="#story">Story</a><a href="#status">What works</a><a href="#limits">Limits</a><a href="#next">Next</a><a href="#ready">Ready to join?</a>
+</div></nav>
+
+<header id="top"><div class="wrap">
+  <div class="kicker">Overview for new players</div>
+  <h1>The Grey Plague</h1>
+  <p class="lead">A story-driven multiplayer RPG inside Minecraft Java Edition. A plague is turning villagers into the walking dead. You pick a class, pick a side, and find out who is really behind it.</p>
+  <div class="meta">
+    <span class="pill"><span class="dot live"></span>Played through</span>
+    <span class="pill"><span class="dot test"></span>Built, still being playtested</span>
+    <span class="pill"><span class="dot plan"></span>Planned, not built</span>
+    <span class="pill">Status as of Dec 1, 2026</span>
+  </div>
+</div></header>
+
+<main>
+<!-- AT A GLANCE: same facts as text or visual -->
+<section id="glance"><div class="wrap">
+  <h2>At a glance</h2>
+  <p class="sub">The same facts two ways. Switch between them and see which one you take in faster.</p>
+  <div class="seg" role="group" aria-label="Choose format">
+    <button type="button" id="fmt-visual" aria-pressed="true">Visual</button>
+    <button type="button" id="fmt-text" aria-pressed="false">Text</button>
+  </div>
+  <div id="glance-visual">
+    <div class="glance">
+      <div class="card"><b>Who it's for</b><div class="big">Java players</div><p>Ages 12 and up, who like story RPGs.</p></div>
+      <div class="card"><b>Choices</b><div class="big">8 classes × 2 sides</div><p>Any class can join either faction.</p></div>
+      <div class="card"><b>Story</b><div class="big">8 stages</div><p>4 played through, 4 in playtesting.</p></div>
+      <div class="card"><b>To join</b><div class="big">~10 min</div><p>Pack + 3 small mods + whitelist. <em>(Target from the pitch, not yet timed.)</em></p></div>
+    </div>
+  </div>
+  <div id="glance-text" hidden>
+    <p class="card">The Grey Plague is for Minecraft Java Edition players aged 12 and up who like story RPGs. Every player picks one of 8 classes and one of 2 factions, in any combination. The story has 8 stages: the first 4 (Brindle, class choice, the night, choosing a side) have been played through, and the last 4 (Highcrest training, faction duty, the Reveal, Vane Manor) are built and on the server but still being playtested. Joining needs the RPG Template modpack, three small mods of our own, and your username on the server's whitelist. The pitch set a target of under 10 minutes from install to the first quest; that has not been timed yet.</p>
+  </div>
+</div></section>
+
+<!-- STORY STEPPER -->
+<section id="story"><div class="wrap">
+  <h2>The story path</h2>
+  <p class="sub">Pick a stage to see what you do, where it happens and how finished it is.</p>
+  <label class="spoiler-row"><input type="checkbox" id="spoilers"> Show story spoilers</label>
+  <div class="steps" role="tablist" aria-label="Story stages" id="steps"></div>
+  <div class="card panel" role="tabpanel" id="stage-panel" aria-live="polite">
+    <div>
+      <div class="kicker" id="st-kicker"></div>
+      <h3 id="st-title"></h3>
+      <p id="st-do"></p>
+      <p id="st-spoil"></p>
+    </div>
+    <dl>
+      <dt>Where</dt><dd id="st-where"></dd>
+      <dt>Status</dt><dd id="st-status"></dd>
+      <dt>Keys</dt><dd id="st-keys"></dd>
+    </dl>
+  </div>
+</div></section>
+
+<!-- FEATURES + FILTER -->
+<section id="status"><div class="wrap">
+  <h2>What works today</h2>
+  <p class="sub">Facts are separated from plans. Filter by status. Each card names where the claim comes from.</p>
+  <div class="filters" role="group" aria-label="Filter by status" id="filters">
+    <button type="button" data-filter="all" aria-pressed="true">All <span class="count" data-count="all"></span></button>
+    <button type="button" data-filter="live" aria-pressed="false"><span class="dot live"></span>Played through <span class="count" data-count="live"></span></button>
+    <button type="button" data-filter="test" aria-pressed="false"><span class="dot test"></span>In playtesting <span class="count" data-count="test"></span></button>
+    <button type="button" data-filter="plan" aria-pressed="false"><span class="dot plan"></span>Planned <span class="count" data-count="plan"></span></button>
+  </div>
+  <p class="sr-only" id="filter-status" role="status" aria-live="polite" style="position:absolute;left:-9999px"></p>
+  <ul class="features" id="features">
+    <li class="feature" data-status="live"><span class="tag">Played through</span><h3>Prologue in Brindle</h3><p>Arrive, meet the village, pick a class, hold a house through the plague night, see the dawn.</p><div class="src">Source: storyline handoff, Nov 9; multiplayer fixes PR #9</div></li>
+    <li class="feature" data-status="live"><span class="tag">Played through</span><h3>Choosing a side</h3><p>Both faction camps set up across Brindle's bridge. Try each method, then swear to one.</p><div class="src">Source: PR #7, camps moved closer in PR #16 (Nov 30)</div></li>
+    <li class="feature" data-status="live"><span class="tag">Played through</span><h3>8 classes and skill trees</h3><p>Fighter, Ranger, Mage, Rogue, Cleric, Paladin, Druid, Monk. Pick with K; level up the same tree.</p><div class="src">Source: PR #2, classes.md</div></li>
+    <li class="feature" data-status="live"><span class="tag">Played through</span><h3>Coins and shops</h3><p>A wallet (V), quest coin rewards, bankers, and a General Store.</p><div class="src">Source: PR #11, storyline handoff</div></li>
+    <li class="feature" data-status="live"><span class="tag">Played through</span><h3>Waystone travel</h3><p>Fast travel between waystones you've found, paid in coins instead of XP.</p><div class="src">Source: PR #14 (Nov 10)</div></li>
+    <li class="feature" data-status="live"><span class="tag">Played through</span><h3>Multiplayer server</h3><p>Runs on Jack's laptop. Friends join through a playit.gg address. Several players have joined.</p><div class="src">Source: hosting notes; first outside join Nov 22</div></li>
+    <li class="feature" data-status="live"><span class="tag">Played through</span><h3>Painted NPC skins</h3><p>13 story characters have their own painted skins.</p><div class="src">Source: PR #10</div></li>
+    <li class="feature" data-status="test"><span class="tag">In playtesting</span><h3>Class trainers in Highcrest</h3><p>Eight trainers in the capital, one short task each.</p><div class="src">Source: dialogue work Nov 22–23</div></li>
+    <li class="feature" data-status="test"><span class="tag">In playtesting</span><h3>Faction duty (Act I)</h3><p>Faction halls in the crossroads town and field work that turns up clues.</p><div class="src">Source: dialogue work Nov 23</div></li>
+    <li class="feature" data-status="test"><span class="tag">In playtesting</span><h3>The Reveal and the ending</h3><p>The swamp, the ledger, the truce, the final fight and the shared estate.</p><div class="src">Source: PR #13, built Nov 29</div></li>
+    <li class="feature" data-status="test"><span class="tag">In playtesting</span><h3>Story-aware dialogue</h3><p>NPCs say different things depending on your quests, faction and story progress.</p><div class="src">Source: PR #13</div></li>
+    <li class="feature" data-status="test"><span class="tag">In playtesting</span><h3>Lumina, the AI companion</h3><p>Press G to ask a guide questions. A small model on the server laptop writes her answers.</p><div class="src">Source: PR #12</div></li>
+    <li class="feature" data-status="live"><span class="tag">Played through</span><h3>Key layout set for you</h3><p>Our rpg_keys mod sets the pack's keys so nothing clashes: R wheel, Q cast, V wallet, G journal, K tree.</p><div class="src">Source: rpg_keys, Nov 29</div></li>
+    <li class="feature" data-status="plan"><span class="tag">Planned</span><h3>The Queen's throne room</h3><p>The Queen currently stands at a temporary spot for the final audience.</p><div class="src">Source: Reveal notes, Nov 29</div></li>
+    <li class="feature" data-status="plan"><span class="tag">Planned</span><h3>Custom resource pack and music</h3><p>A custom look for the pack and original music. Not started.</p><div class="src">Source: mod log; pitch</div></li>
+    <li class="feature" data-status="plan"><span class="tag">Planned</span><h3>Automatic world backups</h3><p>Backups are made by hand before each change; an automatic mod is still being chosen.</p><div class="src">Source: mod log, Nov 10</div></li>
+  </ul>
+</div></section>
+
+<!-- LIMITATIONS -->
+<section id="limits"><div class="wrap">
+  <h2>Known limits</h2>
+  <p class="sub">Things a new player should know before they try to join.</p>
+  <ul class="limits">
+    <li><h3>The server isn't always on</h3>It runs on Jack's laptop and has to be started by hand. If you can't connect, ask whether it's up.</li>
+    <li><h3>Java Edition only</h3>No Bedrock, consoles or phones. You need the CurseForge app.</li>
+    <li><h3>You must be on the whitelist</h3>Send Jack your Minecraft username first, or the server will turn you away.</li>
+    <li><h3>Three mods go in by hand</h3>rpg_guide, rpg_assets and rpg_keys aren't on CurseForge, so you copy them into the pack's mods folder.</li>
+    <li><h3>Lumina can be wrong</h3>She runs on a small local model. Answers take a few seconds and can be made up. While she's being tuned, her conversations are logged on the server.</li>
+    <li><h3>Progress can get stuck</h3>Quest progress from an older version can block a later quest. There's a reset command; ask Jack.</li>
+  </ul>
+</div></section>
+
+<!-- NEXT -->
+<section id="next"><div class="wrap">
+  <h2>What's next</h2>
+  <div class="grid2" style="margin-top:1rem">
+    <div class="card"><h3>This week (to Dec 4)</h3><ul><li>Full playtest of stages 5–8 by new players.</li><li>A getting-started guide checked by a first-time player.</li><li>Move the Queen to her throne room.</li></ul></div>
+    <div class="card"><h3>Later (planned, not promised)</h3><ul><li>Custom resource pack and original music.</li><li>Automatic world backups.</li><li>Side quests in the map's unused villages.</li></ul></div>
+  </div>
+</div></section>
+
+<!-- READY CHECKLIST -->
+<section id="ready"><div class="wrap">
+  <h2>Ready to join?</h2>
+  <p class="sub">Tick these off as you go. Your ticks stay in this browser only.</p>
+  <p class="ready" id="ready-label" role="status" aria-live="polite">0 of 6 done</p>
+  <div class="bar" aria-hidden="true"><div id="ready-bar"></div></div>
+  <div class="checklist" id="checklist">
+    <label><input type="checkbox" data-k="java"><span>I own Minecraft Java Edition<small>Bedrock won't work.</small></span></label>
+    <label><input type="checkbox" data-k="cf"><span>I installed the CurseForge app</span></label>
+    <label><input type="checkbox" data-k="pack"><span>I added the "RPG Template" modpack</span></label>
+    <label><input type="checkbox" data-k="jars"><span>I copied rpg_guide, rpg_assets and rpg_keys into its mods folder</span></label>
+    <label><input type="checkbox" data-k="wl"><span>Jack added my username to the whitelist</span></label>
+    <label><input type="checkbox" data-k="addr"><span>I added the server address in Multiplayer<small>Get the address from the getting-started guide.</small></span></label>
+  </div>
+  <button type="button" class="ghost" id="reset">Clear my ticks</button>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  Part of The Grey Plague handoff. Drafted with Claude from the project repo, design docs and server notes; facts reviewed by the team. Story by Lauren and Jack. Map: Falcon's Rock by Studio-Winthor. Not affiliated with Mojang.
+</div></footer>
+
+<script>
+(function(){
+  // 1. Text / visual toggle
+  var bv=document.getElementById('fmt-visual'),bt=document.getElementById('fmt-text'),
+      gv=document.getElementById('glance-visual'),gt=document.getElementById('glance-text');
+  function fmt(v){gv.hidden=!v;gt.hidden=v;bv.setAttribute('aria-pressed',v);bt.setAttribute('aria-pressed',!v);}
+  bv.onclick=function(){fmt(true)};bt.onclick=function(){fmt(false)};
+
+  // 2. Story stepper with spoiler guard
+  var S=[
+    {t:'Arrive in Brindle',s:'live',w:'Brindle, a farming village in the north',k:'Right-click NPCs to talk',d:'You answer Queen Elsabet\'s call for adventurers and arrive in Brindle. The herald and villagers point you to your first quests.',sp:''},
+    {t:'Pick a class',s:'live',w:'Brindle',k:'K opens the class tree',d:'Choose one of 8 classes. It sets your stats and starting gear and opens your skill tree. The choice is final.',sp:''},
+    {t:'Survive the night',s:'live',w:'A house in Brindle',k:'Hold R for abilities, Q to cast',d:'The plague hits after dark. Hold a house with the villagers until dawn.',sp:'At dawn, one infected villager, chained in the square, burns in the sun.'},
+    {t:'Choose a side',s:'live',w:'Meadow across Brindle\'s bridge',k:'Right-click camp leaders',d:'Two factions arrive. Try each one\'s method, then swear to the Purifiers or the Merciful.',sp:''},
+    {t:'Train in Highcrest',s:'test',w:'Highcrest, the capital, about 400 blocks south',k:'Follow the quest compass',d:'Your class trainer gives you one task. Waystones make the trip back cheaper later.',sp:''},
+    {t:'Faction duty',s:'test',w:'The crossroads town and villages around it',k:'G asks Lumina for help',d:'Your faction sends you on field work. Some of what you find doesn\'t add up.',sp:'A plague cart passes through a village just before it falls sick.'},
+    {t:'The Reveal',s:'test',w:'The Mire, far to the south-west',k:'G asks Lumina for help',d:'The trail leads into the swamp and to a book of payments.',sp:'A swamp witch was paid to brew the plague. Her ledger carries the seal of the High Healer, leader of the Merciful, who spreads the plague so he can sell the cure.'},
+    {t:'Vane Manor',s:'test',w:'A castle on the hill above the river towns',k:'Bring your best gear',d:'Both factions work together for the final fight. Finish it, and the Queen grants you an estate.',sp:'You storm the High Healer\'s manor and destroy his brewery. The plague ends, and every finisher shares the deed to the manor.'}
+  ];
+  var LBL={live:'Played through',test:'Built, still being playtested'};
+  var stepsEl=document.getElementById('steps'),spoil=document.getElementById('spoilers'),cur=0,btns=[];
+  S.forEach(function(st,i){
+    var b=document.createElement('button');b.type='button';b.className='step '+st.s;b.setAttribute('role','tab');
+    b.id='step-'+i;b.setAttribute('aria-controls','stage-panel');
+    b.innerHTML='<span class="n">'+(i+1)+'</span><span>'+st.t+'</span>';
+    b.onclick=function(){show(i)};
+    b.onkeydown=function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();var n=(i+(e.key==='ArrowRight'?1:S.length-1))%S.length;show(n);btns[n].focus();}};
+    stepsEl.appendChild(b);btns.push(b);
+  });
+  function show(i){
+    cur=i;var st=S[i];
+    btns.forEach(function(b,j){b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
+    document.getElementById('st-kicker').textContent='Stage '+(i+1)+' of '+S.length;
+    document.getElementById('st-title').textContent=st.t;
+    document.getElementById('st-do').textContent=st.d;
+    document.getElementById('st-where').textContent=st.w;
+    document.getElementById('st-keys').textContent=st.k;
+    document.getElementById('st-status').innerHTML='<span class="dot '+st.s+'"></span> '+LBL[st.s];
+    var p=document.getElementById('st-spoil');
+    if(!st.sp){p.textContent='';p.className='';}
+    else if(spoil.checked){p.textContent='Spoiler: '+st.sp;p.className='';}
+    else{p.textContent='Spoiler hidden. Tick "Show story spoilers" to read it.';p.className='sub';}
+    document.getElementById('stage-panel').setAttribute('aria-labelledby','step-'+i);
+  }
+  spoil.onchange=function(){show(cur)};
+  show(0);
+
+  // 3. Status filter
+  var items=[].slice.call(document.querySelectorAll('.feature')),fbtns=[].slice.call(document.querySelectorAll('#filters button'));
+  ['all','live','test','plan'].forEach(function(k){
+    document.querySelector('[data-count='+k+']').textContent='('+items.filter(function(x){return k==='all'||x.dataset.status===k}).length+')';
+  });
+  fbtns.forEach(function(b){b.onclick=function(){
+    var f=b.dataset.filter,n=0;
+    fbtns.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    items.forEach(function(it){var on=f==='all'||it.dataset.status===f;it.hidden=!on;if(on)n++;});
+    document.getElementById('filter-status').textContent='Showing '+n+' features';
+  }});
+
+  // 4. Ready checklist (saved in this browser when possible)
+  var KEY='grey-plague-ready-v1',boxes=[].slice.call(document.querySelectorAll('#checklist input')),store={};
+  try{store=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  boxes.forEach(function(b){b.checked=!!store[b.dataset.k];b.onchange=upd});
+  function upd(){
+    var n=boxes.filter(function(b){return b.checked}).length;
+    document.getElementById('ready-label').textContent=n===boxes.length?'All set. See you in Brindle.':n+' of '+boxes.length+' done';
+    document.getElementById('ready-bar').style.width=(n/boxes.length*100)+'%';
+    var d={};boxes.forEach(function(b){d[b.dataset.k]=b.checked});
+    try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}
+  }
+  document.getElementById('reset').onclick=function(){boxes.forEach(function(b){b.checked=false});upd()};
+  upd();
+})();
+</script>
+</body>
+</html>

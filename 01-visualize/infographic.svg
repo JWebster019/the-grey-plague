@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1560" width="1200" height="1560" role="img" aria-labelledby="t d" font-family="'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="t">The Grey Plague: how the game fits together</title>
+  <desc id="d">An overview for a new player. Top: the story path from arriving in Brindle to earning Vane's estate, colored by build status. Middle: the two choices every player makes, a class and a faction. Bottom: how a player's computer connects to the server on Jack's laptop, and what runs there.</desc>
+
+  <defs>
+    <pattern id="stone" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect width="24" height="24" fill="#1d2024"/>
+      <rect x="0" y="0" width="11" height="11" fill="#202428"/>
+      <rect x="12" y="12" width="11" height="11" fill="#1a1d20"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#d9b25c"/>
+    </marker>
+  </defs>
+
+  <!-- background -->
+  <rect width="1200" height="1560" fill="url(#stone)"/>
+
+  <!-- header -->
+  <text x="60" y="88" fill="#d9b25c" font-size="15" font-weight="700" letter-spacing="3">A MINECRAFT RPG · JAVA 1.21.1 · MULTIPLAYER</text>
+  <text x="60" y="150" fill="#efe8d6" font-size="60" font-weight="800" letter-spacing="-1">The Grey Plague</text>
+  <text x="60" y="192" fill="#b9b2a2" font-size="21">A plague is turning villagers into the walking dead. Pick a class, pick a side, and find out who is behind it.</text>
+
+  <!-- legend -->
+  <g font-size="15" fill="#d8d1c0">
+    <rect x="60" y="222" width="18" height="18" rx="3" fill="#7fb069"/><text x="86" y="237">Playable and played through</text>
+    <rect x="320" y="222" width="18" height="18" rx="3" fill="#e0a83a"/><text x="346" y="237">Built and on the server, still being playtested</text>
+    <rect x="740" y="222" width="18" height="18" rx="3" fill="none" stroke="#8d8778" stroke-width="2" stroke-dasharray="4 3"/><text x="766" y="237">Placeholder or planned</text>
+  </g>
+  <text x="1140" y="237" text-anchor="end" fill="#8d8778" font-size="13">Status as of Dec 1, 2026</text>
+
+  <!-- ============ SECTION 1: STORY PATH ============ -->
+  <text x="60" y="310" fill="#d9b25c" font-size="15" font-weight="700" letter-spacing="3">1 · WHAT YOU PLAY</text>
+  <text x="60" y="342" fill="#efe8d6" font-size="28" font-weight="700">The story path</text>
+
+  <!-- road -->
+  <path d="M110 470 H1090" stroke="#3a3f45" stroke-width="14" stroke-linecap="round"/>
+  <path d="M110 470 H1090" stroke="#56504a" stroke-width="2" stroke-dasharray="10 10"/>
+
+  <g font-size="15" text-anchor="middle">
+    <!-- stage nodes: x positions 110,250,390,530,670,810,950,1090 -->
+    <g>
+      <circle cx="110" cy="470" r="26" fill="#7fb069"/><text x="110" y="477" fill="#14210f" font-weight="800" font-size="19">1</text>
+      <text x="110" y="400" fill="#efe8d6" font-weight="700">Arrive in</text><text x="110" y="420" fill="#efe8d6" font-weight="700">Brindle</text>
+      <text x="110" y="528" fill="#b9b2a2" font-size="13">Answer the</text><text x="110" y="546" fill="#b9b2a2" font-size="13">Queen's call</text>
+    </g>
+    <g>
+      <circle cx="250" cy="470" r="26" fill="#7fb069"/><text x="250" y="477" fill="#14210f" font-weight="800" font-size="19">2</text>
+      <text x="250" y="400" fill="#efe8d6" font-weight="700">Pick a</text><text x="250" y="420" fill="#efe8d6" font-weight="700">class</text>
+      <text x="250" y="528" fill="#b9b2a2" font-size="13">Press K, choose</text><text x="250" y="546" fill="#b9b2a2" font-size="13">1 of 8</text>
+    </g>
+    <g>
+      <circle cx="390" cy="470" r="26" fill="#7fb069"/><text x="390" y="477" fill="#14210f" font-weight="800" font-size="19">3</text>
+      <text x="390" y="400" fill="#efe8d6" font-weight="700">Survive</text><text x="390" y="420" fill="#efe8d6" font-weight="700">the night</text>
+      <text x="390" y="528" fill="#b9b2a2" font-size="13">Hold a house</text><text x="390" y="546" fill="#b9b2a2" font-size="13">until dawn</text>
+    </g>
+    <g>
+      <circle cx="530" cy="470" r="26" fill="#7fb069"/><text x="530" y="477" fill="#14210f" font-weight="800" font-size="19">4</text>
+      <text x="530" y="400" fill="#efe8d6" font-weight="700">Choose</text><text x="530" y="420" fill="#efe8d6" font-weight="700">a side</text>
+      <text x="530" y="528" fill="#b9b2a2" font-size="13">Try both camps,</text><text x="530" y="546" fill="#b9b2a2" font-size="13">swear to one</text>
+    </g>
+    <g>
+      <circle cx="670" cy="470" r="26" fill="#e0a83a"/><text x="670" y="477" fill="#2a1d05" font-weight="800" font-size="19">5</text>
+      <text x="670" y="400" fill="#efe8d6" font-weight="700">Train in</text><text x="670" y="420" fill="#efe8d6" font-weight="700">Highcrest</text>
+      <text x="670" y="528" fill="#b9b2a2" font-size="13">One task from</text><text x="670" y="546" fill="#b9b2a2" font-size="13">your trainer</text>
+    </g>
+    <g>
+      <circle cx="810" cy="470" r="26" fill="#e0a83a"/><text x="810" y="477" fill="#2a1d05" font-weight="800" font-size="19">6</text>
+      <text x="810" y="400" fill="#efe8d6" font-weight="700">Faction</text><text x="810" y="420" fill="#efe8d6" font-weight="700">duty</text>
+      <text x="810" y="528" fill="#b9b2a2" font-size="13">Field work and</text><text x="810" y="546" fill="#b9b2a2" font-size="13">clues that don't fit</text>
+    </g>
+    <g>
+      <circle cx="950" cy="470" r="26" fill="#e0a83a"/><text x="950" y="477" fill="#2a1d05" font-weight="800" font-size="19">7</text>
+      <text x="950" y="400" fill="#efe8d6" font-weight="700">The</text><text x="950" y="420" fill="#efe8d6" font-weight="700">Reveal</text>
+      <text x="950" y="528" fill="#b9b2a2" font-size="13">The Mire, the ledger,</text><text x="950" y="546" fill="#b9b2a2" font-size="13">the truce</text>
+    </g>
+    <g>
+      <circle cx="1090" cy="470" r="26" fill="#e0a83a"/><text x="1090" y="477" fill="#2a1d05" font-weight="800" font-size="19">8</text>
+      <text x="1090" y="400" fill="#efe8d6" font-weight="700">Vane</text><text x="1090" y="420" fill="#efe8d6" font-weight="700">Manor</text>
+      <text x="1090" y="528" fill="#b9b2a2" font-size="13">The final fight,</text><text x="1090" y="546" fill="#b9b2a2" font-size="13">earn the estate</text>
+    </g>
+  </g>
+  <rect x="890" y="566" width="250" height="34" rx="4" fill="none" stroke="#8d8778" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="1015" y="588" text-anchor="middle" fill="#b9b2a2" font-size="13">Queen's audience: temporary spot</text>
+
+  <!-- ============ SECTION 2: CHOICES ============ -->
+  <text x="60" y="672" fill="#d9b25c" font-size="15" font-weight="700" letter-spacing="3">2 · TWO CHOICES, ANY COMBINATION</text>
+
+  <!-- classes panel -->
+  <rect x="60" y="696" width="520" height="300" rx="8" fill="#26292e" stroke="#3a3f45"/>
+  <text x="88" y="740" fill="#efe8d6" font-size="24" font-weight="700">Your class</text>
+  <text x="88" y="766" fill="#b9b2a2" font-size="15">How you fight. Final once picked. Skill tree on K.</text>
+  <g font-size="16" font-weight="700" fill="#efe8d6" text-anchor="middle">
+    <rect x="88" y="790" width="110" height="44" rx="5" fill="#3a2f2a"/><text x="143" y="818">Fighter</text>
+    <rect x="208" y="790" width="110" height="44" rx="5" fill="#2f3a2a"/><text x="263" y="818">Ranger</text>
+    <rect x="328" y="790" width="110" height="44" rx="5" fill="#2a2f3e"/><text x="383" y="818">Mage</text>
+    <rect x="448" y="790" width="110" height="44" rx="5" fill="#33303a"/><text x="503" y="818">Rogue</text>
+    <rect x="88" y="844" width="110" height="44" rx="5" fill="#3a3626"/><text x="143" y="872">Cleric</text>
+    <rect x="208" y="844" width="110" height="44" rx="5" fill="#3e3624"/><text x="263" y="872">Paladin</text>
+    <rect x="328" y="844" width="110" height="44" rx="5" fill="#263a2c"/><text x="383" y="872">Druid</text>
+    <rect x="448" y="844" width="110" height="44" rx="5" fill="#3a2c26"/><text x="503" y="872">Monk</text>
+  </g>
+  <text x="88" y="930" fill="#b9b2a2" font-size="15">Spellcasters use mana: hold R for the ability wheel,</text>
+  <text x="88" y="952" fill="#b9b2a2" font-size="15">press Q to cast. Class trainers wait in Highcrest.</text>
+
+  <!-- factions panel -->
+  <rect x="620" y="696" width="520" height="300" rx="8" fill="#26292e" stroke="#3a3f45"/>
+  <text x="648" y="740" fill="#efe8d6" font-size="24" font-weight="700">Your side</text>
+  <text x="648" y="766" fill="#b9b2a2" font-size="15">Which answer to the plague you back.</text>
+  <rect x="648" y="790" width="226" height="140" rx="6" fill="#3b2514" stroke="#e07b2e" stroke-width="2"/>
+  <text x="664" y="822" fill="#f3a361" font-size="19" font-weight="800">The Purifiers</text>
+  <text x="664" y="850" fill="#e8d9c9" font-size="14">Chain the infected in the</text>
+  <text x="664" y="870" fill="#e8d9c9" font-size="14">sun to burn it out.</text>
+  <text x="664" y="898" fill="#e8d9c9" font-size="14">Harsh, but honest.</text>
+  <text x="664" y="918" fill="#c49a7a" font-size="13">Led by Hedra</text>
+  <rect x="890" y="790" width="226" height="140" rx="6" fill="#18283a" stroke="#8fc3e8" stroke-width="2"/>
+  <text x="906" y="822" fill="#a9d4f0" font-size="19" font-weight="800">The Merciful</text>
+  <text x="906" y="850" fill="#d6e4ee" font-size="14">Carry the infected away</text>
+  <text x="906" y="870" fill="#d6e4ee" font-size="14">in wagons to be cured.</text>
+  <text x="906" y="898" fill="#d6e4ee" font-size="14">Kind, and well funded.</text>
+  <text x="906" y="918" fill="#8eaec4" font-size="13">Led by the High Healer</text>
+  <text x="648" y="966" fill="#b9b2a2" font-size="15">Any class can join either side. Both paths meet at the Reveal.</text>
+
+  <!-- ============ SECTION 3: HOW IT RUNS ============ -->
+  <text x="60" y="1068" fill="#d9b25c" font-size="15" font-weight="700" letter-spacing="3">3 · HOW IT RUNS</text>
+
+  <!-- player box -->
+  <rect x="60" y="1092" width="330" height="330" rx="8" fill="#26292e" stroke="#3a3f45"/>
+  <text x="88" y="1134" fill="#efe8d6" font-size="22" font-weight="700">Your computer</text>
+  <text x="88" y="1162" fill="#b9b2a2" font-size="15">CurseForge app, Java Edition</text>
+  <rect x="88" y="1180" width="274" height="44" rx="5" fill="#33373d"/>
+  <text x="102" y="1208" fill="#efe8d6" font-size="15" font-weight="700">"RPG Template" modpack</text>
+  <text x="88" y="1254" fill="#d9b25c" font-size="14" font-weight="700">+ three of our own mods</text>
+  <g font-size="14" fill="#d8d1c0">
+    <text x="88" y="1282">rpg_guide · Lumina's journal (G)</text>
+    <text x="88" y="1306">rpg_assets · NPC skins</text>
+    <text x="88" y="1330">rpg_keys · sets the key layout</text>
+  </g>
+  <text x="88" y="1372" fill="#8d8778" font-size="13">Server must be told your username</text>
+  <text x="88" y="1392" fill="#8d8778" font-size="13">(whitelist) before you can join.</text>
+
+  <!-- tunnel -->
+  <path d="M398 1250 H498" stroke="#d9b25c" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="448" y="1226" text-anchor="middle" fill="#d9b25c" font-size="14" font-weight="700">Join via</text>
+  <text x="448" y="1280" text-anchor="middle" fill="#b9b2a2" font-size="12">playit.gg tunnel</text>
+
+  <!-- server box -->
+  <rect x="510" y="1092" width="400" height="330" rx="8" fill="#26292e" stroke="#3a3f45"/>
+  <text x="538" y="1134" fill="#efe8d6" font-size="22" font-weight="700">Jack's laptop: the server</text>
+  <text x="538" y="1162" fill="#b9b2a2" font-size="15">NeoForge 1.21.1 · must be switched on</text>
+  <g font-size="14" fill="#d8d1c0">
+    <text x="538" y="1198"><tspan fill="#efe8d6" font-weight="700">World:</tspan> Falcon's Rock medieval map</text>
+    <text x="538" y="1224"><tspan fill="#efe8d6" font-weight="700">Story:</tspan> rpg_story datapack + FTB Quests</text>
+    <text x="538" y="1250"><tspan fill="#efe8d6" font-weight="700">People:</tspan> Easy NPC, story-aware dialogue</text>
+    <text x="538" y="1276"><tspan fill="#efe8d6" font-weight="700">Classes:</tspan> Pufferfish's Skills, Iron's Spells</text>
+    <text x="538" y="1302"><tspan fill="#efe8d6" font-weight="700">Money:</tspan> Lightman's Currency coins</text>
+    <text x="538" y="1328"><tspan fill="#efe8d6" font-weight="700">Travel:</tspan> Waystones, paid in coins</text>
+  </g>
+  <text x="538" y="1372" fill="#8d8778" font-size="13">Also serves the NPC skin resource pack, so</text>
+  <text x="538" y="1392" fill="#8d8778" font-size="13">accept it when the game asks.</text>
+
+  <!-- ollama -->
+  <path d="M918 1250 H1000" stroke="#d9b25c" stroke-width="3" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <rect x="1010" y="1162" width="130" height="176" rx="8" fill="#22302c" stroke="#7fb069" stroke-width="2"/>
+  <text x="1075" y="1198" text-anchor="middle" fill="#bde3a8" font-size="18" font-weight="800">Lumina</text>
+  <text x="1075" y="1224" text-anchor="middle" fill="#d8d1c0" font-size="13">AI companion</text>
+  <text x="1075" y="1256" text-anchor="middle" fill="#b9b2a2" font-size="12">Small local model</text>
+  <text x="1075" y="1274" text-anchor="middle" fill="#b9b2a2" font-size="12">(Ollama) on the</text>
+  <text x="1075" y="1292" text-anchor="middle" fill="#b9b2a2" font-size="12">same laptop.</text>
+  <text x="1075" y="1318" text-anchor="middle" fill="#e0a83a" font-size="12" font-weight="700">Can be wrong</text>
+
+  <!-- footer -->
+  <line x1="60" y1="1468" x2="1140" y2="1468" stroke="#3a3f45"/>
+  <text x="60" y="1504" fill="#8d8778" font-size="14">Drafted with Claude from the project repo, design docs and server config, then fact-checked by the team.</text>
+  <text x="60" y="1528" fill="#8d8778" font-size="14">Story by Lauren and Jack · Map: Falcon's Rock by Studio-Winthor · Not affiliated with Mojang.</text>
+</svg>
