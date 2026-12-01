@@ -30,6 +30,7 @@ PAGES = [
 ]
 
 NAV = [
+    ("index.html#classes", "Classes"),
     ("index.html#parts", "The four parts"),
     ("01-visualize/overview.html", "Overview"),
     ("02-document/guide.html", "Guide"),
@@ -46,7 +47,7 @@ def topbar(prefix, current):
     )
     return (
         '<header class="topbar"><div class="wrap">'
-        f'<a class="brand" href="{prefix}index.html"><span class="sigil" aria-hidden="true"></span>The Grey Plague</a>'
+        f'<a class="brand" href="{prefix}index.html"><span class="block" aria-hidden="true"></span>The Grey Plague</a>'
         f'{links}</div></header>'
     )
 
@@ -78,6 +79,7 @@ def render(md_path, title, crumb):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} · The Grey Plague</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap">
 <link rel="stylesheet" href="{prefix}assets/site.css">
 </head>
 <body>
