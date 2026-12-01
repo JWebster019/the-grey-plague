@@ -51,7 +51,7 @@ Every entry below comes from the git history of the game repository, JWebster019
 
 ### Fixed
 - **Lumina** no longer guesses keybinds: guessed keys are dropped from her answers in code. `9bd6e30` (Nov 9)
-- **Lumina** reaches Ollama on 127.0.0.1 and shows the real connection error. `597504d` (Nov 9)
+- **Lumina** reaches the local AI model and shows the real connection error. `597504d` (Nov 9)
 - **Class XP config** and the reset mod's build classpath. `ab62f5b` (Nov 13)
 - **Coin and Purse** uses the server's reassigned quest IDs. `f03bfdd` (Nov 8)
 

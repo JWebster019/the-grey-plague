@@ -3,9 +3,9 @@
 > **Status: plan only.** Nothing has been run yet. The tests will be run by Claude operating the real game client on Jack's desktop (computer use), connected to the live server. Results, versions and evidence get filled in when they run.
 
 ## Environment (fill in at run time)
-- Client: CurseForge "RPG Template" instance on DESKTOP-DULQG4I, Minecraft Java 1.21.1, NeoForge ___
+- Client: CurseForge "RPG Template" instance, Minecraft Java 1.21.1, NeoForge ___
 - Client mods: rpg_guide 0.2.0, rpg_assets 1.0.0, rpg_keys 1.0.0
-- Server: JWeb-LaptopSrv, NeoForge 21.1.259, deployed from branch `claude/project-thread-m1fo4t` (game repo commit ___)
+- Server: the server laptop, NeoForge 21.1.259, deployed from branch `claude/project-thread-m1fo4t` (game repo commit ___)
 - Test account: ___ (fresh progress, reset with `rpg:dev/reset_me`)
 - Date/time: ___
 
