@@ -36,6 +36,7 @@ PAGES = [  # path, page title, crumb
 SITE_PAGES = ["index.html", "01-visualize/overview.html", "02-document/guide.html"] + [p[:-3] + ".html" for p, _, _ in PAGES]
 
 NAV = [
+    ("index.html#trailer", "Trailer"),
     ("index.html#classes", "Classes"),
     ("index.html#lumina", "Lumina"),
     ("index.html#parts", "The four parts"),

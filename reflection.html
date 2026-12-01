@@ -222,6 +222,23 @@ footer.site::before{content:"";display:block;height:28px;margin-bottom:2.2rem;
   background:linear-gradient(90deg,rgba(0,0,0,.14) 50%,transparent 50%) 0 0/32px 100%,linear-gradient(var(--grass) 0 8px,var(--grass-dark) 8px 11px,var(--dirt) 11px)}
 footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
 
+/* trailer */
+.band-trailer{background:linear-gradient(180deg,rgba(183,123,255,.10),transparent 70%)}
+.reel{padding:.6rem;border-top:6px solid var(--amethyst)}
+.reel-frame{position:relative;aspect-ratio:16/9;background:#07080f;border:2px solid #0c0f19;overflow:hidden}
+.reel-frame video{display:block;width:100%;height:100%;background:#000}
+.reel-frame video[hidden],.reel-ph[hidden],.reel-preview[hidden]{display:none}
+.reel-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;padding:1.5rem;text-align:center;
+  background:radial-gradient(ellipse at 50% 120%,rgba(93,187,63,.25),transparent 55%),radial-gradient(circle at 78% 22%,rgba(255,243,160,.18),transparent 18%),linear-gradient(180deg,#1b1438,#0b0c18)}
+.reel-ph b{font:700 clamp(1.3rem,3vw,2rem)/1.1 var(--pixel);color:var(--parch);text-shadow:3px 3px 0 rgba(0,0,0,.6)}
+.reel-ph span:not(.play){max-width:34rem;color:var(--muted);font-size:.95rem}
+.reel-ph .play{width:clamp(64px,9vw,96px);aspect-ratio:1;background:var(--stone-2);border:3px solid #0c0f19;position:relative;
+  box-shadow:inset 3px 3px 0 rgba(255,255,255,.15),inset -3px -3px 0 rgba(0,0,0,.4)}
+.reel-ph .play::after{content:"";position:absolute;left:36%;top:26%;border-style:solid;border-width:clamp(16px,2.2vw,24px) 0 clamp(16px,2.2vw,24px) clamp(24px,3.4vw,36px);border-color:transparent transparent transparent var(--gold)}
+.reel-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem 1.2rem;padding:.8rem .4rem .3rem}
+.reel-preview{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem}
+.reel-preview audio{height:36px;max-width:100%}
+
 /* Lumina */
 .band-lumina{background:radial-gradient(ellipse at 85% 0%,rgba(255,207,63,.10),transparent 55%),linear-gradient(180deg,rgba(183,123,255,.06),transparent 60%)}
 .lum-intro{display:grid;grid-template-columns:1.05fr 1fr;gap:1rem;margin-bottom:2.2rem}
@@ -274,7 +291,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
 <!-- /SITE:HEAD -->
 </head>
 <body>
-<!-- SITE:TOP --><header class="topbar"><div class="wrap"><a class="brand" href="index.html"><span class="block" aria-hidden="true"></span>The Grey Plague</a><nav class="navlinks" aria-label="Site"><a class="nav" href="index.html#classes">Classes</a><a class="nav" href="index.html#lumina">Lumina</a><a class="nav" href="index.html#parts">The four parts</a><a class="nav" href="01-visualize/overview.html">Overview</a><a class="nav" href="02-document/guide.html">Guide</a><a class="nav" href="04-prove/changelog.html">Changelog</a><a class="nav" href="build-notes.html">Build notes</a><a class="nav" href="tool-log.html">Tool log</a></nav></div></header><!-- /SITE:TOP -->
+<!-- SITE:TOP --><header class="topbar"><div class="wrap"><a class="brand" href="index.html"><span class="block" aria-hidden="true"></span>The Grey Plague</a><nav class="navlinks" aria-label="Site"><a class="nav" href="index.html#trailer">Trailer</a><a class="nav" href="index.html#classes">Classes</a><a class="nav" href="index.html#lumina">Lumina</a><a class="nav" href="index.html#parts">The four parts</a><a class="nav" href="01-visualize/overview.html">Overview</a><a class="nav" href="02-document/guide.html">Guide</a><a class="nav" href="04-prove/changelog.html">Changelog</a><a class="nav" href="build-notes.html">Build notes</a><a class="nav" href="tool-log.html">Tool log</a></nav></div></header><!-- /SITE:TOP -->
 <header class="doc-head"><div class="wrap narrow">
   <div class="crumbs"><a href="index.html">Handoff</a> / Across all parts</div>
   <h1>Reflection</h1>
