@@ -141,15 +141,28 @@ section+section{border-top:3px solid #0c0f19}
 .stats{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.3rem}
 .stats li{font-size:.78rem;padding:.15rem .45rem;background:rgba(0,0,0,.28);border:1px solid var(--edge)}
 .stats li.up{color:#a8f08f}.stats li.down{color:#ff9a8f}.stats li.mana{color:#8fd8ff}
-.cls details{border-top:2px dashed var(--edge);padding-top:.5rem;margin-top:auto}
-.cls summary{cursor:pointer;font:700 .92rem/1.2 var(--pixel);color:var(--gold);list-style:none}
-.cls summary::-webkit-details-marker{display:none}
-.cls summary::before{content:"▶ ";font-size:.7rem}
-.cls details[open] summary::before{content:"▼ "}
-.cls dl{margin:.5rem 0 0;font-size:.86rem}
-.cls dt{color:var(--parch);font-weight:700;margin-top:.45rem}
-.cls dd{margin:0;color:var(--text)}
-.cls dd em{color:var(--diamond);font-style:normal}
+.cls{transition:transform .15s ease,box-shadow .15s ease}
+.cls.open{transform:translateY(-3px);box-shadow:0 0 0 3px var(--c),0 10px 24px rgba(0,0,0,.45)}
+.more-btn{margin-top:auto;align-self:stretch;text-align:left;cursor:pointer;font:700 .92rem/1.2 var(--pixel);color:var(--gold);
+  background:none;border:0;border-top:2px dashed var(--edge);padding:.6rem 0 0}
+.more-btn::after{content:" ▶";font-size:.7rem}
+.more-btn[aria-expanded=true]::after{content:" ▼"}
+.more-btn:hover,.more-btn:focus-visible{color:#fff}
+.js-classes .cls-more{display:none}
+.cls-more dl,.cls-detail dl{margin:0;font-size:.88rem}
+.cls-more dt,.cls-detail dt{color:var(--parch);font-weight:700;margin-top:.45rem}
+.cls-more dd,.cls-detail dd{margin:0;color:var(--text)}
+.cls-more dd em,.cls-detail dd em{color:var(--diamond);font-style:normal}
+.cls-detail{grid-column:1/-1;position:relative;padding:1.1rem 1.2rem 1.2rem;border-top:6px solid var(--c);animation:pop .18s ease-out}
+.cls-detail[hidden]{display:none}
+.cls-detail h3{font:700 1.25rem/1 var(--pixel);color:var(--c);margin:0 2.5rem .4rem 0;text-shadow:2px 2px 0 rgba(0,0,0,.5)}
+.cls-detail dl{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem 1.4rem}
+.cls-detail dt{margin-top:0}
+.cls-detail .close{position:absolute;top:.7rem;right:.8rem;width:32px;height:32px;cursor:pointer;font:700 1rem/1 var(--pixel);color:var(--text);
+  background:var(--stone-2);border:3px solid #0c0f19;box-shadow:inset 2px 2px 0 rgba(255,255,255,.18),inset -2px -2px 0 rgba(0,0,0,.35)}
+.cls-detail .close:hover{background:var(--redstone);color:#fff}
+@keyframes pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cls,.cls-detail{transition:none;animation:none}}
 .note{font-size:.88rem;color:var(--muted);margin-top:1.2rem}
 
 /* generic cards */
@@ -210,13 +223,13 @@ footer.site::before{content:"";display:block;height:28px;margin-bottom:2.2rem;
   background:linear-gradient(90deg,rgba(0,0,0,.14) 50%,transparent 50%) 0 0/32px 100%,linear-gradient(var(--grass) 0 8px,var(--grass-dark) 8px 11px,var(--dirt) 11px)}
 footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
 
-@media (max-width:1000px){.classes{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:1000px){.classes{grid-template-columns:repeat(2,1fr)}.cls-detail dl{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:860px){
   .hero-grid,.parts,.grid3{grid-template-columns:1fr}
   .hero{padding:3.4rem 0 5rem}
   .hero .moon{display:none}
 }
-@media (max-width:520px){.classes{grid-template-columns:1fr}}
+@media (max-width:520px){.classes{grid-template-columns:1fr}.cls-detail dl{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 @media print{.topbar,.hero .ground,footer.site::before{display:none}body{background:#fff;color:#111}h1,h2,h3{color:#111;text-shadow:none}}
 </style>
@@ -268,135 +281,136 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
   </div>
   <div class="classes" id="class-grid">
       <!-- CLASSES:START -->
-      <article class="cls panel" style="--c:#ff5a4a" data-tags="Melee Tank">
+      <article class="cls panel" id="cls-fighter" style="--c:#ff5a4a" data-name="Fighter" data-tags="Melee Tank">
         <div class="top"><div class="icon"><svg width="36" height="36" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="10" y="0" width="1" height="1" fill="#eef3f6"/><rect x="11" y="0" width="1" height="1" fill="#eef3f6"/><rect x="9" y="1" width="1" height="1" fill="#eef3f6"/><rect x="10" y="1" width="1" height="1" fill="#a9bcc8"/><rect x="11" y="1" width="1" height="1" fill="#eef3f6"/><rect x="8" y="2" width="1" height="1" fill="#eef3f6"/><rect x="9" y="2" width="1" height="1" fill="#a9bcc8"/><rect x="10" y="2" width="1" height="1" fill="#eef3f6"/><rect x="7" y="3" width="1" height="1" fill="#eef3f6"/><rect x="8" y="3" width="1" height="1" fill="#a9bcc8"/><rect x="9" y="3" width="1" height="1" fill="#eef3f6"/><rect x="6" y="4" width="1" height="1" fill="#eef3f6"/><rect x="7" y="4" width="1" height="1" fill="#a9bcc8"/><rect x="8" y="4" width="1" height="1" fill="#eef3f6"/><rect x="5" y="5" width="1" height="1" fill="#eef3f6"/><rect x="6" y="5" width="1" height="1" fill="#a9bcc8"/><rect x="7" y="5" width="1" height="1" fill="#eef3f6"/><rect x="1" y="6" width="1" height="1" fill="#ffcf3f"/><rect x="4" y="6" width="1" height="1" fill="#eef3f6"/><rect x="5" y="6" width="1" height="1" fill="#a9bcc8"/><rect x="6" y="6" width="1" height="1" fill="#eef3f6"/><rect x="2" y="7" width="1" height="1" fill="#ffcf3f"/><rect x="3" y="7" width="1" height="1" fill="#eef3f6"/><rect x="4" y="7" width="1" height="1" fill="#a9bcc8"/><rect x="5" y="7" width="1" height="1" fill="#eef3f6"/><rect x="3" y="8" width="1" height="1" fill="#ffcf3f"/><rect x="4" y="8" width="1" height="1" fill="#eef3f6"/><rect x="2" y="9" width="1" height="1" fill="#8a5a2b"/><rect x="3" y="9" width="1" height="1" fill="#5a3a1c"/><rect x="4" y="9" width="1" height="1" fill="#ffcf3f"/><rect x="1" y="10" width="1" height="1" fill="#8a5a2b"/><rect x="2" y="10" width="1" height="1" fill="#5a3a1c"/><rect x="5" y="10" width="1" height="1" fill="#ffcf3f"/><rect x="0" y="11" width="1" height="1" fill="#8a5a2b"/><rect x="1" y="11" width="1" height="1" fill="#5a3a1c"/></svg></div><div><h3>Fighter</h3><div class="role">Front-line melee</div></div></div>
         <div class="style"><span>Melee</span><span>Tank</span></div>
         <div class="hearts" aria-label="12 hearts"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="bonus"></i><i class="bonus"></i><small>12 hearts</small></div>
         <ul class="stats"><li class="up">+2 armor</li><li class="up">+1 attack damage</li></ul>
         <p class="small" style="margin:0">You want to be in the thick of it and take hits for the group.</p>
-        <details>
-          <summary>What you get</summary>
+        <button type="button" class="more-btn" aria-expanded="false" aria-controls="class-detail">What you get</button>
+        <div class="cls-more">
           <dl>
-            <dt>Starting gear</dt><dd>Iron sword, shield, leather chestplate, 8 bread</dd>
-            <dt>Spells from day one</dt><dd>None. Abilities come from your skill tree (K).</dd>
-            <dt>First tree ability</dt><dd><em>Charge</em>: dash forward and knock aside whatever is in the way</dd>
-            <dt>Subclass later</dt><dd><b>Champion</b> (Echoing Strikes, Blood Slash) or <b>Warlord</b> (Stomp, Shockwave)</dd>
+            <div><dt>Starting gear</dt><dd>Iron sword, shield, leather chestplate, 8 bread</dd></div>
+            <div><dt>Spells from day one</dt><dd>None. Abilities come from your skill tree (K).</dd></div>
+            <div><dt>First tree ability</dt><dd><em>Charge</em>: dash forward and knock aside whatever is in the way</dd></div>
+            <div><dt>Subclass later</dt><dd><b>Champion</b> (Echoing Strikes, Blood Slash) or <b>Warlord</b> (Stomp, Shockwave)</dd></div>
           </dl>
-        </details>
+        </div>
       </article>
-      <article class="cls panel" style="--c:#6bd14a" data-tags="Ranged">
+      <article class="cls panel" id="cls-ranger" style="--c:#6bd14a" data-name="Ranger" data-tags="Ranged">
         <div class="top"><div class="icon"><svg width="36" height="36" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="0" width="1" height="1" fill="#8a5a2b"/><rect x="7" y="0" width="1" height="1" fill="#8a5a2b"/><rect x="8" y="0" width="1" height="1" fill="#8a5a2b"/><rect x="5" y="1" width="1" height="1" fill="#8a5a2b"/><rect x="9" y="1" width="1" height="1" fill="#eef3f6"/><rect x="4" y="2" width="1" height="1" fill="#8a5a2b"/><rect x="9" y="2" width="1" height="1" fill="#eef3f6"/><rect x="3" y="3" width="1" height="1" fill="#8a5a2b"/><rect x="9" y="3" width="1" height="1" fill="#eef3f6"/><rect x="2" y="4" width="1" height="1" fill="#8a5a2b"/><rect x="9" y="4" width="1" height="1" fill="#eef3f6"/><rect x="1" y="5" width="1" height="1" fill="#8a5a2b"/><rect x="9" y="5" width="1" height="1" fill="#eef3f6"/><rect x="1" y="6" width="1" height="1" fill="#8a5a2b"/><rect x="9" y="6" width="1" height="1" fill="#eef3f6"/><rect x="2" y="7" width="1" height="1" fill="#8a5a2b"/><rect x="9" y="7" width="1" height="1" fill="#eef3f6"/><rect x="3" y="8" width="1" height="1" fill="#8a5a2b"/><rect x="9" y="8" width="1" height="1" fill="#eef3f6"/><rect x="4" y="9" width="1" height="1" fill="#8a5a2b"/><rect x="9" y="9" width="1" height="1" fill="#eef3f6"/><rect x="5" y="10" width="1" height="1" fill="#8a5a2b"/><rect x="9" y="10" width="1" height="1" fill="#eef3f6"/><rect x="6" y="11" width="1" height="1" fill="#8a5a2b"/><rect x="7" y="11" width="1" height="1" fill="#8a5a2b"/><rect x="8" y="11" width="1" height="1" fill="#8a5a2b"/></svg></div><div><h3>Ranger</h3><div class="role">Bow and scouting</div></div></div>
         <div class="style"><span>Ranged</span></div>
         <div class="hearts" aria-label="11 hearts"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="bonus"></i><small>11 hearts</small></div>
         <ul class="stats"><li class="up">+10% speed</li><li class="up">+10% ranged damage</li></ul>
         <p class="small" style="margin:0">You like fighting from a distance and never running out of arrows.</p>
-        <details>
-          <summary>What you get</summary>
+        <button type="button" class="more-btn" aria-expanded="false" aria-controls="class-detail">What you get</button>
+        <div class="cls-more">
           <dl>
-            <dt>Starting gear</dt><dd>Ranger Longbow (Infinity), leather cap, 8 bread</dd>
-            <dt>Spells from day one</dt><dd>None. Abilities come from your skill tree (K).</dd>
-            <dt>First tree ability</dt><dd><em>Arrow Volley</em>: a rain of arrows on the spot you aim at</dd>
-            <dt>Subclass later</dt><dd><b>Marksman</b> (Fire Arrow, Magic Arrow) or <b>Warden</b> (Poison Arrow, Root)</dd>
+            <div><dt>Starting gear</dt><dd>Ranger Longbow (Infinity), leather cap, 8 bread</dd></div>
+            <div><dt>Spells from day one</dt><dd>None. Abilities come from your skill tree (K).</dd></div>
+            <div><dt>First tree ability</dt><dd><em>Arrow Volley</em>: a rain of arrows on the spot you aim at</dd></div>
+            <div><dt>Subclass later</dt><dd><b>Marksman</b> (Fire Arrow, Magic Arrow) or <b>Warden</b> (Poison Arrow, Root)</dd></div>
           </dl>
-        </details>
+        </div>
       </article>
-      <article class="cls panel" style="--c:#c08bff" data-tags="Magic">
+      <article class="cls panel" id="cls-mage" style="--c:#c08bff" data-name="Mage" data-tags="Magic">
         <div class="top"><div class="icon"><svg width="36" height="36" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="8" y="0" width="1" height="1" fill="#c08bff"/><rect x="9" y="0" width="1" height="1" fill="#c08bff"/><rect x="7" y="1" width="1" height="1" fill="#c08bff"/><rect x="8" y="1" width="1" height="1" fill="#7d3fd6"/><rect x="9" y="1" width="1" height="1" fill="#7d3fd6"/><rect x="10" y="1" width="1" height="1" fill="#c08bff"/><rect x="7" y="2" width="1" height="1" fill="#c08bff"/><rect x="8" y="2" width="1" height="1" fill="#7d3fd6"/><rect x="9" y="2" width="1" height="1" fill="#7d3fd6"/><rect x="10" y="2" width="1" height="1" fill="#c08bff"/><rect x="8" y="3" width="1" height="1" fill="#c08bff"/><rect x="9" y="3" width="1" height="1" fill="#c08bff"/><rect x="7" y="4" width="1" height="1" fill="#8a5a2b"/><rect x="6" y="5" width="1" height="1" fill="#8a5a2b"/><rect x="5" y="6" width="1" height="1" fill="#8a5a2b"/><rect x="4" y="7" width="1" height="1" fill="#8a5a2b"/><rect x="3" y="8" width="1" height="1" fill="#8a5a2b"/><rect x="2" y="9" width="1" height="1" fill="#8a5a2b"/><rect x="1" y="10" width="1" height="1" fill="#8a5a2b"/><rect x="0" y="11" width="1" height="1" fill="#8a5a2b"/></svg></div><div><h3>Mage</h3><div class="role">Spells, glass cannon</div></div></div>
         <div class="style"><span>Magic</span></div>
         <div class="hearts" aria-label="9 hearts"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="lost"></i><small>9 hearts</small></div>
         <ul class="stats"><li class="mana">+50 mana</li><li class="up">cooldowns halved</li><li class="mana">+25% mana regen</li></ul>
         <p class="small" style="margin:0">You want the most spells from day one, and can keep your distance.</p>
-        <details>
-          <summary>What you get</summary>
+        <button type="button" class="more-btn" aria-expanded="false" aria-controls="class-detail">What you get</button>
+        <div class="cls-more">
           <dl>
-            <dt>Starting gear</dt><dd>Class spell book, leather chestplate, 2 healing potions</dd>
-            <dt>Spells from day one</dt><dd><em>Firebolt, Icicle, Magic Missile, Ball Lightning, Shield</em></dd>
-            <dt>First tree ability</dt><dd><em>Counterspell</em>: cancel the magic around you</dd>
-            <dt>Subclass later</dt><dd><b>Pyromancer</b> (Fireball, Blaze Storm) or <b>Arcanist</b> (Ray of Frost, Teleport)</dd>
+            <div><dt>Starting gear</dt><dd>Class spell book, leather chestplate, 2 healing potions</dd></div>
+            <div><dt>Spells from day one</dt><dd><em>Firebolt, Icicle, Magic Missile, Ball Lightning, Shield</em></dd></div>
+            <div><dt>First tree ability</dt><dd><em>Counterspell</em>: cancel the magic around you</dd></div>
+            <div><dt>Subclass later</dt><dd><b>Pyromancer</b> (Fireball, Blaze Storm) or <b>Arcanist</b> (Ray of Frost, Teleport)</dd></div>
           </dl>
-        </details>
+        </div>
       </article>
-      <article class="cls panel" style="--c:#b9bfd6" data-tags="Melee Stealth">
+      <article class="cls panel" id="cls-rogue" style="--c:#b9bfd6" data-name="Rogue" data-tags="Melee Stealth">
         <div class="top"><div class="icon"><svg width="36" height="36" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="9" y="1" width="1" height="1" fill="#eef3f6"/><rect x="10" y="1" width="1" height="1" fill="#eef3f6"/><rect x="8" y="2" width="1" height="1" fill="#eef3f6"/><rect x="9" y="2" width="1" height="1" fill="#a9bcc8"/><rect x="10" y="2" width="1" height="1" fill="#eef3f6"/><rect x="7" y="3" width="1" height="1" fill="#eef3f6"/><rect x="8" y="3" width="1" height="1" fill="#a9bcc8"/><rect x="9" y="3" width="1" height="1" fill="#eef3f6"/><rect x="6" y="4" width="1" height="1" fill="#eef3f6"/><rect x="7" y="4" width="1" height="1" fill="#a9bcc8"/><rect x="8" y="4" width="1" height="1" fill="#eef3f6"/><rect x="5" y="5" width="1" height="1" fill="#eef3f6"/><rect x="6" y="5" width="1" height="1" fill="#a9bcc8"/><rect x="7" y="5" width="1" height="1" fill="#eef3f6"/><rect x="2" y="6" width="1" height="1" fill="#ffcf3f"/><rect x="4" y="6" width="1" height="1" fill="#eef3f6"/><rect x="5" y="6" width="1" height="1" fill="#a9bcc8"/><rect x="6" y="6" width="1" height="1" fill="#eef3f6"/><rect x="3" y="7" width="1" height="1" fill="#ffcf3f"/><rect x="4" y="7" width="1" height="1" fill="#a9bcc8"/><rect x="5" y="7" width="1" height="1" fill="#eef3f6"/><rect x="4" y="8" width="1" height="1" fill="#ffcf3f"/><rect x="3" y="9" width="1" height="1" fill="#2a2a33"/><rect x="4" y="9" width="1" height="1" fill="#ffcf3f"/><rect x="2" y="10" width="1" height="1" fill="#2a2a33"/><rect x="3" y="10" width="1" height="1" fill="#2a2a33"/><rect x="1" y="11" width="1" height="1" fill="#2a2a33"/><rect x="2" y="11" width="1" height="1" fill="#2a2a33"/></svg></div><div><h3>Rogue</h3><div class="role">Fast, strikes first</div></div></div>
         <div class="style"><span>Melee</span><span>Stealth</span></div>
         <div class="hearts" aria-label="10 hearts"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><small>10 hearts</small></div>
         <ul class="stats"><li class="up">+15% speed</li><li class="up">+10% attack speed</li><li class="up">+1 luck</li></ul>
         <p class="small" style="margin:0">You like speed, surprise and getting out before the fight turns.</p>
-        <details>
-          <summary>What you get</summary>
+        <button type="button" class="more-btn" aria-expanded="false" aria-controls="class-detail">What you get</button>
+        <div class="cls-more">
           <dl>
-            <dt>Starting gear</dt><dd>Dagger (iron sword), leather boots, 8 bread</dd>
-            <dt>Spells from day one</dt><dd>None. Abilities come from your skill tree (K).</dd>
-            <dt>First tree ability</dt><dd><em>Evasion</em>: for a while, you slip away from incoming hits</dd>
-            <dt>Subclass later</dt><dd><b>Assassin</b> (Shadow Slash, Heartstop) or <b>Shadowdancer</b> (Invisibility, Blood Step)</dd>
+            <div><dt>Starting gear</dt><dd>Dagger (iron sword), leather boots, 8 bread</dd></div>
+            <div><dt>Spells from day one</dt><dd>None. Abilities come from your skill tree (K).</dd></div>
+            <div><dt>First tree ability</dt><dd><em>Evasion</em>: for a while, you slip away from incoming hits</dd></div>
+            <div><dt>Subclass later</dt><dd><b>Assassin</b> (Shadow Slash, Heartstop) or <b>Shadowdancer</b> (Invisibility, Blood Step)</dd></div>
           </dl>
-        </details>
+        </div>
       </article>
-      <article class="cls panel" style="--c:#fff07a" data-tags="Magic Support">
+      <article class="cls panel" id="cls-cleric" style="--c:#fff07a" data-name="Cleric" data-tags="Magic Support">
         <div class="top"><div class="icon"><svg width="36" height="36" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="0" width="1" height="1" fill="#fff3a0"/><rect x="5" y="0" width="1" height="1" fill="#ffcf3f"/><rect x="6" y="0" width="1" height="1" fill="#ffcf3f"/><rect x="7" y="0" width="1" height="1" fill="#fff3a0"/><rect x="4" y="1" width="1" height="1" fill="#fff3a0"/><rect x="5" y="1" width="1" height="1" fill="#ffcf3f"/><rect x="6" y="1" width="1" height="1" fill="#6bd14a"/><rect x="7" y="1" width="1" height="1" fill="#fff3a0"/><rect x="4" y="2" width="1" height="1" fill="#fff3a0"/><rect x="5" y="2" width="1" height="1" fill="#ffcf3f"/><rect x="6" y="2" width="1" height="1" fill="#ffcf3f"/><rect x="7" y="2" width="1" height="1" fill="#fff3a0"/><rect x="0" y="3" width="1" height="1" fill="#fff3a0"/><rect x="1" y="3" width="1" height="1" fill="#fff3a0"/><rect x="2" y="3" width="1" height="1" fill="#fff3a0"/><rect x="3" y="3" width="1" height="1" fill="#fff3a0"/><rect x="4" y="3" width="1" height="1" fill="#fff3a0"/><rect x="5" y="3" width="1" height="1" fill="#ffcf3f"/><rect x="6" y="3" width="1" height="1" fill="#ffcf3f"/><rect x="7" y="3" width="1" height="1" fill="#fff3a0"/><rect x="8" y="3" width="1" height="1" fill="#fff3a0"/><rect x="9" y="3" width="1" height="1" fill="#fff3a0"/><rect x="10" y="3" width="1" height="1" fill="#fff3a0"/><rect x="11" y="3" width="1" height="1" fill="#fff3a0"/><rect x="0" y="4" width="1" height="1" fill="#fff3a0"/><rect x="1" y="4" width="1" height="1" fill="#ffcf3f"/><rect x="2" y="4" width="1" height="1" fill="#ffcf3f"/><rect x="3" y="4" width="1" height="1" fill="#ffcf3f"/><rect x="4" y="4" width="1" height="1" fill="#ffcf3f"/><rect x="5" y="4" width="1" height="1" fill="#ffcf3f"/><rect x="6" y="4" width="1" height="1" fill="#ffcf3f"/><rect x="7" y="4" width="1" height="1" fill="#ffcf3f"/><rect x="8" y="4" width="1" height="1" fill="#ffcf3f"/><rect x="9" y="4" width="1" height="1" fill="#ffcf3f"/><rect x="10" y="4" width="1" height="1" fill="#ffcf3f"/><rect x="11" y="4" width="1" height="1" fill="#fff3a0"/><rect x="0" y="5" width="1" height="1" fill="#fff3a0"/><rect x="1" y="5" width="1" height="1" fill="#ffcf3f"/><rect x="2" y="5" width="1" height="1" fill="#ffcf3f"/><rect x="3" y="5" width="1" height="1" fill="#ffcf3f"/><rect x="4" y="5" width="1" height="1" fill="#ffcf3f"/><rect x="5" y="5" width="1" height="1" fill="#ffcf3f"/><rect x="6" y="5" width="1" height="1" fill="#ffcf3f"/><rect x="7" y="5" width="1" height="1" fill="#ffcf3f"/><rect x="8" y="5" width="1" height="1" fill="#ffcf3f"/><rect x="9" y="5" width="1" height="1" fill="#ffcf3f"/><rect x="10" y="5" width="1" height="1" fill="#ffcf3f"/><rect x="11" y="5" width="1" height="1" fill="#fff3a0"/><rect x="0" y="6" width="1" height="1" fill="#fff3a0"/><rect x="1" y="6" width="1" height="1" fill="#fff3a0"/><rect x="2" y="6" width="1" height="1" fill="#fff3a0"/><rect x="3" y="6" width="1" height="1" fill="#fff3a0"/><rect x="4" y="6" width="1" height="1" fill="#fff3a0"/><rect x="5" y="6" width="1" height="1" fill="#ffcf3f"/><rect x="6" y="6" width="1" height="1" fill="#ffcf3f"/><rect x="7" y="6" width="1" height="1" fill="#fff3a0"/><rect x="8" y="6" width="1" height="1" fill="#fff3a0"/><rect x="9" y="6" width="1" height="1" fill="#fff3a0"/><rect x="10" y="6" width="1" height="1" fill="#fff3a0"/><rect x="11" y="6" width="1" height="1" fill="#fff3a0"/><rect x="4" y="7" width="1" height="1" fill="#fff3a0"/><rect x="5" y="7" width="1" height="1" fill="#ffcf3f"/><rect x="6" y="7" width="1" height="1" fill="#ffcf3f"/><rect x="7" y="7" width="1" height="1" fill="#fff3a0"/><rect x="4" y="8" width="1" height="1" fill="#fff3a0"/><rect x="5" y="8" width="1" height="1" fill="#ffcf3f"/><rect x="6" y="8" width="1" height="1" fill="#ffcf3f"/><rect x="7" y="8" width="1" height="1" fill="#fff3a0"/><rect x="4" y="9" width="1" height="1" fill="#fff3a0"/><rect x="5" y="9" width="1" height="1" fill="#ffcf3f"/><rect x="6" y="9" width="1" height="1" fill="#ffcf3f"/><rect x="7" y="9" width="1" height="1" fill="#fff3a0"/><rect x="4" y="10" width="1" height="1" fill="#fff3a0"/><rect x="5" y="10" width="1" height="1" fill="#ffcf3f"/><rect x="6" y="10" width="1" height="1" fill="#ffcf3f"/><rect x="7" y="10" width="1" height="1" fill="#fff3a0"/><rect x="4" y="11" width="1" height="1" fill="#fff3a0"/><rect x="5" y="11" width="1" height="1" fill="#fff3a0"/><rect x="6" y="11" width="1" height="1" fill="#fff3a0"/><rect x="7" y="11" width="1" height="1" fill="#fff3a0"/></svg></div><div><h3>Cleric</h3><div class="role">Healer and support</div></div></div>
         <div class="style"><span>Magic</span><span>Support</span></div>
         <div class="hearts" aria-label="11 hearts"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="bonus"></i><small>11 hearts</small></div>
         <ul class="stats"><li class="mana">+25 mana</li><li class="up">cooldowns halved</li><li class="mana">+25% mana regen</li></ul>
         <p class="small" style="margin:0">You play with friends and want to keep everyone standing.</p>
-        <details>
-          <summary>What you get</summary>
+        <button type="button" class="more-btn" aria-expanded="false" aria-controls="class-detail">What you get</button>
+        <div class="cls-more">
           <dl>
-            <dt>Starting gear</dt><dd>Cleric&#x27;s Club, shield, 4 healing potions, class spell book</dd>
-            <dt>Spells from day one</dt><dd><em>Wisp, Guiding Bolt, Divine Smite, Heal, Healing Circle</em></dd>
-            <dt>First tree ability</dt><dd><em>Cleanse</em>: wash bad effects like poison off yourself</dd>
-            <dt>Subclass later</dt><dd><b>Hospitaller</b> (Greater Heal, stronger Healing Circle) or <b>Inquisitor</b> (stronger Wisp, Sunbeam)</dd>
+            <div><dt>Starting gear</dt><dd>Cleric&#x27;s Club, shield, 4 healing potions, class spell book</dd></div>
+            <div><dt>Spells from day one</dt><dd><em>Wisp, Guiding Bolt, Divine Smite, Heal, Healing Circle</em></dd></div>
+            <div><dt>First tree ability</dt><dd><em>Cleanse</em>: wash bad effects like poison off yourself</dd></div>
+            <div><dt>Subclass later</dt><dd><b>Hospitaller</b> (Greater Heal, stronger Healing Circle) or <b>Inquisitor</b> (stronger Wisp, Sunbeam)</dd></div>
           </dl>
-        </details>
+        </div>
       </article>
-      <article class="cls panel" style="--c:#ffb43f" data-tags="Melee Tank Support">
+      <article class="cls panel" id="cls-paladin" style="--c:#ffb43f" data-name="Paladin" data-tags="Melee Tank Support">
         <div class="top"><div class="icon"><svg width="36" height="36" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="0" width="1" height="1" fill="#a9bcc8"/><rect x="2" y="0" width="1" height="1" fill="#a9bcc8"/><rect x="3" y="0" width="1" height="1" fill="#a9bcc8"/><rect x="4" y="0" width="1" height="1" fill="#a9bcc8"/><rect x="5" y="0" width="1" height="1" fill="#a9bcc8"/><rect x="6" y="0" width="1" height="1" fill="#a9bcc8"/><rect x="7" y="0" width="1" height="1" fill="#a9bcc8"/><rect x="8" y="0" width="1" height="1" fill="#a9bcc8"/><rect x="9" y="0" width="1" height="1" fill="#a9bcc8"/><rect x="10" y="0" width="1" height="1" fill="#a9bcc8"/><rect x="0" y="1" width="1" height="1" fill="#a9bcc8"/><rect x="1" y="1" width="1" height="1" fill="#eef3f6"/><rect x="2" y="1" width="1" height="1" fill="#eef3f6"/><rect x="3" y="1" width="1" height="1" fill="#eef3f6"/><rect x="4" y="1" width="1" height="1" fill="#eef3f6"/><rect x="5" y="1" width="1" height="1" fill="#ffcf3f"/><rect x="6" y="1" width="1" height="1" fill="#ffcf3f"/><rect x="7" y="1" width="1" height="1" fill="#eef3f6"/><rect x="8" y="1" width="1" height="1" fill="#eef3f6"/><rect x="9" y="1" width="1" height="1" fill="#eef3f6"/><rect x="10" y="1" width="1" height="1" fill="#eef3f6"/><rect x="11" y="1" width="1" height="1" fill="#a9bcc8"/><rect x="0" y="2" width="1" height="1" fill="#a9bcc8"/><rect x="1" y="2" width="1" height="1" fill="#eef3f6"/><rect x="2" y="2" width="1" height="1" fill="#eef3f6"/><rect x="3" y="2" width="1" height="1" fill="#eef3f6"/><rect x="4" y="2" width="1" height="1" fill="#eef3f6"/><rect x="5" y="2" width="1" height="1" fill="#ffcf3f"/><rect x="6" y="2" width="1" height="1" fill="#ffcf3f"/><rect x="7" y="2" width="1" height="1" fill="#eef3f6"/><rect x="8" y="2" width="1" height="1" fill="#eef3f6"/><rect x="9" y="2" width="1" height="1" fill="#eef3f6"/><rect x="10" y="2" width="1" height="1" fill="#eef3f6"/><rect x="11" y="2" width="1" height="1" fill="#a9bcc8"/><rect x="0" y="3" width="1" height="1" fill="#a9bcc8"/><rect x="1" y="3" width="1" height="1" fill="#eef3f6"/><rect x="2" y="3" width="1" height="1" fill="#eef3f6"/><rect x="3" y="3" width="1" height="1" fill="#eef3f6"/><rect x="4" y="3" width="1" height="1" fill="#eef3f6"/><rect x="5" y="3" width="1" height="1" fill="#ffcf3f"/><rect x="6" y="3" width="1" height="1" fill="#ffcf3f"/><rect x="7" y="3" width="1" height="1" fill="#eef3f6"/><rect x="8" y="3" width="1" height="1" fill="#eef3f6"/><rect x="9" y="3" width="1" height="1" fill="#eef3f6"/><rect x="10" y="3" width="1" height="1" fill="#eef3f6"/><rect x="11" y="3" width="1" height="1" fill="#a9bcc8"/><rect x="0" y="4" width="1" height="1" fill="#a9bcc8"/><rect x="1" y="4" width="1" height="1" fill="#ffcf3f"/><rect x="2" y="4" width="1" height="1" fill="#ffcf3f"/><rect x="3" y="4" width="1" height="1" fill="#ffcf3f"/><rect x="4" y="4" width="1" height="1" fill="#ffcf3f"/><rect x="5" y="4" width="1" height="1" fill="#ffcf3f"/><rect x="6" y="4" width="1" height="1" fill="#ffcf3f"/><rect x="7" y="4" width="1" height="1" fill="#ffcf3f"/><rect x="8" y="4" width="1" height="1" fill="#ffcf3f"/><rect x="9" y="4" width="1" height="1" fill="#ffcf3f"/><rect x="10" y="4" width="1" height="1" fill="#ffcf3f"/><rect x="11" y="4" width="1" height="1" fill="#a9bcc8"/><rect x="0" y="5" width="1" height="1" fill="#a9bcc8"/><rect x="1" y="5" width="1" height="1" fill="#ffcf3f"/><rect x="2" y="5" width="1" height="1" fill="#ffcf3f"/><rect x="3" y="5" width="1" height="1" fill="#ffcf3f"/><rect x="4" y="5" width="1" height="1" fill="#ffcf3f"/><rect x="5" y="5" width="1" height="1" fill="#ffcf3f"/><rect x="6" y="5" width="1" height="1" fill="#ffcf3f"/><rect x="7" y="5" width="1" height="1" fill="#ffcf3f"/><rect x="8" y="5" width="1" height="1" fill="#ffcf3f"/><rect x="9" y="5" width="1" height="1" fill="#ffcf3f"/><rect x="10" y="5" width="1" height="1" fill="#ffcf3f"/><rect x="11" y="5" width="1" height="1" fill="#a9bcc8"/><rect x="0" y="6" width="1" height="1" fill="#a9bcc8"/><rect x="1" y="6" width="1" height="1" fill="#eef3f6"/><rect x="2" y="6" width="1" height="1" fill="#eef3f6"/><rect x="3" y="6" width="1" height="1" fill="#eef3f6"/><rect x="4" y="6" width="1" height="1" fill="#eef3f6"/><rect x="5" y="6" width="1" height="1" fill="#ffcf3f"/><rect x="6" y="6" width="1" height="1" fill="#ffcf3f"/><rect x="7" y="6" width="1" height="1" fill="#eef3f6"/><rect x="8" y="6" width="1" height="1" fill="#eef3f6"/><rect x="9" y="6" width="1" height="1" fill="#eef3f6"/><rect x="10" y="6" width="1" height="1" fill="#eef3f6"/><rect x="11" y="6" width="1" height="1" fill="#a9bcc8"/><rect x="0" y="7" width="1" height="1" fill="#a9bcc8"/><rect x="1" y="7" width="1" height="1" fill="#eef3f6"/><rect x="2" y="7" width="1" height="1" fill="#eef3f6"/><rect x="3" y="7" width="1" height="1" fill="#eef3f6"/><rect x="4" y="7" width="1" height="1" fill="#eef3f6"/><rect x="5" y="7" width="1" height="1" fill="#ffcf3f"/><rect x="6" y="7" width="1" height="1" fill="#ffcf3f"/><rect x="7" y="7" width="1" height="1" fill="#eef3f6"/><rect x="8" y="7" width="1" height="1" fill="#eef3f6"/><rect x="9" y="7" width="1" height="1" fill="#eef3f6"/><rect x="10" y="7" width="1" height="1" fill="#eef3f6"/><rect x="11" y="7" width="1" height="1" fill="#a9bcc8"/><rect x="1" y="8" width="1" height="1" fill="#a9bcc8"/><rect x="2" y="8" width="1" height="1" fill="#eef3f6"/><rect x="3" y="8" width="1" height="1" fill="#eef3f6"/><rect x="4" y="8" width="1" height="1" fill="#eef3f6"/><rect x="5" y="8" width="1" height="1" fill="#ffcf3f"/><rect x="6" y="8" width="1" height="1" fill="#ffcf3f"/><rect x="7" y="8" width="1" height="1" fill="#eef3f6"/><rect x="8" y="8" width="1" height="1" fill="#eef3f6"/><rect x="9" y="8" width="1" height="1" fill="#eef3f6"/><rect x="10" y="8" width="1" height="1" fill="#a9bcc8"/><rect x="2" y="9" width="1" height="1" fill="#a9bcc8"/><rect x="3" y="9" width="1" height="1" fill="#eef3f6"/><rect x="4" y="9" width="1" height="1" fill="#eef3f6"/><rect x="5" y="9" width="1" height="1" fill="#ffcf3f"/><rect x="6" y="9" width="1" height="1" fill="#ffcf3f"/><rect x="7" y="9" width="1" height="1" fill="#eef3f6"/><rect x="8" y="9" width="1" height="1" fill="#eef3f6"/><rect x="9" y="9" width="1" height="1" fill="#a9bcc8"/><rect x="3" y="10" width="1" height="1" fill="#a9bcc8"/><rect x="4" y="10" width="1" height="1" fill="#eef3f6"/><rect x="5" y="10" width="1" height="1" fill="#ffcf3f"/><rect x="6" y="10" width="1" height="1" fill="#ffcf3f"/><rect x="7" y="10" width="1" height="1" fill="#eef3f6"/><rect x="8" y="10" width="1" height="1" fill="#a9bcc8"/><rect x="4" y="11" width="1" height="1" fill="#a9bcc8"/><rect x="5" y="11" width="1" height="1" fill="#a9bcc8"/><rect x="6" y="11" width="1" height="1" fill="#a9bcc8"/><rect x="7" y="11" width="1" height="1" fill="#a9bcc8"/></svg></div><div><h3>Paladin</h3><div class="role">Holy tank</div></div></div>
         <div class="style"><span>Melee</span><span>Tank</span><span>Support</span></div>
         <div class="hearts" aria-label="12 hearts"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="bonus"></i><i class="bonus"></i><small>12 hearts</small></div>
         <ul class="stats"><li class="up">+4 armor</li><li class="down">-5% speed</li><li class="up">cooldowns -25%</li></ul>
         <p class="small" style="margin:0">You want heavy armor and a little holy magic to back it up.</p>
-        <details>
-          <summary>What you get</summary>
+        <button type="button" class="more-btn" aria-expanded="false" aria-controls="class-detail">What you get</button>
+        <div class="cls-more">
           <dl>
-            <dt>Starting gear</dt><dd>Iron sword, shield, chainmail chestplate, class spell book</dd>
-            <dt>Spells from day one</dt><dd><em>Divine Smite, Guiding Bolt, Heal</em></dd>
-            <dt>First tree ability</dt><dd><em>Fortify</em>: extra protective hearts for you and allies near you</dd>
-            <dt>Subclass later</dt><dd><b>Guardian</b> (Shield, Blessing of Life) or <b>Crusader</b> (stronger Divine Smite, Flaming Strike)</dd>
+            <div><dt>Starting gear</dt><dd>Iron sword, shield, chainmail chestplate, class spell book</dd></div>
+            <div><dt>Spells from day one</dt><dd><em>Divine Smite, Guiding Bolt, Heal</em></dd></div>
+            <div><dt>First tree ability</dt><dd><em>Fortify</em>: extra protective hearts for you and allies near you</dd></div>
+            <div><dt>Subclass later</dt><dd><b>Guardian</b> (Shield, Blessing of Life) or <b>Crusader</b> (stronger Divine Smite, Flaming Strike)</dd></div>
           </dl>
-        </details>
+        </div>
       </article>
-      <article class="cls panel" style="--c:#2ee07a" data-tags="Magic Support">
+      <article class="cls panel" id="cls-druid" style="--c:#2ee07a" data-name="Druid" data-tags="Magic Support">
         <div class="top"><div class="icon"><svg width="36" height="36" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="8" y="0" width="1" height="1" fill="#6bd14a"/><rect x="9" y="0" width="1" height="1" fill="#6bd14a"/><rect x="10" y="0" width="1" height="1" fill="#6bd14a"/><rect x="6" y="1" width="1" height="1" fill="#6bd14a"/><rect x="7" y="1" width="1" height="1" fill="#6bd14a"/><rect x="8" y="1" width="1" height="1" fill="#6bd14a"/><rect x="9" y="1" width="1" height="1" fill="#6bd14a"/><rect x="10" y="1" width="1" height="1" fill="#6bd14a"/><rect x="5" y="2" width="1" height="1" fill="#6bd14a"/><rect x="6" y="2" width="1" height="1" fill="#6bd14a"/><rect x="7" y="2" width="1" height="1" fill="#2f7a24"/><rect x="8" y="2" width="1" height="1" fill="#6bd14a"/><rect x="9" y="2" width="1" height="1" fill="#6bd14a"/><rect x="10" y="2" width="1" height="1" fill="#6bd14a"/><rect x="4" y="3" width="1" height="1" fill="#6bd14a"/><rect x="5" y="3" width="1" height="1" fill="#6bd14a"/><rect x="6" y="3" width="1" height="1" fill="#2f7a24"/><rect x="7" y="3" width="1" height="1" fill="#6bd14a"/><rect x="8" y="3" width="1" height="1" fill="#6bd14a"/><rect x="9" y="3" width="1" height="1" fill="#6bd14a"/><rect x="10" y="3" width="1" height="1" fill="#6bd14a"/><rect x="3" y="4" width="1" height="1" fill="#6bd14a"/><rect x="4" y="4" width="1" height="1" fill="#6bd14a"/><rect x="5" y="4" width="1" height="1" fill="#2f7a24"/><rect x="6" y="4" width="1" height="1" fill="#6bd14a"/><rect x="7" y="4" width="1" height="1" fill="#6bd14a"/><rect x="8" y="4" width="1" height="1" fill="#6bd14a"/><rect x="9" y="4" width="1" height="1" fill="#6bd14a"/><rect x="2" y="5" width="1" height="1" fill="#6bd14a"/><rect x="3" y="5" width="1" height="1" fill="#6bd14a"/><rect x="4" y="5" width="1" height="1" fill="#2f7a24"/><rect x="5" y="5" width="1" height="1" fill="#6bd14a"/><rect x="6" y="5" width="1" height="1" fill="#6bd14a"/><rect x="7" y="5" width="1" height="1" fill="#6bd14a"/><rect x="8" y="5" width="1" height="1" fill="#6bd14a"/><rect x="2" y="6" width="1" height="1" fill="#6bd14a"/><rect x="3" y="6" width="1" height="1" fill="#2f7a24"/><rect x="4" y="6" width="1" height="1" fill="#6bd14a"/><rect x="5" y="6" width="1" height="1" fill="#6bd14a"/><rect x="6" y="6" width="1" height="1" fill="#6bd14a"/><rect x="7" y="6" width="1" height="1" fill="#6bd14a"/><rect x="1" y="7" width="1" height="1" fill="#6bd14a"/><rect x="2" y="7" width="1" height="1" fill="#2f7a24"/><rect x="3" y="7" width="1" height="1" fill="#6bd14a"/><rect x="4" y="7" width="1" height="1" fill="#6bd14a"/><rect x="5" y="7" width="1" height="1" fill="#6bd14a"/><rect x="6" y="7" width="1" height="1" fill="#6bd14a"/><rect x="1" y="8" width="1" height="1" fill="#2f7a24"/><rect x="2" y="8" width="1" height="1" fill="#6bd14a"/><rect x="3" y="8" width="1" height="1" fill="#6bd14a"/><rect x="4" y="8" width="1" height="1" fill="#6bd14a"/><rect x="5" y="8" width="1" height="1" fill="#6bd14a"/><rect x="0" y="9" width="1" height="1" fill="#2f7a24"/><rect x="2" y="9" width="1" height="1" fill="#6bd14a"/><rect x="3" y="9" width="1" height="1" fill="#6bd14a"/><rect x="0" y="10" width="1" height="1" fill="#2f7a24"/></svg></div><div><h3>Druid</h3><div class="role">Nature magic</div></div></div>
         <div class="style"><span>Magic</span><span>Support</span></div>
         <div class="hearts" aria-label="11 hearts"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="bonus"></i><small>11 hearts</small></div>
         <ul class="stats"><li class="mana">+25 mana</li><li class="up">+1 luck</li><li class="up">cooldowns halved</li></ul>
         <p class="small" style="margin:0">You like poisons, roots and, later, a polar bear on your side.</p>
-        <details>
-          <summary>What you get</summary>
+        <button type="button" class="more-btn" aria-expanded="false" aria-controls="class-detail">What you get</button>
+        <div class="cls-more">
           <dl>
-            <dt>Starting gear</dt><dd>Leather chestplate, 32 sweet berries, 2 regeneration potions, class spell book</dd>
-            <dt>Spells from day one</dt><dd><em>Poison Arrow, Acid Orb, Poison Breath, Stomp, Root</em></dd>
-            <dt>First tree ability</dt><dd><em>Oakskin</em>: skin like bark: you take less damage for a while</dd>
-            <dt>Subclass later</dt><dd><b>Circle of the Grove</b> (Cloud of Regeneration, Firefly Swarm) or <b>Circle of the Wild</b> (Summon Polar Bear, Earthquake)</dd>
+            <div><dt>Starting gear</dt><dd>Leather chestplate, 32 sweet berries, 2 regeneration potions, class spell book</dd></div>
+            <div><dt>Spells from day one</dt><dd><em>Poison Arrow, Acid Orb, Poison Breath, Stomp, Root</em></dd></div>
+            <div><dt>First tree ability</dt><dd><em>Oakskin</em>: skin like bark: you take less damage for a while</dd></div>
+            <div><dt>Subclass later</dt><dd><b>Circle of the Grove</b> (Cloud of Regeneration, Firefly Swarm) or <b>Circle of the Wild</b> (Summon Polar Bear, Earthquake)</dd></div>
           </dl>
-        </details>
+        </div>
       </article>
-      <article class="cls panel" style="--c:#6ff0ee" data-tags="Melee">
+      <article class="cls panel" id="cls-monk" style="--c:#6ff0ee" data-name="Monk" data-tags="Melee">
         <div class="top"><div class="icon"><svg width="36" height="36" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="1" width="1" height="1" fill="#f0c08f"/><rect x="4" y="1" width="1" height="1" fill="#f0c08f"/><rect x="6" y="1" width="1" height="1" fill="#f0c08f"/><rect x="7" y="1" width="1" height="1" fill="#f0c08f"/><rect x="2" y="2" width="1" height="1" fill="#f0c08f"/><rect x="3" y="2" width="1" height="1" fill="#f0c08f"/><rect x="4" y="2" width="1" height="1" fill="#f0c08f"/><rect x="5" y="2" width="1" height="1" fill="#f0c08f"/><rect x="6" y="2" width="1" height="1" fill="#f0c08f"/><rect x="7" y="2" width="1" height="1" fill="#f0c08f"/><rect x="8" y="2" width="1" height="1" fill="#f0c08f"/><rect x="2" y="3" width="1" height="1" fill="#f0c08f"/><rect x="3" y="3" width="1" height="1" fill="#2a2a33"/><rect x="4" y="3" width="1" height="1" fill="#f0c08f"/><rect x="5" y="3" width="1" height="1" fill="#2a2a33"/><rect x="6" y="3" width="1" height="1" fill="#f0c08f"/><rect x="7" y="3" width="1" height="1" fill="#2a2a33"/><rect x="8" y="3" width="1" height="1" fill="#f0c08f"/><rect x="2" y="4" width="1" height="1" fill="#f0c08f"/><rect x="3" y="4" width="1" height="1" fill="#f0c08f"/><rect x="4" y="4" width="1" height="1" fill="#f0c08f"/><rect x="5" y="4" width="1" height="1" fill="#f0c08f"/><rect x="6" y="4" width="1" height="1" fill="#f0c08f"/><rect x="7" y="4" width="1" height="1" fill="#f0c08f"/><rect x="8" y="4" width="1" height="1" fill="#f0c08f"/><rect x="10" y="4" width="1" height="1" fill="#f0c08f"/><rect x="2" y="5" width="1" height="1" fill="#f0c08f"/><rect x="3" y="5" width="1" height="1" fill="#f0c08f"/><rect x="4" y="5" width="1" height="1" fill="#f0c08f"/><rect x="5" y="5" width="1" height="1" fill="#f0c08f"/><rect x="6" y="5" width="1" height="1" fill="#f0c08f"/><rect x="7" y="5" width="1" height="1" fill="#f0c08f"/><rect x="8" y="5" width="1" height="1" fill="#f0c08f"/><rect x="9" y="5" width="1" height="1" fill="#f0c08f"/><rect x="10" y="5" width="1" height="1" fill="#f0c08f"/><rect x="2" y="6" width="1" height="1" fill="#f0c08f"/><rect x="3" y="6" width="1" height="1" fill="#f0c08f"/><rect x="4" y="6" width="1" height="1" fill="#f0c08f"/><rect x="5" y="6" width="1" height="1" fill="#f0c08f"/><rect x="6" y="6" width="1" height="1" fill="#f0c08f"/><rect x="7" y="6" width="1" height="1" fill="#f0c08f"/><rect x="8" y="6" width="1" height="1" fill="#f0c08f"/><rect x="9" y="6" width="1" height="1" fill="#f0c08f"/><rect x="10" y="6" width="1" height="1" fill="#f0c08f"/><rect x="2" y="7" width="1" height="1" fill="#f0c08f"/><rect x="3" y="7" width="1" height="1" fill="#f0c08f"/><rect x="4" y="7" width="1" height="1" fill="#f0c08f"/><rect x="5" y="7" width="1" height="1" fill="#f0c08f"/><rect x="6" y="7" width="1" height="1" fill="#f0c08f"/><rect x="7" y="7" width="1" height="1" fill="#f0c08f"/><rect x="8" y="7" width="1" height="1" fill="#f0c08f"/><rect x="9" y="7" width="1" height="1" fill="#f0c08f"/><rect x="3" y="8" width="1" height="1" fill="#f0c08f"/><rect x="4" y="8" width="1" height="1" fill="#f0c08f"/><rect x="5" y="8" width="1" height="1" fill="#f0c08f"/><rect x="6" y="8" width="1" height="1" fill="#f0c08f"/><rect x="7" y="8" width="1" height="1" fill="#f0c08f"/><rect x="8" y="8" width="1" height="1" fill="#f0c08f"/><rect x="3" y="9" width="1" height="1" fill="#6ff0ee"/><rect x="4" y="9" width="1" height="1" fill="#6ff0ee"/><rect x="5" y="9" width="1" height="1" fill="#6ff0ee"/><rect x="6" y="9" width="1" height="1" fill="#6ff0ee"/><rect x="7" y="9" width="1" height="1" fill="#6ff0ee"/><rect x="8" y="9" width="1" height="1" fill="#6ff0ee"/><rect x="3" y="10" width="1" height="1" fill="#6ff0ee"/><rect x="4" y="10" width="1" height="1" fill="#6ff0ee"/><rect x="5" y="10" width="1" height="1" fill="#6ff0ee"/><rect x="6" y="10" width="1" height="1" fill="#6ff0ee"/><rect x="7" y="10" width="1" height="1" fill="#6ff0ee"/><rect x="8" y="10" width="1" height="1" fill="#6ff0ee"/></svg></div><div><h3>Monk</h3><div class="role">Unarmed and mobile</div></div></div>
         <div class="style"><span>Melee</span></div>
         <div class="hearts" aria-label="11 hearts"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="bonus"></i><small>11 hearts</small></div>
         <ul class="stats"><li class="up">+1 armor</li><li class="up">+2 attack damage</li><li class="up">+10% speed</li></ul>
         <p class="small" style="margin:0">You want to fight with your fists and move faster than anyone.</p>
-        <details>
-          <summary>What you get</summary>
+        <button type="button" class="more-btn" aria-expanded="false" aria-controls="class-detail">What you get</button>
+        <div class="cls-more">
           <dl>
-            <dt>Starting gear</dt><dd>No weapon: leather leggings, 8 bread</dd>
-            <dt>Spells from day one</dt><dd>None. Abilities come from your skill tree (K).</dd>
-            <dt>First tree ability</dt><dd><em>Haste</em>: move and strike faster for a while</dd>
-            <dt>Subclass later</dt><dd><b>Open Hand</b> (Gust, Stomp) or <b>Way of the Wind</b> (Thunder Step, Frost Step)</dd>
+            <div><dt>Starting gear</dt><dd>No weapon: leather leggings, 8 bread</dd></div>
+            <div><dt>Spells from day one</dt><dd>None. Abilities come from your skill tree (K).</dd></div>
+            <div><dt>First tree ability</dt><dd><em>Haste</em>: move and strike faster for a while</dd></div>
+            <div><dt>Subclass later</dt><dd><b>Open Hand</b> (Gust, Stomp) or <b>Way of the Wind</b> (Thunder Step, Frost Step)</dd></div>
           </dl>
-        </details>
+        </div>
       </article>
       <!-- CLASSES:END -->
+      <div class="cls-detail panel" id="class-detail" role="region" aria-live="polite" hidden><button type="button" class="close" aria-label="Close class details">✕</button><h3></h3><div class="body"></div></div>
   </div>
   <p class="note">Every class levels up by fighting, earning skill points for its tree on <b>K</b>. Spells: hold <b>R</b> for the ability wheel and press <b>Q</b> to cast. Your class doesn't decide your side: any class can join the Purifiers or the Merciful.</p>
 </div></section>
@@ -490,9 +504,35 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
 <!-- SITE:FOOT --><footer class="site"><div class="wrap"><span>The Grey Plague · class project handoff by Jack and Lauren, Fall 2026. Map: Falcon's Rock by Studio-Winthor. Not affiliated with Mojang or Microsoft.</span><span><a href="index.html">Handoff home</a> · <a href="https://github.com/JWebster019/the-grey-plague">Repository</a></span></div></footer><!-- /SITE:FOOT -->
 <script>
 (function(){
-  var btns=[].slice.call(document.querySelectorAll('.filters button')),cards=[].slice.call(document.querySelectorAll('#class-grid .cls'));
+  var grid=document.getElementById('class-grid'),panel=document.getElementById('class-detail');
+  var btns=[].slice.call(document.querySelectorAll('.filters button')),cards=[].slice.call(grid.querySelectorAll('.cls'));
+  var open=null;
+  grid.classList.add('js-classes');
+  function close(){
+    if(!open)return;
+    open.classList.remove('open');open.querySelector('.more-btn').setAttribute('aria-expanded','false');
+    panel.hidden=true;open=null;
+  }
+  function place(){
+    // put the panel straight after the last visible card in the opened card's row
+    var top=open.offsetTop,last=open;
+    cards.forEach(function(c){if(!c.hidden&&c.offsetTop===top&&c.compareDocumentPosition(last)&Node.DOCUMENT_POSITION_PRECEDING)last=c});
+    last.after(panel);
+  }
+  function show(card){
+    close();open=card;
+    card.classList.add('open');card.querySelector('.more-btn').setAttribute('aria-expanded','true');
+    panel.style.setProperty('--c',card.style.getPropertyValue('--c'));
+    panel.querySelector('h3').textContent='What a '+card.getAttribute('data-name')+' gets';
+    panel.querySelector('.body').innerHTML=card.querySelector('.cls-more').innerHTML;
+    place();panel.hidden=false;
+  }
+  cards.forEach(function(c){c.querySelector('.more-btn').addEventListener('click',function(){open===c?close():show(c)})});
+  panel.querySelector('.close').addEventListener('click',function(){var c=open;close();c&&c.querySelector('.more-btn').focus()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&open){var c=open;close();c.querySelector('.more-btn').focus()}});
+  var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){if(open){panel.hidden=true;place();panel.hidden=false}},100)});
   btns.forEach(function(b){b.addEventListener('click',function(){
-    var f=b.getAttribute('data-f');
+    var f=b.getAttribute('data-f');close();
     btns.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
     cards.forEach(function(c){c.hidden=!(f==='all'||c.getAttribute('data-tags').split(' ').indexOf(f)>-1)});
   })});

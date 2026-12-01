@@ -129,21 +129,21 @@ def card(c):
     start = (f'<dt>Spells from day one</dt><dd><em>{e(c["start"])}</em></dd>' if c['start']
              else '<dt>Spells from day one</dt><dd>None. Abilities come from your skill tree (K).</dd>')
     subs = ' or '.join(f'<b>{e(s)}</b> ({e(sp)})' for s, sp in c['subs'])
-    return f'''      <article class="cls panel" style="--c:{c['color']}" data-tags="{' '.join(c['tags'])}">
+    return f'''      <article class="cls panel" id="cls-{c['key']}" style="--c:{c['color']}" data-name="{e(c['name'])}" data-tags="{' '.join(c['tags'])}">
         <div class="top"><div class="icon">{svg(c['icon'])}</div><div><h3>{e(c['name'])}</h3><div class="role">{e(c['role'])}</div></div></div>
         <div class="style">{tags}</div>
         {hearts(c['hearts'])}
         <ul class="stats">{stats}</ul>
         <p class="small" style="margin:0">{e(c['pick'])}</p>
-        <details>
-          <summary>What you get</summary>
+        <button type="button" class="more-btn" aria-expanded="false" aria-controls="class-detail">What you get</button>
+        <div class="cls-more">
           <dl>
-            <dt>Starting gear</dt><dd>{e(c['gear'])}</dd>
-            {start}
-            <dt>First tree ability</dt><dd><em>{e(c['first'][0])}</em>: {e(c['first'][1])}</dd>
-            <dt>Subclass later</dt><dd>{subs}</dd>
+            <div><dt>Starting gear</dt><dd>{e(c['gear'])}</dd></div>
+            <div>{start}</div>
+            <div><dt>First tree ability</dt><dd><em>{e(c['first'][0])}</em>: {e(c['first'][1])}</dd></div>
+            <div><dt>Subclass later</dt><dd>{subs}</dd></div>
           </dl>
-        </details>
+        </div>
       </article>'''
 
 
