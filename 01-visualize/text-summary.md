@@ -18,8 +18,8 @@ _Plain-text version of the same facts as `infographic.svg` and `overview.html`, 
 7. The Reveal: built, in playtesting
 8. Vane Manor and the estate: built, in playtesting (the Queen's final audience uses a temporary spot)
 
-**How it runs.** Players use the CurseForge "RPG Template" modpack plus three of our own mods (rpg_guide, rpg_assets, rpg_keys) and connect through a playit.gg tunnel to the server on Jack's laptop. The server runs the Falcon's Rock map, the rpg_story datapack, FTB Quests, Easy NPC, Pufferfish's Skills, Iron's Spells, Lightman's Currency and Waystones (paid in coins). Lumina, the AI companion, uses a small local model (Ollama) on the same laptop.
+**How it runs.** Players import "The Grey Plague 1.0" modpack zip into CurseForge; it includes three of our own mods (rpg_guide, rpg_assets, rpg_keys) and connect through a playit.gg tunnel to the server on Jack's laptop. The server runs the Falcon's Rock map, the rpg_story datapack, FTB Quests, Easy NPC, Pufferfish's Skills, Iron's Spells, Lightman's Currency and Waystones (paid in coins). Lumina, the AI companion, uses a small local model (Ollama) on the same laptop.
 
-**Limits.** The server is only up while Jack's laptop runs it. Java Edition only. Players must be whitelisted and must add three mods by hand. Lumina can be slow or wrong, and her conversations are logged while she's being tuned. Old quest progress can block later quests (a reset command exists).
+**Limits.** The server is only up while Jack's laptop runs it. Java Edition only. Players must be whitelisted and must not update the pack's mods. Lumina can be slow or wrong, and her conversations are logged while she's being tuned. Old quest progress can block later quests (a reset command exists).
 
 **Next.** Full playtest of stages 5–8, a validated getting-started guide, moving the Queen to her throne room. Later: custom resource pack, original music, automatic backups, side quests.

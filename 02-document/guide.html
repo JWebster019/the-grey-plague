@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Grey Plague · Getting Started</title>
+<style>
+:root{
+  --stone:#1d2024;--stone-2:#26292e;--stone-3:#33373d;--edge:#3a3f45;
+  --parch:#efe8d6;--text:#d8d1c0;--muted:#a49d8d;--gold:#d9b25c;
+  --live:#7fb069;--warn:#e0a83a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--stone);color:var(--text);font:17px/1.65 "Segoe UI",system-ui,-apple-system,sans-serif;
+  background-image:linear-gradient(45deg,rgba(255,255,255,.012) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.012) 75%);background-size:24px 24px}
+a{color:var(--gold)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px}
+header{padding:3.5rem 0 2rem;border-bottom:1px solid var(--edge)}
+.kicker{color:var(--gold);font-size:.78rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+h1{color:var(--parch);font-size:clamp(2.3rem,6.5vw,3.6rem);line-height:1.02;margin:.5rem 0 .8rem;letter-spacing:-.02em}
+h2{color:var(--parch);font-size:1.7rem;margin:2.8rem 0 .6rem}
+h3{color:var(--parch);font-size:1.15rem;margin:0 0 .3rem}
+.lead{font-size:1.12rem;color:var(--text)}
+.toc{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem}
+.toc a{border:1px solid var(--edge);border-radius:999px;padding:.25rem .8rem;text-decoration:none;color:var(--text);font-size:.9rem}
+.toc a:hover{border-color:var(--gold);color:var(--gold)}
+.card{background:var(--stone-2);border:1px solid var(--edge);border-radius:8px;padding:1.1rem 1.3rem}
+.need{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.need .card b{display:block;color:var(--parch)}
+.progress{position:sticky;top:0;z-index:4;background:rgba(29,32,36,.96);border-bottom:1px solid var(--edge);padding:.6rem 0}
+.progress .wrap{display:flex;align-items:center;gap:1rem;font-size:.9rem}
+.bar{flex:1;height:8px;background:var(--stone-3);border-radius:4px;overflow:hidden}
+.bar div{height:100%;width:0;background:var(--live);transition:width .2s}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps>li{counter-increment:s;position:relative;background:var(--stone-2);border:1px solid var(--edge);border-radius:8px;padding:1.2rem 1.3rem 1.2rem 4.4rem;margin-bottom:1rem;scroll-margin-top:3.5rem}
+ol.steps>li::before{content:counter(s);position:absolute;left:1.2rem;top:1.1rem;width:2.2rem;height:2.2rem;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#1d1606;font-weight:800}
+ol.steps>li.done{border-color:#4d6b40}
+ol.steps>li.done::before{content:"✓";background:var(--live)}
+.do{margin:.4rem 0}
+.do ol{margin:.3rem 0;padding-left:1.2rem}
+.expect{border-left:3px solid var(--live);padding:.4rem .8rem;margin:.8rem 0;background:rgba(127,176,105,.08);font-size:.95rem}
+.expect b{color:var(--live)}
+.tip{border-left:3px solid var(--warn);padding:.4rem .8rem;margin:.8rem 0;background:rgba(224,168,58,.08);font-size:.95rem}
+figure{margin:1rem 0 .4rem}
+figure img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--edge)}
+.slot{display:none;border:2px dashed var(--edge);border-radius:6px;padding:1.6rem 1rem;text-align:center;color:var(--muted);font-size:.9rem;aspect-ratio:16/9;place-items:center}
+figure.missing img{display:none}figure.missing .slot{display:grid}
+figcaption{color:var(--muted);font-size:.88rem;margin-top:.4rem}
+.check{display:inline-flex;align-items:center;gap:.5rem;margin-top:.6rem;font-size:.9rem;color:var(--muted);cursor:pointer}
+.check input{width:1.1rem;height:1.1rem;accent-color:var(--live)}
+.btn{display:inline-block;background:var(--gold);color:#1d1606;font-weight:800;text-decoration:none;border:0;border-radius:6px;padding:.55rem 1rem;margin:.3rem .4rem .3rem 0}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+code,kbd{font-family:ui-monospace,Consolas,monospace;background:var(--stone-3);border:1px solid var(--edge);border-radius:5px;padding:.05rem .4rem;font-size:.9em;color:var(--parch)}
+kbd{border-color:var(--gold);color:var(--gold);font-weight:700}
+.addr{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.5rem 0}
+.addr code{font-size:1.05rem;padding:.4rem .7rem;word-break:break-all}
+.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.6rem}
+.keys div{background:var(--stone-2);border:1px solid var(--edge);border-radius:6px;padding:.6rem .8rem;font-size:.95rem}
+details{background:var(--stone-2);border:1px solid var(--edge);border-radius:8px;padding:.8rem 1.1rem;margin-bottom:.6rem}
+summary{cursor:pointer;font-weight:700;color:var(--parch)}
+details p{margin:.6rem 0 .2rem}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+td{padding:.55rem .4rem;border-top:1px solid var(--edge);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+.small{color:var(--muted);font-size:.88rem}
+footer{padding:2.5rem 0 3.5rem;color:var(--muted);font-size:.88rem;border-top:1px solid var(--edge);margin-top:3rem}
+@media (max-width:640px){.need{grid-template-columns:1fr}ol.steps>li{padding-left:1.1rem;padding-top:3.6rem}ol.steps>li::before{top:1rem}}
+@media (prefers-reduced-motion:reduce){.bar div{transition:none}}
+@media print{.progress,.check,.btn.ghost{display:none!important}body{background:#fff;color:#111}.card,ol.steps>li,details{background:#fff;border-color:#999}h1,h2,h3{color:#111}figure.missing{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="kicker">Getting started · for new players</div>
+  <h1>From nothing installed to choosing your class</h1>
+  <p class="lead">This guide takes you from a computer without the game to standing in Brindle with your class picked and Lumina answering your questions. It takes about 10–15 minutes, most of it waiting for CurseForge to download.</p>
+  <nav class="toc" aria-label="On this page">
+    <a href="#before">Before you start</a><a href="#steps">Install and play</a><a href="#keys">Keys</a><a href="#trouble">Troubleshooting</a><a href="#files">Files</a>
+  </nav>
+</div></header>
+
+<div class="progress" aria-hidden="false"><div class="wrap">
+  <span id="prog-label" role="status" aria-live="polite">0 of 8 steps done</span>
+  <div class="bar" aria-hidden="true"><div id="prog-bar"></div></div>
+</div></div>
+
+<main class="wrap">
+
+<section id="before">
+  <h2>Before you start</h2>
+  <div class="need">
+    <div class="card"><b>Minecraft: Java Edition</b>A paid Microsoft account. Bedrock, consoles and phones won't work.</div>
+    <div class="card"><b>The CurseForge app</b>Free from <a href="https://www.curseforge.com/download/app">curseforge.com</a>. It installs Minecraft 1.21.1 and NeoForge for you.</div>
+    <div class="card"><b>A spot on the whitelist</b>Send Jack or Lauren your exact Minecraft username. You can't join until they add you.</div>
+  </div>
+  <p class="small">Who this is for: anyone joining our server for the first time. You don't need to know anything about mods.</p>
+</section>
+
+<section id="steps">
+  <h2>Install and play</h2>
+  <ol class="steps" id="step-list">
+
+    <li id="s1">
+      <h3>Download the modpack</h3>
+      <div class="do">One zip holds every mod setting and our three own mods.</div>
+      <a class="btn" href="../downloads/The-Grey-Plague-1.0.zip" download>Download The Grey Plague 1.0 (.zip, 308 KB)</a>
+      <div class="expect"><b>You should see:</b> <code>The-Grey-Plague-1.0.zip</code> in your Downloads folder. Leave it zipped.</div>
+    </li>
+
+    <li id="s2">
+      <h3>Import it into CurseForge</h3>
+      <div class="do"><ol><li>Open CurseForge and pick <b>Minecraft</b>.</li><li>Click <b>Create Custom Profile</b>, then the small <b>Import</b> link.</li><li>Choose the zip you downloaded.</li></ol></div>
+      <figure><img src="screenshots/01-curseforge-import.png" alt="CurseForge's Create Custom Profile window with the Import link"><div class="slot">Screenshot 1 · CurseForge "Create Custom Profile" window, Import link circled</div><figcaption>Import sits under the profile name box, not on the main screen.</figcaption></figure>
+      <div class="expect"><b>You should see:</b> CurseForge downloading 28 mods and NeoForge, then a profile called <b>The Grey Plague</b> with a Play button.</div>
+    </li>
+
+    <li id="s3">
+      <h3>Launch the game</h3>
+      <div class="do">Click <b>Play</b> on The Grey Plague profile. The first launch is slow.</div>
+      <figure><img src="screenshots/02-main-menu.png" alt="Minecraft main menu showing NeoForge and the loaded mods count"><div class="slot">Screenshot 2 · Minecraft main menu with NeoForge in the corner</div><figcaption>The bottom-left corner names NeoForge and the number of loaded mods.</figcaption></figure>
+      <div class="expect"><b>You should see:</b> the Minecraft main menu with no red error screen.</div>
+    </li>
+
+    <li id="s4">
+      <h3>Add the server</h3>
+      <div class="do">Choose <b>Multiplayer → Add Server</b>, give it any name, and paste this address:</div>
+      <div class="addr"><code id="addr">chords-myself.tun.ply.gg</code><button type="button" class="btn ghost" id="copy">Copy address</button><span class="small" id="copied" hidden>Copied</span></div>
+      <figure><img src="screenshots/03-server-list.png" alt="Multiplayer server list with The Grey Plague server and its ping bars"><div class="slot">Screenshot 3 · Multiplayer list showing the server with green ping bars</div><figcaption>Green bars mean the server is up.</figcaption></figure>
+      <div class="expect"><b>You should see:</b> the server in your list with green bars. A red X means it's off; see Troubleshooting.</div>
+    </li>
+
+    <li id="s5">
+      <h3>Join, and say Yes to the resource pack</h3>
+      <div class="do">Double-click the server. When the game asks about the server's resource pack, choose <b>Yes</b>. It loads the story characters' skins.</div>
+      <figure><img src="screenshots/04-arrive-brindle.png" alt="Player standing in the village of Brindle after joining"><div class="slot">Screenshot 4 · First view of Brindle after joining</div><figcaption>Brindle, where everyone starts.</figcaption></figure>
+      <div class="expect"><b>You should see:</b> you standing in the village of Brindle.</div>
+    </li>
+
+    <li id="s6">
+      <h3>Talk to Herald Tobin</h3>
+      <div class="do">Open the <b>Quest Book</b> (the book button in your inventory screen) to see your first quest. Then find Herald Tobin and right-click him.</div>
+      <figure><img src="screenshots/05-tobin-dialogue.png" alt="Herald Tobin's dialogue window"><div class="slot">Screenshot 5 · Herald Tobin's dialogue window</div><figcaption>Every story character talks through a window like this.</figcaption></figure>
+      <div class="expect"><b>You should see:</b> Tobin's dialogue, and your first quest, <b>Answer the Summons</b>, completes.</div>
+    </li>
+
+    <li id="s7">
+      <h3>Choose your class</h3>
+      <div class="do">Press <kbd>K</kbd>. Pick one of the 8 classes and unlock it. <b>This choice is final</b>, so read each one first.</div>
+      <figure><img src="screenshots/06-class-picker.png" alt="Class picker screen with the eight classes"><div class="slot">Screenshot 6 · Class picker with the 8 classes</div><figcaption>Hover a class to see what it changes.</figcaption></figure>
+      <div class="expect"><b>You should see:</b> your starter gear in your inventory and your class's skill tree on <kbd>K</kbd> from now on. Spellcasters: hold <kbd>R</kbd> for the ability wheel and press <kbd>Q</kbd> to cast.</div>
+    </li>
+
+    <li id="s8">
+      <h3>Ask Lumina for help</h3>
+      <div class="do">Press <kbd>G</kbd> to open Lumina's journal and type a question, such as "Where do I go next?"</div>
+      <figure><img src="screenshots/07-lumina.png" alt="Lumina's journal with a question and her answer"><div class="slot">Screenshot 7 · Lumina's journal with a question and answer</div><figcaption>Lumina knows your class, quests and gear.</figcaption></figure>
+      <div class="expect"><b>You should see:</b> an answer within a few seconds.</div>
+      <div class="tip">Lumina runs on a small AI model, so she can be wrong. If she and the Quest Book disagree, trust the Quest Book.</div>
+    </li>
+  </ol>
+  <p>That's it. Keep following the Quest Book. Tonight, the plague comes to Brindle.</p>
+</section>
+
+<section id="keys">
+  <h2>Keys</h2>
+  <p class="small">Our rpg_keys mod sets these for you the first time you play.</p>
+  <div class="keys">
+    <div><kbd>K</kbd> Class skill tree</div>
+    <div><kbd>R</kbd> Hold for ability wheel</div>
+    <div><kbd>Q</kbd> Cast your spell</div>
+    <div><kbd>G</kbd> Ask Lumina</div>
+    <div><kbd>V</kbd> Coin wallet</div>
+    <div><kbd>H</kbd> Curios slots</div>
+    <div><kbd>Z</kbd> Drop item</div>
+  </div>
+</section>
+
+<section id="trouble">
+  <h2>Troubleshooting</h2>
+  <details><summary>"You are not white-listed on this server"</summary><p>Send Jack or Lauren your exact Minecraft username, then try again once they've added you.</p></details>
+  <details><summary>The server shows a red X, or the connection times out</summary><p>The server runs on Jack's laptop and is sometimes off. Ask Jack or Lauren whether it's up.</p></details>
+  <details><summary>Characters are purple and black squares</summary><p>You said No to the resource pack. Leave, edit the server in your list, set <b>Server Resource Packs</b> to <b>Enabled</b>, and rejoin.</p></details>
+  <details><summary>Lumina's journal opens but she never answers</summary><p>Her AI runs on the server laptop and may be switched off. The rest of the game still works.</p></details>
+  <details><summary>The game crashes on launch</summary><p>Don't update mods inside CurseForge, because the server expects these exact versions. If it still crashes, delete the profile and import the zip again.</p></details>
+  <details><summary>A quest won't finish even though I did the task</summary><p>Old progress from an earlier version can block a quest. Tell Jack which quest it is; he can reset it for you.</p></details>
+  <details><summary>Can I play on Bedrock or a console?</summary><p>No. The mods only exist for Java Edition.</p></details>
+</section>
+
+<section id="files">
+  <h2>Files</h2>
+  <p class="small">Our own mods are already inside the modpack. Download them separately only to update a profile you set up before: right-click the profile, choose <b>Open Folder</b>, then drop the jars into <code>mods</code>. Your browser may warn about .jar files; these are ours.</p>
+  <table>
+    <tr><td><b>The Grey Plague 1.0</b><br><span class="small">Modpack for CurseForge import</span></td><td><a href="../downloads/The-Grey-Plague-1.0.zip" download>.zip · 308 KB</a></td></tr>
+    <tr><td><b>rpg_guide 0.2.0</b><br><span class="small">Lumina's journal</span></td><td><a href="../downloads/rpg_guide-0.2.0.jar" download>.jar · 113 KB</a></td></tr>
+    <tr><td><b>rpg_assets 1.0.0</b><br><span class="small">Story character skins and quest art</span></td><td><a href="../downloads/rpg_assets-1.0.0.jar" download>.jar · 71 KB</a></td></tr>
+    <tr><td><b>rpg_keys 1.0.0</b><br><span class="small">Sets the key layout</span></td><td><a href="../downloads/rpg_keys-1.0.0.jar" download>.jar · 4 KB</a></td></tr>
+  </table>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <p><b>Validated by:</b> <span id="validated">not yet validated by a first-time run</span></p>
+  Part of The Grey Plague handoff. Drafted with Claude; every step is checked against the real game before it's marked validated. Story by Lauren and Jack. Map: Falcon's Rock by Studio-Winthor. Not affiliated with Mojang or Microsoft.
+</div></footer>
+
+<script>
+(function(){
+  // Screenshot slots: show a labelled placeholder until the real screenshot exists.
+  [].forEach.call(document.querySelectorAll('figure img'),function(img){
+    function miss(){img.parentNode.classList.add('missing')}
+    if(img.complete&&img.naturalWidth===0)miss();
+    img.addEventListener('error',miss);
+  });
+
+  // Per-step "I did this" ticks (stay in this browser only).
+  var KEY='grey-plague-guide-v1',saved={},steps=[].slice.call(document.querySelectorAll('#step-list>li'));
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  steps.forEach(function(li){
+    var lab=document.createElement('label');lab.className='check';
+    lab.innerHTML='<input type="checkbox"> I did this step';
+    var cb=lab.firstChild;cb.checked=!!saved[li.id];
+    cb.addEventListener('change',update);li.appendChild(lab);
+  });
+  function update(){
+    var d={},n=0;
+    steps.forEach(function(li){var on=li.querySelector('.check input').checked;li.classList.toggle('done',on);d[li.id]=on;if(on)n++;});
+    document.getElementById('prog-label').textContent=n===steps.length?'All done. See you in Brindle.':n+' of '+steps.length+' steps done';
+    document.getElementById('prog-bar').style.width=(n/steps.length*100)+'%';
+    try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}
+  }
+  update();
+
+  // Copy address
+  document.getElementById('copy').addEventListener('click',function(){
+    var t=document.getElementById('addr').textContent.trim(),c=document.getElementById('copied');
+    function ok(){c.hidden=false;setTimeout(function(){c.hidden=true},2000)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){})}
+  });
+})();
+</script>
+</body>
+</html>
