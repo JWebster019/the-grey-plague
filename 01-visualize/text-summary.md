@@ -9,6 +9,7 @@ _Plain-text version of the same facts as `infographic.svg` and `overview.html`, 
 **Choices.** 8 classes (Fighter, Ranger, Mage, Rogue, Cleric, Paladin, Druid, Monk) and 2 factions (the Purifiers, the Merciful). Any class can join either faction.
 
 **Story path and status.**
+
 1. Arrive in Brindle: played through
 2. Pick a class: played through
 3. Survive the night: played through

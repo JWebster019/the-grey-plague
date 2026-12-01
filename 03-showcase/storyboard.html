@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Showcase storyboard · The Grey Plague</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="brand" href="../index.html"><span class="sigil" aria-hidden="true"></span>The Grey Plague</a><a class="nav" href="../index.html#parts">The four parts</a><a class="nav" href="../01-visualize/overview.html">Overview</a><a class="nav" href="../02-document/guide.html">Guide</a><a class="nav" href="../04-prove/changelog.html">Changelog</a><a class="nav" href="../build-notes.html">Build notes</a><a class="nav" href="../tool-log.html">Tool log</a></div></header>
+<div class="doc-head"><div class="wrap narrow">
+  <div class="crumbs"><a href="../index.html">Handoff</a> / Part 3 · Showcase</div>
+  <h1>Showcase storyboard</h1>
+  <a class="small" href="storyboard.md">View the Markdown source</a>
+</div></div>
+<main class="doc"><div class="wrap narrow">
+<h1>Showcase storyboard (target: 60 seconds)</h1>
+<p><strong>Audience:</strong> a Minecraft player deciding whether to join. <strong>Story:</strong> the problem, how you play, the result. Captions on screen the whole way, so it works muted. Music is optional (owned or licensed only).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Scene</th>
+<th>Time</th>
+<th>On screen</th>
+<th>Caption</th>
+<th>Footage to record</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Problem</strong>: the plague</td>
+<td>0–12 s</td>
+<td>Slow pan over Brindle at dusk, then zombies at the walls</td>
+<td>"Minecraft adventure maps are short. We wanted a whole story." → "A plague is turning villagers into the walking dead."</td>
+<td><code>p1-brindle-dusk-pan</code> (F1, HUD off), <code>p2-night-attack</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Workflow</strong>: pick a class</td>
+<td>12–24 s</td>
+<td>K menu, pick a class, then a spell cast</td>
+<td>"Pick one of 8 classes."</td>
+<td><code>w1-class-picker</code>, <code>w2-spell-cast</code> (HUD on)</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Workflow</strong>: pick a side</td>
+<td>24–36 s</td>
+<td>The two camps side by side; Odo chained at dawn</td>
+<td>"Join the Purifiers or the Merciful."</td>
+<td><code>w3-camps-wide</code> (F1), <code>w4-odo-dawn</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Workflow</strong>: the world reacts</td>
+<td>36–48 s</td>
+<td>NPC dialogue that mentions your choice; Lumina answering; waystone jump</td>
+<td>"Characters remember your choices. Ask Lumina when you're lost."</td>
+<td><code>w5-npc-dialogue</code>, <code>w6-lumina-question</code>, <code>w7-waystone-travel</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Result</strong></td>
+<td>48–60 s</td>
+<td>Vane Manor from a distance, then the estate deed; end card with the join address</td>
+<td>"Find out who is behind the plague." → "The Grey Plague · Minecraft Java 1.21.1 · join: chords-myself.tun.ply.gg"</td>
+<td><code>r1-manor-approach</code> (F1), <code>r2-estate-deed</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Motion ideas:</strong> an animated title card, a quick zoom into the class picker, the infographic's story path drawn in as a transition between scenes 2 and 4, and a captioned end card.</p>
+<p><strong>Tool plan:</strong> edit in Remotion (React video), which gives captions, transitions and the diagram reveal in code. Source goes in <code>source/</code>. The ChatGPT trailer from Nov 30 stays a separate documentary asset; this video is a new cut.</p>
+<p><strong>Recording checklist (tonight):</strong> 1080p, 30 or 60 fps, MP4. Make each clip 10–60 s with 2 s of stillness at both ends, named as in the "Footage to record" column.</p>
+</div></main>
+<footer class="site"><div class="wrap"><span>The Grey Plague · class project handoff by Jack and Lauren, Fall 2026.</span><span><a href="../index.html">Back to the handoff home</a></span></div></footer>
+</body>
+</html>

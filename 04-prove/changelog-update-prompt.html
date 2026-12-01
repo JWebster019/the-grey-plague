@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Updating the changelog · The Grey Plague</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="brand" href="../index.html"><span class="sigil" aria-hidden="true"></span>The Grey Plague</a><a class="nav" href="../index.html#parts">The four parts</a><a class="nav" href="../01-visualize/overview.html">Overview</a><a class="nav" href="../02-document/guide.html">Guide</a><a class="nav" href="../04-prove/changelog.html">Changelog</a><a class="nav" href="../build-notes.html">Build notes</a><a class="nav" href="../tool-log.html">Tool log</a></div></header>
+<div class="doc-head"><div class="wrap narrow">
+  <div class="crumbs"><a href="../index.html">Handoff</a> / Part 4 · Prove</div>
+  <h1>Updating the changelog</h1>
+  <a class="small" href="changelog-update-prompt.md">View the Markdown source</a>
+</div></div>
+<main class="doc"><div class="wrap narrow">
+<h1>Updating the changelog</h1>
+<p>Use this to add new entries to <a href="changelog.html">changelog.md</a> after more work lands in the game repo.</p>
+<h2>1. Get the new commits</h2>
+<p>From a clone of <code>JWebster019/RPG-Minecraft</code>:</p>
+<pre><code class="language-bash">git fetch --all
+# every non-merge commit on any branch since the last changelog date
+git log --all --no-merges --since=2026-12-01 --date=short --format='%ad %h %s' | sort -u
+# open/merged PRs, for PR numbers
+gh api &quot;repos/JWebster019/RPG-Minecraft/pulls?state=all&amp;per_page=100&quot; \
+  --jq '.[] | &quot;#\(.number) \(.state) \(.title) (\(.head.ref))&quot;'
+</code></pre>
+<p>Change <code>--since</code> to the date of the newest section in the changelog.</p>
+<h2>2. Prompt</h2>
+<p>Paste the output from step 1 into an AI assistant along with this prompt:</p>
+<blockquote>
+<p>Here is the git log (date, short hash, subject) and PR list for the RPG-Minecraft repo since [DATE]. Draft a new dated section for our changelog in the same format as the existing one: <strong>Added</strong>, <strong>Improved</strong>, <strong>Fixed</strong>, then update <strong>Known issues</strong>.
+- One bullet per user-visible change. Bold the feature name, describe it in plain words for a player, then cite the commit hash(es) and PR number.
+- Merge commits that touch the same feature into one bullet. Skip "Update built jar", merge and doc-only commits unless they change what players see.
+- Only use what the log says. If a subject is ambiguous, write the bullet with "(check)" at the end instead of guessing.
+- Under Known issues, remove items that a commit clearly fixed and cite that commit.</p>
+</blockquote>
+<h2>3. Human check</h2>
+<ul>
+<li>Open each commit marked "(check)" and fix or drop the bullet.</li>
+<li>Confirm that anything listed as Fixed was actually tested in game.</li>
+<li>Update the "Generated" date at the top of the changelog.</li>
+</ul>
+</div></main>
+<footer class="site"><div class="wrap"><span>The Grey Plague · class project handoff by Jack and Lauren, Fall 2026.</span><span><a href="../index.html">Back to the handoff home</a></span></div></footer>
+</body>
+</html>

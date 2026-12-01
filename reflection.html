@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reflection · The Grey Plague</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="brand" href="index.html"><span class="sigil" aria-hidden="true"></span>The Grey Plague</a><a class="nav" href="index.html#parts">The four parts</a><a class="nav" href="01-visualize/overview.html">Overview</a><a class="nav" href="02-document/guide.html">Guide</a><a class="nav" href="04-prove/changelog.html">Changelog</a><a class="nav" href="build-notes.html">Build notes</a><a class="nav" href="tool-log.html">Tool log</a></div></header>
+<div class="doc-head"><div class="wrap narrow">
+  <div class="crumbs"><a href="index.html">Handoff</a> / Across all parts</div>
+  <h1>Reflection</h1>
+  <a class="small" href="reflection.md">View the Markdown source</a>
+</div></div>
+<main class="doc"><div class="wrap narrow">
+<h1>Reflection</h1>
+<blockquote>
+<p><strong>Draft by Claude from Jack's notes (Dec 1).</strong> Jack: rewrite it in your own voice. Items in [brackets] still need your answer. Current length: about 250 words.</p>
+</blockquote>
+<p>The next person is a new player joining our server. They own Minecraft, but may never have installed a mod. I wanted the game to work for anyone, whatever their skill level: they should be able to come in and just figure it out. That goal shaped every part of this handoff. The guide starts by explaining what CurseForge is, and every step says what you should see.</p>
+<p>We built the game with Claude for nearly all the code and design work, and with Ollama running Qwen3 4B Instruct for Lumina, the in-game companion. We also tested Llama 3.2 and a thinking version of Qwen3, and rejected both. Claude was the most useful tool by far.</p>
+<p>Fixing things by hand was minimal. The real work was iteration: tweaking changes until they behaved. Three things took the most effort. Quest exceptions had to be reworked so tasks complete automatically instead of needing checkmarks to click. The Easy NPC skins needed manual setup so the server forces them to download as a texture pack. Lumina's journal screen wasn't intuitive at first and took several passes.</p>
+<p>Comparing formats, [which was faster to read, the text summary or the visual overview, and what did each leave out?]</p>
+<p>We reused the story map, the git history and gameplay footage across the guide, the video and the overview.</p>
+<p>[Still unverified: anything you haven't playtested yet.]</p>
+<p>[Which workflow will you keep using, and why?]</p>
+</div></main>
+<footer class="site"><div class="wrap"><span>The Grey Plague · class project handoff by Jack and Lauren, Fall 2026.</span><span><a href="index.html">Back to the handoff home</a></span></div></footer>
+</body>
+</html>

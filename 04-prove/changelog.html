@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Changelog · The Grey Plague</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="brand" href="../index.html"><span class="sigil" aria-hidden="true"></span>The Grey Plague</a><a class="nav" href="../index.html#parts">The four parts</a><a class="nav" href="../01-visualize/overview.html">Overview</a><a class="nav" href="../02-document/guide.html">Guide</a><a class="nav" href="../04-prove/changelog.html" aria-current="page">Changelog</a><a class="nav" href="../build-notes.html">Build notes</a><a class="nav" href="../tool-log.html">Tool log</a></div></header>
+<div class="doc-head"><div class="wrap narrow">
+  <div class="crumbs"><a href="../index.html">Handoff</a> / Part 4 · Prove</div>
+  <h1>Changelog</h1>
+  <a class="small" href="changelog.md">View the Markdown source</a>
+</div></div>
+<main class="doc"><div class="wrap narrow">
+<h1>Changelog</h1>
+<p>Every entry below comes from the git history of the game repository, JWebster019/RPG-Minecraft (private; ask Jack for access). Each one cites a commit hash or pull request.</p>
+<p><strong>How to read this.</strong> The project has no version tags, so entries are grouped by date. <code>main</code> holds the work up to Oct 29 (PRs #1–#8). Everything from Nov 4 onward sits in open pull requests (#9–#16) that build on each other. That work is already running on the live server, which was deployed from those branches. Generated Dec 1, 2026 from all branches. See <a href="changelog-update-prompt.html">changelog-update-prompt.md</a> to add new entries.</p>
+<hr />
+<h2>Late November: the full story (Nov 19 – Nov 30)</h2>
+<h3>Added</h3>
+<ul>
+<li><strong>The Reveal and the ending</strong>: the Mire, the ledger, the truce, Vane Manor, the epilogue and a shared estate for every finisher. Also adds Brindle villagers' reactions and test shortcuts. <code>2eec3c1</code> (Nov 29, PR #13)</li>
+<li><strong>rpg_keys</strong> client mod: sets the pack's key layout so nothing clashes (R wheel, Q cast, V wallet, G journal, K tree). <code>c4ca1a9</code> (Nov 29)</li>
+<li><strong>Act I field work</strong>: Ashby's three Purifier jobs and Tam's Riverhouse ward. <code>9026b1e</code> (Nov 23)</li>
+<li><strong>Crossroads halls</strong>: Hedra and the High Healer give Act I orders in person. <code>21e1d82</code> (Nov 23)</li>
+<li><strong>Highcrest trainers</strong>: eight class trainers and Jory Flint, one task each. <code>455f1df</code> (Nov 22)</li>
+<li><strong>In-game ability help</strong> for each class. <code>895a07e</code> (Nov 23)</li>
+<li><strong>Brindle after dawn</strong>: Lauren's lines, the chained villager Odo, and NPCs who come and go with the story. <code>17c7570</code> (Nov 19)</li>
+<li><strong>Quill's notebook</strong>, a book on the archive desk for the Mage task. <code>cb260c6</code> (Nov 23)</li>
+</ul>
+<h3>Improved</h3>
+<ul>
+<li><strong>Faction camps</strong> stand closer together on a cleared meadow, and the Merciful take the higher ground. <code>21fa946</code>, <code>3fdfc5f</code> (Nov 30, PR #16)</li>
+<li><strong>Trainer tasks</strong> tell you in chat to go back to the trainer once a task is done. <code>b71b740</code> (Nov 24)</li>
+<li><strong>Trainer quests</strong> moved into the Choosing a Side chapter, and Quill's notebook works before you talk to Quill. <code>c3cb1b9</code> (Nov 23)</li>
+<li><strong>Test shortcuts and <code>reset_me</code></strong> now set the quest book to match, using hidden helper quests. <code>2b6779c</code>, <code>7e56e91</code> (Nov 29)</li>
+<li><strong>Marigold's night line</strong> matches the night: dawn only comes once every wave is down. <code>73a6536</code> (Nov 23)</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><strong>The Merciful trial</strong> needs a real cure again after a reset, because the Zombie Doctor advancement is now revoked. <code>2271483</code> (Nov 30)</li>
+<li><strong>Reveal books</strong> (the deed and the ledger) failed to load because of unescaped backslashes. <code>71c1d0c</code> (Nov 29)</li>
+<li><strong>Test shortcuts</strong> re-make the class spell book when you switch class. <code>89246ce</code> (Nov 29)</li>
+<li><strong>Playtest fixes</strong>: the quest compass looped, the night goal was wrong, and the path from oath to the Crossroads now runs in one line. <code>c83d4a8</code> (Nov 23)</li>
+<li><strong>The cast key is Q</strong>, so the wallet keeps V. <code>48f5a4e</code> (Nov 23)</li>
+</ul>
+<hr />
+<h2>Mid November: systems (Nov 8 – Nov 13)</h2>
+<h3>Added</h3>
+<ul>
+<li><strong>Lumina, the AI companion</strong> (<code>rpg_guide</code> mod): a journal screen (G), answers from a local Ollama model, and awareness of the player's real class, spells, mana and gear. <code>5c3ed86</code> → <code>d2d644f</code> (Nov 9–10, PR #12)</li>
+<li><strong>Story-reactive dialogue</strong>: every NPC follows the player's place in the story. <code>065b6c1</code> (Nov 9, PR #13)</li>
+<li><strong>Currency</strong>: the Coin and Purse quest, coin quest rewards, Tobin's purse and bankers. <code>3502036</code> (Nov 8, PR #11)</li>
+<li><strong>General Store</strong>: a persistent shop in <code>/lcterminal</code> with 16 trades. <code>03773be</code> (Nov 8)</li>
+<li><strong>Waystone travel costs coins instead of XP</strong> (<code>rpg_travel</code> mod). <code>1cc1011</code> (Nov 10, PR #14)</li>
+<li><strong>Class trees v2</strong>: 49-node trees, class spell books, passives and paid resets. <code>7215bf5</code> (Nov 10, PR #15)</li>
+</ul>
+<h3>Improved</h3>
+<ul>
+<li><strong>Lumina</strong> loads the model when a player joins and keeps it warm. <code>6e34da2</code> (Nov 10)</li>
+<li><strong>Lumina</strong> gets real mod knowledge: the mod list, recipes and better notes. <code>b2488c5</code> (Nov 10)</li>
+<li><strong>General Store</strong> catalog trimmed (return scroll, bed and bucket dropped; arrow stacks added). <code>559a48a</code> (Nov 9)</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><strong>Lumina</strong> no longer guesses keybinds: guessed keys are dropped from her answers in code. <code>9bd6e30</code> (Nov 9)</li>
+<li><strong>Lumina</strong> reaches the local AI model and shows the real connection error. <code>597504d</code> (Nov 9)</li>
+<li><strong>Class XP config</strong> and the reset mod's build classpath. <code>ab62f5b</code> (Nov 13)</li>
+<li><strong>Coin and Purse</strong> uses the server's reassigned quest IDs. <code>f03bfdd</code> (Nov 8)</li>
+</ul>
+<hr />
+<h2>Early November: multiplayer (Nov 4 – Nov 6)</h2>
+<h3>Added</h3>
+<ul>
+<li><strong>Multiplayer rules</strong>: adventure mode in Brindle, a shared night, a regrowing field, and per-player resets. <code>b71826b</code> (Nov 4, PR #9)</li>
+<li><strong>Painted skins</strong> for all 13 story NPCs. <code>84adf29</code> (Nov 6, PR #10)</li>
+<li><strong>Quest Compass</strong> to the next area. Faction camps leave once nobody needs them. <code>178ded0</code> (Nov 6)</li>
+</ul>
+<h3>Improved</h3>
+<ul>
+<li><strong>The Night It Hits</strong>: the next wave comes as soon as the last one falls. <code>820af66</code> (Nov 5)</li>
+<li><strong>Ranger</strong> gets an Infinity longbow and a quiver that never runs dry. <code>48aaa7c</code> (Nov 5)</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><strong>Kill counts</strong> no longer get stuck in multiplayer for Marigold's Vermin and The Night It Hits. <code>42b4b08</code> (Nov 5)</li>
+<li><strong>Bram's field</strong> replants itself, and Odo takes back coal and sticks. <code>0df1363</code> (Nov 5)</li>
+</ul>
+<hr />
+<h2>October: foundations (Oct 11 – Oct 29), merged to <code>main</code></h2>
+<h3>Added</h3>
+<ul>
+<li><strong>Base pack</strong>: NeoForge 1.21.1 with the core mods, the setup guide and the <code>rpg-template</code> world. <code>fdc6650</code>, <code>ea9fb2a</code>, <code>06be727</code> (Oct 11)</li>
+<li><strong>Mod log</strong>. <code>8839528</code> (Oct 12, PR #1)</li>
+<li><strong>Class picker and 8 class skill trees</strong> (Pufferfish's Skills). <code>7bab36e</code> (Oct 17, PR #2)</li>
+<li><strong>Main story quests</strong> for the plague and faction storyline. <code>b317dba</code> (Oct 17, PR #3)</li>
+<li><strong>Easy NPC and the world design doc</strong>, with Falcon's Rock as the base map. <code>42944d5</code>, <code>1f3f944</code> (Oct 19, PRs #4–#6)</li>
+<li><strong>Herald Tobin</strong>, a new-player welcome and a test reset. <code>7bb42e2</code> (Oct 25)</li>
+<li><strong>Story NPCs place themselves</strong> automatically. <code>1eac3bc</code> (Oct 25)</li>
+<li><strong>Shared project journal</strong>. <code>944fff3</code> (Oct 25)</li>
+<li><strong>Brindle villagers you can talk to</strong>, and a waystone to find. <code>918a782</code> (Oct 29)</li>
+<li><strong>Quest art as an always-on mod</strong> instead of a resource pack. <code>9707528</code> (Oct 28, PR #8)</li>
+</ul>
+<h3>Improved</h3>
+<ul>
+<li><strong>Players stay in Brindle until they join a faction</strong>; the faction camps recruit them. <code>870feaa</code> (Oct 22, PR #7)</li>
+<li><strong>Brindle tutorial</strong> says where everything is and hands over what's needed. <code>d53f4de</code> (Oct 29)</li>
+<li><strong>Casters start with spells.</strong> <code>eb793c5</code>, <code>90819ed</code> (Oct 29)</li>
+<li><strong>Quest rewards</strong> are paid in gold instead of emeralds. <code>689de44</code> (Oct 17)</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><strong>Class Path quests</strong> use FTB Quests' gamestage task type. <code>b41acc8</code> (Oct 22)</li>
+<li><strong>The other class Paths</strong> hide once one is completed. <code>fb9253e</code> (Oct 22)</li>
+<li><strong>Faction camps</strong> complete quest steps with tags instead of <code>change_progress</code>. <code>d2c44a2</code> (Oct 28)</li>
+<li><strong>Brother Tam's cured villager</strong> clears when the camps reset. <code>85e5212</code> (Oct 29)</li>
+<li><strong>Sodium pinned to 0.6.x</strong> after a crash with Iris 1.8.12. <code>69d25c7</code> (Oct 12)</li>
+</ul>
+<hr />
+<h2>Known issues (as of Dec 1, 2026)</h2>
+<ul>
+<li><strong>Queen Elsabet</strong> stands at a temporary spot for the final audience, until the throne-room coordinates are set. (Source: PR #13 notes, Nov 29)</li>
+<li><strong>Old quest progress can block "Choose Your Side"</strong> for players who finished it before the quest reset existed. Fix: <code>/ftbquests change_progress &lt;name&gt; reset 1C53F7DEBA2C87D5</code>. (Source: playtest, Nov 29)</li>
+<li><strong>Branches aren't merged.</strong> PRs #9–#16 are still open, so <code>main</code> doesn't match what the server runs.</li>
+<li><strong>Stages 5–8 haven't had a full playtest</strong>: Highcrest, Act I, the Reveal and the ending.</li>
+<li><strong>Lumina's conversation logging</strong> is on while she's being tuned. It should be turned off afterwards.</li>
+</ul>
+</div></main>
+<footer class="site"><div class="wrap"><span>The Grey Plague · class project handoff by Jack and Lauren, Fall 2026.</span><span><a href="../index.html">Back to the handoff home</a></span></div></footer>
+</body>
+</html>

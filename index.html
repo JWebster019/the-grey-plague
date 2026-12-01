@@ -1,23 +1,139 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Grey Plague · Handoff</title>
-<style>
-body{margin:0;background:#1b1d1f;color:#e9e4d8;font:16px/1.6 system-ui,sans-serif}
-main{max-width:760px;margin:auto;padding:3rem 16px}
-h1{font-size:2.4rem;margin:0 0 .5rem}a{color:#d9b25c}
-li{margin:.5rem 0}.soon{color:#8f8a80;font-size:.9rem}
-</style>
+<meta name="description" content="The Grey Plague, a story-driven multiplayer Minecraft RPG: overview, getting-started guide, showcase, tests and changelog.">
+<link rel="stylesheet" href="assets/site.css">
 </head>
-<body><main>
-<h1>The Grey Plague</h1>
-<p>Handoff package for the next person. This index is a placeholder and will be redesigned.</p>
-<ol>
-<li><a href="01-visualize/">01 Visualize</a>: infographic and interactive overview <span class="soon">(in progress)</span></li>
-<li><a href="02-document/">02 Document</a>: getting-started guide <span class="soon">(in progress)</span></li>
-<li><a href="03-showcase/">03 Showcase</a>: showcase video <span class="soon">(in progress)</span></li>
-<li><a href="04-prove/">04 Prove</a>: tests, evidence and changelog <span class="soon">(in progress)</span></li>
-</ol>
-<p><a href="tool-log.md">Tool log</a> · <a href="reflection.md">Reflection</a></p>
-</main></body></html>
+<body>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="index.html"><span class="sigil" aria-hidden="true"></span>The Grey Plague</a>
+  <a class="nav" href="#parts">The four parts</a>
+  <a class="nav" href="01-visualize/overview.html">Overview</a>
+  <a class="nav" href="02-document/guide.html">Guide</a>
+  <a class="nav" href="04-prove/changelog.html">Changelog</a>
+  <a class="nav" href="build-notes.html">Build notes</a>
+  <a class="nav" href="tool-log.html">Tool log</a>
+</div></header>
+
+<main>
+<section class="hero" id="top"><div class="wrap hero-grid">
+  <div>
+    <div class="kicker">A Minecraft RPG · project handoff</div>
+    <h1>The Grey Plague</h1>
+    <p class="lead">A plague is turning villagers into the walking dead. Pick a class, pick a side, and find out who is really behind it. This is everything the next player needs to join our server, and everything the next builder needs to understand and trust it.</p>
+    <div class="cta">
+      <a class="btn" href="02-document/guide.html">Join the server →</a>
+      <a class="btn ghost" href="01-visualize/overview.html">Explore the overview</a>
+    </div>
+  </div>
+  <div class="hero-facts" aria-label="Quick facts">
+    <div class="fact"><b>8 classes</b><span>Fighter to Monk, any one per player</span></div>
+    <div class="fact"><b>2 factions</b><span>The Purifiers or the Merciful</span></div>
+    <div class="fact"><b>8 story stages</b><span>Brindle to Vane Manor</span></div>
+    <div class="fact"><b>31 mods</b><span>28 from CurseForge + 3 of our own</span></div>
+    <div class="fact"><b>Java 1.21.1</b><span>NeoForge 21.1.259</span></div>
+    <div class="fact"><b>1 AI companion</b><span>Lumina, on a local model</span></div>
+  </div>
+</div></section>
+
+<section id="who"><div class="wrap grid3">
+  <div class="card"><div class="kicker">Who it's for</div><h3>New players joining our server</h3><p>They own Minecraft but may never have installed a mod. Everything here is written so anyone, at any skill level, can come in and figure it out.</p></div>
+  <div class="card"><div class="kicker">What it is</div><h3>A story RPG inside Minecraft</h3><p>Quests, talking characters, classes and spells, coins and fast travel, and an AI guide, all running on a modded multiplayer server.</p></div>
+  <div class="card"><div class="kicker">Built by</div><h3>Jack and Lauren</h3><p>Jack built the game systems and server; Lauren wrote the story and dialogue. AI tools did much of the building, and every change was reviewed by hand. <a href="tool-log.html">See the tool log</a>.</p></div>
+</div></section>
+
+<section id="parts"><div class="wrap">
+  <div class="section-head">
+    <div><div class="kicker">The handoff · 150 points</div><h2>Four parts, one project</h2></div>
+    <p class="muted">Each part reuses the others: the diagram feeds the guide and video, the guide's screenshots feed the video, and the tests and changelog feed the overview.</p>
+  </div>
+  <div class="parts">
+
+    <article class="part">
+      <span class="num" aria-hidden="true">01</span>
+      <div class="tag">Visualize · 40 pts</div>
+      <h3>Make the project legible</h3>
+      <p class="muted">A fast way to see what exists, what's being tested and what comes next.</p>
+      <ul class="items">
+        <li><a href="01-visualize/infographic.svg">Infographic</a><span class="chip draft">In review</span></li>
+        <li><a href="01-visualize/overview.html">Interactive overview</a><span class="chip draft">In review</span></li>
+        <li><a href="01-visualize/text-summary.html">Text summary (for comparison)</a><span class="chip done">Done</span></li>
+      </ul>
+    </article>
+
+    <article class="part">
+      <span class="num" aria-hidden="true">02</span>
+      <div class="tag">Document · 40 pts</div>
+      <h3>Show someone how</h3>
+      <p class="muted">From plain Minecraft to choosing a class and asking Lumina, in nine checked steps.</p>
+      <ul class="items">
+        <li><a href="02-document/guide.html">Getting-started guide</a><span class="chip draft">Screenshots coming</span></li>
+        <li><a href="02-document/guide.html#mods">Full mod list + our custom mods</a><span class="chip done">Done</span></li>
+        <li><a href="02-document/guide.html#trouble">Troubleshooting</a><span class="chip done">Done</span></li>
+      </ul>
+    </article>
+
+    <article class="part">
+      <span class="num" aria-hidden="true">03</span>
+      <div class="tag">Showcase · 40 pts</div>
+      <h3>Tell the story in motion</h3>
+      <p class="muted">A 60-second video: the problem, how you play, and the result, built from real gameplay.</p>
+      <ul class="items">
+        <li><span>Showcase video (MP4)</span><span class="chip todo">Recording Dec 1</span></li>
+        <li><a href="03-showcase/storyboard.html">Storyboard and shot list</a><span class="chip done">Done</span></li>
+      </ul>
+    </article>
+
+    <article class="part">
+      <span class="num" aria-hidden="true">04</span>
+      <div class="tag">Prove · 30 pts</div>
+      <h3>Leave evidence, not just claims</h3>
+      <p class="muted">Real tests with screenshots, a before/after fix, and a changelog built from git history.</p>
+      <ul class="items">
+        <li><a href="04-prove/test-report.html">Test report + before/after</a><span class="chip draft">In progress</span></li>
+        <li><a href="04-prove/changelog.html">Changelog</a><span class="chip done">Done</span></li>
+        <li><a href="04-prove/changelog-update-prompt.html">How to update the changelog</a><span class="chip done">Done</span></li>
+      </ul>
+    </article>
+
+  </div>
+</div></section>
+
+<section id="map"><div class="wrap">
+  <div class="section-head">
+    <div><div class="kicker">At a glance</div><h2>How the game fits together</h2></div>
+    <p class="muted">The story path, the two choices every player makes, and how a player's computer reaches the server.</p>
+  </div>
+  <a class="figure" href="01-visualize/infographic.svg" style="display:block"><img src="01-visualize/infographic.svg" alt="Infographic: the 8-stage story path colored by status, the class and faction choices, and how players connect to the server." width="1200" height="1560" loading="lazy"></a>
+</div></section>
+
+<section id="more"><div class="wrap">
+  <div class="section-head"><div><div class="kicker">Across all parts</div><h2>Behind the build</h2></div></div>
+  <div class="grid3">
+    <div class="card"><h3>Build notes</h3><p>How players reach the server, how it's protected, and how Lumina's slow or failed answers are flagged and reviewed.</p><a class="more" href="build-notes.html">Read the build notes →</a></div>
+    <div class="card"><h3>Tool log</h3><p>Who and what built the game: the team, Claude, the local AI model behind Lumina, and why Minecraft 1.21.1 and NeoForge.</p><a class="more" href="tool-log.html">Read the tool log →</a></div>
+    <div class="card"><h3>Reflection</h3><p>What the next person needs, what was corrected by hand, and what's still unverified.</p><a class="more" href="reflection.html">Read the reflection →</a></div>
+  </div>
+</div></section>
+
+<section id="downloads"><div class="wrap">
+  <div class="section-head"><div><div class="kicker">Downloads</div><h2>Our custom mods</h2></div></div>
+  <p class="muted">The modpack itself installs through CurseForge (see <a href="02-document/guide.html">the guide</a>). These three mods we built ourselves go into the profile's <code>mods</code> folder by hand.</p>
+  <table class="dl">
+    <tr><td><b>rpg_assets 1.0.0</b><br><span class="small muted">Story character skins and quest art</span></td><td><a href="downloads/rpg_assets-1.0.0.jar" download>.jar · 71 KB</a></td></tr>
+    <tr><td><b>rpg_guide 0.2.0</b><br><span class="small muted">Lumina, the AI companion journal</span></td><td><a href="downloads/rpg_guide-0.2.0.jar" download>.jar · 113 KB</a></td></tr>
+    <tr><td><b>rpg_keys 1.0.0</b><br><span class="small muted">Sets the key layout so nothing clashes</span></td><td><a href="downloads/rpg_keys-1.0.0.jar" download>.jar · 4 KB</a></td></tr>
+    <tr><td><b>All three</b><br><span class="small muted">One zip</span></td><td><a href="downloads/rpg-client-mods.zip" download>.zip · 182 KB</a></td></tr>
+  </table>
+</div></section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <span>The Grey Plague · class project handoff by Jack and Lauren, Fall 2026. Map: Falcon's Rock by Studio-Winthor. Not affiliated with Mojang or Microsoft.</span>
+  <span><a href="https://github.com/JWebster019/the-grey-plague">Repository on GitHub</a></span>
+</div></footer>
+</body>
+</html>

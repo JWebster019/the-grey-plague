@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tool log · The Grey Plague</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="brand" href="index.html"><span class="sigil" aria-hidden="true"></span>The Grey Plague</a><a class="nav" href="index.html#parts">The four parts</a><a class="nav" href="01-visualize/overview.html">Overview</a><a class="nav" href="02-document/guide.html">Guide</a><a class="nav" href="04-prove/changelog.html">Changelog</a><a class="nav" href="build-notes.html">Build notes</a><a class="nav" href="tool-log.html" aria-current="page">Tool log</a></div></header>
+<div class="doc-head"><div class="wrap narrow">
+  <div class="crumbs"><a href="index.html">Handoff</a> / Across all parts</div>
+  <h1>Tool log</h1>
+  <a class="small" href="tool-log.md">View the Markdown source</a>
+</div></div>
+<main class="doc"><div class="wrap narrow">
+<h1>Tool log</h1>
+<p>Everyone and everything that built The Grey Plague, what each was used for, and what we had to correct. The handout asks for at least three tools investigated and at least two used successfully. Below, Claude and Ollama/Qwen3 were used; Llama 3.2 and Qwen3 (thinking build) were investigated and rejected.</p>
+<h2>Builders</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Who</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Jack</strong></td>
+<td>Game systems, server, mods, testing, final decisions. Directed every AI session and approved each change before it went on the server.</td>
+</tr>
+<tr>
+<td><strong>Lauren</strong></td>
+<td>Story and dialogue: the Nov 11 story handoff (41 story decisions and every character's lines), world and sign translation work, playtesting.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>AI tools</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tool and source</th>
+<th>Version</th>
+<th>Installed / enabled</th>
+<th>Task and output evidence</th>
+<th>Human correction</th>
+<th>Usefulness</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Claude</strong> (Anthropic), in Claude Code project threads with the game repo and the laptop server connected</td>
+<td>Claude Code, web and desktop app</td>
+<td>Project linked to the GitHub repo, Jack's desktop client folder and the laptop's server folder</td>
+<td>Wrote and debugged the datapack, quests, NPC dialogue generator, and three custom mods (rpg_guide, rpg_travel, rpg_keys), plus this handoff. Evidence: 123 commits and PRs #1–#16 in the private RPG-Minecraft repo, and <a href="04-prove/changelog.html">the changelog</a>.</td>
+<td>Mostly iteration rather than rewrites. Quest exceptions were reworked so tasks complete automatically instead of needing checkmarks to click. Lumina's journal screen took several rounds to become intuitive.</td>
+<td>High. Built almost all of the game logic.</td>
+</tr>
+<tr>
+<td><strong>Ollama + Qwen3 4B Instruct</strong> (Lumina's brain)</td>
+<td>Ollama 0.40.15, model <code>qwen3:4b-instruct</code></td>
+<td>Installed with winget on the server laptop (RTX 3050, 4 GB) and called by our rpg_guide mod</td>
+<td>Answers player questions in Lumina's journal (G). Measured about 1.5 s warm, 8 s cold, 38 tokens/s.</td>
+<td>It guessed keybinds even when told not to, so code now drops guessed keys. Its answers ran long and used emoji, so they're limited in the prompt.</td>
+<td>Medium-high. Works offline and free, but a small model can be wrong.</td>
+</tr>
+<tr>
+<td><strong>Llama 3.2 3B</strong> (investigated)</td>
+<td><code>llama3.2:3b</code> via Ollama</td>
+<td>Pulled and tested on the laptop</td>
+<td>Compared against Qwen3 for Lumina.</td>
+<td>Faster, but it invented places and names, so it was rejected and kept only as a backup.</td>
+<td>Low for this job.</td>
+</tr>
+<tr>
+<td><strong>Qwen3 4B, thinking build</strong> (investigated)</td>
+<td><code>qwen3:4b</code> via Ollama</td>
+<td>Pulled and tested</td>
+<td>Compared for Lumina.</td>
+<td>It ignored the setting that turns off its "thinking" output, so it was too slow and verbose. Rejected.</td>
+<td>Not usable here.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Game platform</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>Version</th>
+<th>Why we chose it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Minecraft: Java Edition</strong></td>
+<td><strong>1.21.1</strong>, pinned</td>
+<td>Mods only exist for Java Edition. 1.21.1 is a version every mod we needed supports: FTB Quests, Easy NPC, Iron's Spells, Pufferfish's Skills, Waystones and Lightman's Currency. Pinning it means every player and the server run exactly the same game.</td>
+</tr>
+<tr>
+<td><strong>NeoForge</strong></td>
+<td><strong>21.1.259</strong></td>
+<td>The mod loader, which is what lets Minecraft run mods at all. We needed NeoForge because our core mods (FTB Quests, Easy NPC, Iron's Spells, Pufferfish's Skills) all have NeoForge 1.21.1 builds. It's the actively maintained successor to Forge, and our own three mods are built against it. We checked every mod for a NeoForge 1.21.1 build before adding it. One we wanted, the RPG Class Selection picker, was Fabric-only, so we built classes with Pufferfish's Skills instead. <em>(Jack: add anything else that drove the choice.)</em></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Supporting tools</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CurseForge app</td>
+<td>Building and sharing the modpack profile</td>
+</tr>
+<tr>
+<td>GitHub</td>
+<td>Code, history, pull requests, and hosting the custom .jar downloads and the NPC skin pack</td>
+</tr>
+<tr>
+<td>Easy NPC config</td>
+<td>Story characters. Getting their custom skins to download automatically took manual setup as a server resource pack that players are required to accept.</td>
+</tr>
+<tr>
+<td>playit.gg</td>
+<td>A tunnel so friends can reach the server on Jack's laptop</td>
+</tr>
+<tr>
+<td>OBS</td>
+<td>Gameplay recording for the showcase video</td>
+</tr>
+</tbody>
+</table></div>
+</div></main>
+<footer class="site"><div class="wrap"><span>The Grey Plague · class project handoff by Jack and Lauren, Fall 2026.</span><span><a href="index.html">Back to the handoff home</a></span></div></footer>
+</body>
+</html>

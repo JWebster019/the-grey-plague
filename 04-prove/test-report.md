@@ -40,12 +40,13 @@
 **The problem:** Easy NPC skins aren't built into the server. The server only tells each player's game the *name* of a character's skin, and the image itself has to come from the player's side. A player who doesn't have the image sees a magenta and black placeholder, as Tobin shows below.
 
 **The fix:** players now get the skin images in one of two ways, so nobody is left with the placeholder:
+
 1. **From the install instructions.** Our `rpg_assets` mod, one of the three custom mods in the guide, carries every skin image (PR #10, Nov 6).
 2. **Automatically on first join.** The server requires a resource pack holding the same skins, hosted in a separate public repository. The game downloads it the first time a player joins (since Nov 8).
 
 | | Before | After |
 |---|---|---|
-| Evidence | ![Herald Tobin shown as a magenta and black placeholder](evidence/before-tobin-missing-skin.png) | ![Herald Tobin with his painted skin](evidence/after-tobin-skin.png) |
+| Evidence | ![Herald Tobin shown as a magenta and black placeholder](evidence/before-tobin-missing-skin.png) | _After screenshot to add (`evidence/after-tobin-skin.png`)_ |
 | What it shows | Tobin's name tag above a magenta and black block: the skin image is missing | Same character, same spot, painted skin visible *(screenshot to add)* |
 | Captured | Phone photo of the screen, date ___ (Jack to confirm). The Windows taskbar is cropped out; the image is otherwise unedited. | ___ |
 | Conditions | Client without the skin images (no rpg_assets, no resource pack) | Current modpack, with rpg_assets 1.0.0 and/or the server resource pack |

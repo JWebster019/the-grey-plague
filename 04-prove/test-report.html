@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test report · The Grey Plague</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="brand" href="../index.html"><span class="sigil" aria-hidden="true"></span>The Grey Plague</a><a class="nav" href="../index.html#parts">The four parts</a><a class="nav" href="../01-visualize/overview.html">Overview</a><a class="nav" href="../02-document/guide.html">Guide</a><a class="nav" href="../04-prove/changelog.html">Changelog</a><a class="nav" href="../build-notes.html">Build notes</a><a class="nav" href="../tool-log.html">Tool log</a></div></header>
+<div class="doc-head"><div class="wrap narrow">
+  <div class="crumbs"><a href="../index.html">Handoff</a> / Part 4 · Prove</div>
+  <h1>Test report</h1>
+  <a class="small" href="test-report.md">View the Markdown source</a>
+</div></div>
+<main class="doc"><div class="wrap narrow">
+<h1>Test report</h1>
+<blockquote>
+<p><strong>Status: workflows are planned; the before/after pair has its "before" image.</strong> Nothing has been run yet. The tests will be run by Claude operating the real game client on Jack's desktop (computer use), connected to the live server. Results, versions and evidence get filled in when they run.</p>
+</blockquote>
+<h2>Environment (fill in at run time)</h2>
+<ul>
+<li>Client: CurseForge "RPG Template" instance, Minecraft Java 1.21.1, NeoForge ___</li>
+<li>Client mods: rpg_guide 0.2.0, rpg_assets 1.0.0, rpg_keys 1.0.0</li>
+<li>Server: the server laptop, NeoForge 21.1.259, deployed from branch <code>claude/project-thread-m1fo4t</code> (game repo commit ___)</li>
+<li>Test account: ___ (fresh progress, reset with <code>rpg:dev/reset_me</code>)</li>
+<li>Date/time: ___</li>
+</ul>
+<hr />
+<h2>Workflow 1: a new player joins and starts the story</h2>
+<p><strong>Why it matters:</strong> this is the getting-started guide's main path (Part 2), so the test also checks the guide.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Step</th>
+<th>Expected</th>
+<th>Actual</th>
+<th>Pass/Fail</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Launch RPG Template from CurseForge</td>
+<td>Main menu loads, no missing-mod screen</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Multiplayer → join the server address</td>
+<td>Resource pack prompt, then you spawn in Brindle</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Open the quest book (button in the inventory screen)</td>
+<td>Welcome quest visible</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Talk to Herald Tobin</td>
+<td>Dialogue opens, first quest moves on</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Press K, pick a class</td>
+<td>Class tree opens, starter kit given, Path quest completes</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Press G</td>
+<td>Lumina's journal opens and answers a question</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Workflow 2: waystone travel charges coins</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Step</th>
+<th>Expected</th>
+<th>Actual</th>
+<th>Pass/Fail</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Note wallet balance (V)</td>
+<td>Balance shown</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Travel between two found waystones</td>
+<td>Teleport succeeds</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Check wallet again</td>
+<td>Balance drops by the price in <code>rpg_travel.properties</code> (5 copper + 2 per 100 blocks); XP unchanged</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Try with an empty wallet</td>
+<td>Travel refused with a message</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>Before/after comparison: story character skins (Easy NPC)</h2>
+<p><strong>The problem:</strong> Easy NPC skins aren't built into the server. The server only tells each player's game the <em>name</em> of a character's skin, and the image itself has to come from the player's side. A player who doesn't have the image sees a magenta and black placeholder, as Tobin shows below.</p>
+<p><strong>The fix:</strong> players now get the skin images in one of two ways, so nobody is left with the placeholder:</p>
+<ol>
+<li><strong>From the install instructions.</strong> Our <code>rpg_assets</code> mod, one of the three custom mods in the guide, carries every skin image (PR #10, Nov 6).</li>
+<li><strong>Automatically on first join.</strong> The server requires a resource pack holding the same skins, hosted in a separate public repository. The game downloads it the first time a player joins (since Nov 8).</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Evidence</td>
+<td><img alt="Herald Tobin shown as a magenta and black placeholder" src="evidence/before-tobin-missing-skin.png" /></td>
+<td><em>After screenshot to add (<code>evidence/after-tobin-skin.png</code>)</em></td>
+</tr>
+<tr>
+<td>What it shows</td>
+<td>Tobin's name tag above a magenta and black block: the skin image is missing</td>
+<td>Same character, same spot, painted skin visible <em>(screenshot to add)</em></td>
+</tr>
+<tr>
+<td>Captured</td>
+<td>Phone photo of the screen, date ___ (Jack to confirm). The Windows taskbar is cropped out; the image is otherwise unedited.</td>
+<td>___</td>
+</tr>
+<tr>
+<td>Conditions</td>
+<td>Client without the skin images (no rpg_assets, no resource pack)</td>
+<td>Current modpack, with rpg_assets 1.0.0 and/or the server resource pack</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>How to capture the "after" so the pair matches:</strong> stand in front of Tobin at the same distance and angle as the "before" shot, with the HUD on, and press F2.</p>
+<p><strong>Result:</strong> <em>Pass/fail to fill in once the "after" screenshot is in.</em> If the "before" photo was taken when the bug happened, it's contemporaneous evidence. If it was recreated later, label it retrospective.</p>
+<h2>Remaining failures and limits</h2>
+<p><em>Fill in after the runs.</em></p>
+</div></main>
+<footer class="site"><div class="wrap"><span>The Grey Plague · class project handoff by Jack and Lauren, Fall 2026.</span><span><a href="../index.html">Back to the handoff home</a></span></div></footer>
+</body>
+</html>
