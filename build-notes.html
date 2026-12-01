@@ -222,6 +222,45 @@ footer.site::before{content:"";display:block;height:28px;margin-bottom:2.2rem;
   background:linear-gradient(90deg,rgba(0,0,0,.14) 50%,transparent 50%) 0 0/32px 100%,linear-gradient(var(--grass) 0 8px,var(--grass-dark) 8px 11px,var(--dirt) 11px)}
 footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
 
+/* Lumina */
+.band-lumina{background:radial-gradient(ellipse at 85% 0%,rgba(255,207,63,.10),transparent 55%),linear-gradient(180deg,rgba(183,123,255,.06),transparent 60%)}
+.lum-intro{display:grid;grid-template-columns:1.05fr 1fr;gap:1rem;margin-bottom:2.2rem}
+.lum-who{display:flex;gap:1.2rem;padding:1.3rem 1.4rem;border-top:6px solid var(--gold)}
+.lum-who h3,.lum-flow h3{margin:0 0 .4rem}
+.lum-who p{margin:.3rem 0 .6rem}
+.lum-face{flex:none;width:88px;height:88px;display:grid;place-items:center;background:radial-gradient(circle,rgba(255,207,63,.35),rgba(0,0,0,.35) 70%);border:3px solid #0c0f19;animation:glow 3s ease-in-out infinite}
+.lum-face svg{image-rendering:pixelated}
+@keyframes glow{50%{box-shadow:0 0 22px rgba(255,207,63,.45)}}
+.lum-tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.lum-tags span{font:700 .74rem/1.2 var(--pixel);padding:.25rem .5rem;background:var(--gold-dim);border:2px solid rgba(255,207,63,.4);color:var(--gold)}
+.lum-flow{padding:1.3rem 1.4rem;border-top:6px solid var(--amethyst)}
+.lum-flow ol{list-style:none;margin:0;padding:0;counter-reset:f;display:grid;gap:.5rem}
+.lum-flow li{counter-increment:f;position:relative;padding-left:2.4rem;font-size:.93rem}
+.lum-flow li::before{content:counter(f);position:absolute;left:0;top:.05rem;width:1.7rem;height:1.7rem;display:grid;place-items:center;font:700 .95rem/1 var(--pixel);color:#1a1030;background:var(--amethyst);border:2px solid #0c0f19}
+.lum-h{font:700 1.5rem/1.2 var(--pixel);margin:0 0 1rem;color:var(--parch)}
+.lum-know{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.lum-know .k{padding:1rem 1.1rem;border-left:6px solid var(--k)}
+.lum-know h4{margin:0 0 .3rem;font:700 1.08rem/1.2 var(--pixel);color:var(--k)}
+.lum-know p{margin:0;font-size:.9rem}
+.lum-wont{margin:1rem 0 2.4rem}
+.lum-hw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1rem;margin-bottom:2.4rem;align-items:start}
+.lum-specs{display:grid;gap:.7rem}
+.lum-specs .fact{background:var(--stone-2);border-color:#0c0f19}
+.lum-limits{padding:1.2rem 1.3rem}
+.lum-limits h4{margin:0 0 .7rem;font:700 1.1rem/1.2 var(--pixel);color:var(--gold)}
+.lum-limits .table-wrap{border:0;margin:0}
+.lum-limits table{width:100%;border-collapse:collapse;font-size:.9rem}
+.lum-limits th{text-align:left;font:700 .85rem/1.2 var(--pixel);color:var(--parch);padding:.45rem .6rem;border-bottom:2px solid var(--edge)}
+.lum-limits td{vertical-align:top;padding:.55rem .6rem;border-bottom:1px solid var(--stone-3)}
+.lum-limits td:first-child{width:52%}
+.lum-time{list-style:none;margin:0 0 1rem;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.lum-time li{position:relative;padding:1rem 1.1rem;background:rgba(0,0,0,.22);border:2px solid #0c0f19;border-top:4px solid var(--grass);font-size:.9rem}
+.lum-time b{display:block;color:var(--parch);margin-bottom:.2rem}
+.lum-time .d{font:700 .74rem/1 var(--pixel);letter-spacing:.1em;text-transform:uppercase;color:var(--grass)}
+@media (max-width:1000px){.lum-intro,.lum-hw{grid-template-columns:1fr}.lum-know,.lum-time{grid-template-columns:repeat(2,1fr)}.lum-specs{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.lum-know,.lum-time,.lum-specs{grid-template-columns:1fr}.lum-who{flex-direction:column}.lum-limits td:first-child{width:auto}
+  .lum-limits thead{display:none}.lum-limits tr{display:block;border-bottom:2px solid var(--edge);padding:.3rem 0}.lum-limits td{display:block;border:0;padding:.3rem .2rem}}
+@media (prefers-reduced-motion:reduce){.lum-face{animation:none}}
 @media (max-width:1000px){.classes{grid-template-columns:repeat(2,1fr)}.cls-detail dl{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:860px){
   .hero-grid,.parts,.grid3{grid-template-columns:1fr}
@@ -235,33 +274,33 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
 <!-- /SITE:HEAD -->
 </head>
 <body>
-<!-- SITE:TOP --><header class="topbar"><div class="wrap"><a class="brand" href="index.html"><span class="block" aria-hidden="true"></span>The Grey Plague</a><nav class="navlinks" aria-label="Site"><a class="nav" href="index.html#classes">Classes</a><a class="nav" href="index.html#parts">The four parts</a><a class="nav" href="01-visualize/overview.html">Overview</a><a class="nav" href="02-document/guide.html">Guide</a><a class="nav" href="04-prove/changelog.html">Changelog</a><a class="nav" href="build-notes.html" aria-current="page">Build notes</a><a class="nav" href="tool-log.html">Tool log</a></nav></div></header><!-- /SITE:TOP -->
+<!-- SITE:TOP --><header class="topbar"><div class="wrap"><a class="brand" href="index.html"><span class="block" aria-hidden="true"></span>The Grey Plague</a><nav class="navlinks" aria-label="Site"><a class="nav" href="index.html#classes">Classes</a><a class="nav" href="index.html#lumina">Lumina</a><a class="nav" href="index.html#parts">The four parts</a><a class="nav" href="01-visualize/overview.html">Overview</a><a class="nav" href="02-document/guide.html">Guide</a><a class="nav" href="04-prove/changelog.html">Changelog</a><a class="nav" href="build-notes.html" aria-current="page">Build notes</a><a class="nav" href="tool-log.html">Tool log</a></nav></div></header><!-- /SITE:TOP -->
 <header class="doc-head"><div class="wrap narrow">
   <div class="crumbs"><a href="index.html">Handoff</a> / Across all parts</div>
   <h1>Build notes: hosting, access and security</h1>
   <a class="small" href="build-notes.md">View the Markdown source</a>
 </div></header>
 <main class="doc"><div class="wrap narrow">
-<h1>Build notes: hosting, access and security</h1>
+<h1 id="build-notes-hosting-access-and-security">Build notes: hosting, access and security</h1>
 <p>How The Grey Plague server is reached and protected. This page describes each layer at the level a player or maintainer needs. On purpose, it leaves out anything that would help someone get around them: no IP addresses, no internal ports, no account names or keys, and no config files.</p>
-<h2>How a player reaches the server</h2>
+<h2 id="how-a-player-reaches-the-server">How a player reaches the server</h2>
 <pre><code>Player's PC ──▶ public playit.gg address ──▶ playit.gg relay ──▶ outbound tunnel ──▶ server laptop
                 (the only thing shared)                       (started by the laptop)
 </code></pre>
-<h3>1. Public address through a playit.gg tunnel</h3>
+<h3 id="1-public-address-through-a-playitgg-tunnel">1. Public address through a playit.gg tunnel</h3>
 <ul>
 <li>Players join with one fixed address, <code>chords-myself.tun.ply.gg</code>. It's the only network detail we ever share.</li>
 <li>The address points at playit.gg's relay servers, not at the laptop. The laptop's home IP address never appears to players or in any of our documents.</li>
 <li>The laptop's playit agent opens the tunnel <strong>outbound</strong> to playit.gg and runs as a background service. Nothing on the home router was opened, and no port forwarding is set up, so there's no inbound port pointing at the house.</li>
 <li>Only Minecraft game traffic is carried. The tunnel forwards one game service and nothing else on the laptop.</li>
 </ul>
-<h3>2. Remote administration over Tailscale</h3>
+<h3 id="2-remote-administration-over-tailscale">2. Remote administration over Tailscale</h3>
 <ul>
 <li>Jack reaches the server laptop remotely through <strong>Tailscale</strong>, a private, encrypted network that only his own signed-in devices can join.</li>
 <li>He uses it to start and stop the server, update the server and the modpack, and run backups.</li>
 <li>Admin access goes only through that private network. It's never exposed to the public internet, and it's separate from the game tunnel players use.</li>
 </ul>
-<h3>3. Whitelist: only invited players</h3>
+<h3 id="3-whitelist-only-invited-players">3. Whitelist: only invited players</h3>
 <ul>
 <li>The server runs with a <strong>whitelist</strong> that is <strong>enforced</strong>. Even someone who has the address is turned away unless an admin has added their Minecraft username.</li>
 <li>New players ask Jack or Lauren to be added, and admins add them from inside the game.</li>
@@ -269,20 +308,20 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
 <li>Admin (operator) rights go only to a small trusted group.</li>
 <li><em>Whitelist, enforced whitelist and online mode were confirmed on the live server on Dec 1, 2026.</em></li>
 </ul>
-<h3>4. Data stays on the laptop</h3>
+<h3 id="4-data-stays-on-the-laptop">4. Data stays on the laptop</h3>
 <ul>
 <li><strong>Lumina</strong> runs on a local AI model (Ollama) on the server laptop. Player questions are answered there and aren't sent to an outside AI service. While Lumina is being tuned, her conversations are logged on the laptop for debugging. That logging will be switched off afterwards.</li>
 <li><strong>World backups</strong> are taken by hand before every server change, so a bad update can be rolled back.</li>
 </ul>
-<h2>Lumina: how slow, failed and flagged answers are reviewed</h2>
+<h2 id="lumina-how-slow-failed-and-flagged-answers-are-reviewed">Lumina: how slow, failed and flagged answers are reviewed</h2>
 <p>Lumina runs on a small local model, so some answers will be slow, some will fail, and some will be wrong. The rpg_guide mod handles each case automatically and leaves a trail an admin can review.</p>
-<h3>What the player sees</h3>
+<h3 id="what-the-player-sees">What the player sees</h3>
 <ul>
 <li>Each player can have <strong>one question waiting</strong> at a time and is told their place in line.</li>
 <li>If no answer arrives in time, the player gets a friendly message: <em>"Lumina is resting right now. Try asking again in a moment."</em> They never see an error or a frozen screen.</li>
 <li>The model is loaded when the server starts and when a player joins, then kept warm while anyone is online, so the first question isn't slowed by a cold start.</li>
 </ul>
-<h3>Automatic flags (the health log)</h3>
+<h3 id="automatic-flags-the-health-log">Automatic flags (the health log)</h3>
 <p>Only problems are recorded. Normal questions never are. Each flag is written with a timestamp to a health log on the server, and any admin online gets a short grey notice in chat.</p>
 <div class="table-wrap"><table>
 <thead>
@@ -314,12 +353,12 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
 </tr>
 </tbody>
 </table></div>
-<h3>Answers corrected before the player sees them</h3>
+<h3 id="answers-corrected-before-the-player-sees-them">Answers corrected before the player sees them</h3>
 <ul>
 <li><strong>Guessed keys are removed.</strong> The model sometimes invents keybinds even when told not to. Any sentence naming a key the player doesn't actually have bound is dropped, and the player is pointed to Options → Controls instead.</li>
 <li><strong>Clean-up.</strong> Emoji and stray line breaks are stripped, and answers are kept to a single short paragraph.</li>
 </ul>
-<h3>Review process for admins</h3>
+<h3 id="review-process-for-admins">Review process for admins</h3>
 <ol>
 <li><strong>Watch for flags.</strong> The in-chat notice says what happened and to whom. The health log keeps the history.</li>
 <li><strong>Check the model.</strong> An admin command checks whether the AI model is up and which model is loaded. OFFLINE flags usually mean Ollama needs restarting on the laptop.</li>
@@ -328,7 +367,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
 <li><strong>Fix and retest.</strong> Fixes go into Lumina's instructions or her notes. Repeated SLOW or TIMEOUT flags mean shortening the prompt, raising the time limit, or switching to the faster backup model. Then repeat step 3.</li>
 <li><strong>Conversation log (tuning only).</strong> While Lumina is being tuned, every question and answer is also logged on the laptop so wrong answers can be found and fixed. It's off by default, because questions are private, and it will be switched off when tuning ends.</li>
 </ol>
-<h2>Security layers at a glance</h2>
+<h2 id="security-layers-at-a-glance">Security layers at a glance</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -380,7 +419,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
 </tr>
 </tbody>
 </table></div>
-<h2>What we deliberately don't publish</h2>
+<h2 id="what-we-deliberately-dont-publish">What we deliberately don't publish</h2>
 <ul>
 <li>The laptop's IP address, the local port, or how playit.gg and Tailscale are configured.</li>
 <li>Whitelist names, operator names, account emails or any keys.</li>

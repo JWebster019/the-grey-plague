@@ -223,6 +223,45 @@ footer.site::before{content:"";display:block;height:28px;margin-bottom:2.2rem;
   background:linear-gradient(90deg,rgba(0,0,0,.14) 50%,transparent 50%) 0 0/32px 100%,linear-gradient(var(--grass) 0 8px,var(--grass-dark) 8px 11px,var(--dirt) 11px)}
 footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
 
+/* Lumina */
+.band-lumina{background:radial-gradient(ellipse at 85% 0%,rgba(255,207,63,.10),transparent 55%),linear-gradient(180deg,rgba(183,123,255,.06),transparent 60%)}
+.lum-intro{display:grid;grid-template-columns:1.05fr 1fr;gap:1rem;margin-bottom:2.2rem}
+.lum-who{display:flex;gap:1.2rem;padding:1.3rem 1.4rem;border-top:6px solid var(--gold)}
+.lum-who h3,.lum-flow h3{margin:0 0 .4rem}
+.lum-who p{margin:.3rem 0 .6rem}
+.lum-face{flex:none;width:88px;height:88px;display:grid;place-items:center;background:radial-gradient(circle,rgba(255,207,63,.35),rgba(0,0,0,.35) 70%);border:3px solid #0c0f19;animation:glow 3s ease-in-out infinite}
+.lum-face svg{image-rendering:pixelated}
+@keyframes glow{50%{box-shadow:0 0 22px rgba(255,207,63,.45)}}
+.lum-tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.lum-tags span{font:700 .74rem/1.2 var(--pixel);padding:.25rem .5rem;background:var(--gold-dim);border:2px solid rgba(255,207,63,.4);color:var(--gold)}
+.lum-flow{padding:1.3rem 1.4rem;border-top:6px solid var(--amethyst)}
+.lum-flow ol{list-style:none;margin:0;padding:0;counter-reset:f;display:grid;gap:.5rem}
+.lum-flow li{counter-increment:f;position:relative;padding-left:2.4rem;font-size:.93rem}
+.lum-flow li::before{content:counter(f);position:absolute;left:0;top:.05rem;width:1.7rem;height:1.7rem;display:grid;place-items:center;font:700 .95rem/1 var(--pixel);color:#1a1030;background:var(--amethyst);border:2px solid #0c0f19}
+.lum-h{font:700 1.5rem/1.2 var(--pixel);margin:0 0 1rem;color:var(--parch)}
+.lum-know{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.lum-know .k{padding:1rem 1.1rem;border-left:6px solid var(--k)}
+.lum-know h4{margin:0 0 .3rem;font:700 1.08rem/1.2 var(--pixel);color:var(--k)}
+.lum-know p{margin:0;font-size:.9rem}
+.lum-wont{margin:1rem 0 2.4rem}
+.lum-hw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1rem;margin-bottom:2.4rem;align-items:start}
+.lum-specs{display:grid;gap:.7rem}
+.lum-specs .fact{background:var(--stone-2);border-color:#0c0f19}
+.lum-limits{padding:1.2rem 1.3rem}
+.lum-limits h4{margin:0 0 .7rem;font:700 1.1rem/1.2 var(--pixel);color:var(--gold)}
+.lum-limits .table-wrap{border:0;margin:0}
+.lum-limits table{width:100%;border-collapse:collapse;font-size:.9rem}
+.lum-limits th{text-align:left;font:700 .85rem/1.2 var(--pixel);color:var(--parch);padding:.45rem .6rem;border-bottom:2px solid var(--edge)}
+.lum-limits td{vertical-align:top;padding:.55rem .6rem;border-bottom:1px solid var(--stone-3)}
+.lum-limits td:first-child{width:52%}
+.lum-time{list-style:none;margin:0 0 1rem;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.lum-time li{position:relative;padding:1rem 1.1rem;background:rgba(0,0,0,.22);border:2px solid #0c0f19;border-top:4px solid var(--grass);font-size:.9rem}
+.lum-time b{display:block;color:var(--parch);margin-bottom:.2rem}
+.lum-time .d{font:700 .74rem/1 var(--pixel);letter-spacing:.1em;text-transform:uppercase;color:var(--grass)}
+@media (max-width:1000px){.lum-intro,.lum-hw{grid-template-columns:1fr}.lum-know,.lum-time{grid-template-columns:repeat(2,1fr)}.lum-specs{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.lum-know,.lum-time,.lum-specs{grid-template-columns:1fr}.lum-who{flex-direction:column}.lum-limits td:first-child{width:auto}
+  .lum-limits thead{display:none}.lum-limits tr{display:block;border-bottom:2px solid var(--edge);padding:.3rem 0}.lum-limits td{display:block;border:0;padding:.3rem .2rem}}
+@media (prefers-reduced-motion:reduce){.lum-face{animation:none}}
 @media (max-width:1000px){.classes{grid-template-columns:repeat(2,1fr)}.cls-detail dl{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:860px){
   .hero-grid,.parts,.grid3{grid-template-columns:1fr}
@@ -236,7 +275,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
 <!-- /SITE:HEAD -->
 </head>
 <body>
-<!-- SITE:TOP --><header class="topbar"><div class="wrap"><a class="brand" href="index.html"><span class="block" aria-hidden="true"></span>The Grey Plague</a><nav class="navlinks" aria-label="Site"><a class="nav" href="index.html#classes">Classes</a><a class="nav" href="index.html#parts">The four parts</a><a class="nav" href="01-visualize/overview.html">Overview</a><a class="nav" href="02-document/guide.html">Guide</a><a class="nav" href="04-prove/changelog.html">Changelog</a><a class="nav" href="build-notes.html">Build notes</a><a class="nav" href="tool-log.html">Tool log</a></nav></div></header><!-- /SITE:TOP -->
+<!-- SITE:TOP --><header class="topbar"><div class="wrap"><a class="brand" href="index.html"><span class="block" aria-hidden="true"></span>The Grey Plague</a><nav class="navlinks" aria-label="Site"><a class="nav" href="index.html#classes">Classes</a><a class="nav" href="index.html#lumina">Lumina</a><a class="nav" href="index.html#parts">The four parts</a><a class="nav" href="01-visualize/overview.html">Overview</a><a class="nav" href="02-document/guide.html">Guide</a><a class="nav" href="04-prove/changelog.html">Changelog</a><a class="nav" href="build-notes.html">Build notes</a><a class="nav" href="tool-log.html">Tool log</a></nav></div></header><!-- /SITE:TOP -->
 
 <main>
 <section class="hero" id="top"><span class="moon" aria-hidden="true"></span><div class="wrap hero-grid">
@@ -413,6 +452,86 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
       <div class="cls-detail panel" id="class-detail" role="region" aria-live="polite" hidden><button type="button" class="close" aria-label="Close class details">✕</button><h3></h3><div class="body"></div></div>
   </div>
   <p class="note">Every class levels up by fighting, earning skill points for its tree on <b>K</b>. Spells: hold <b>R</b> for the ability wheel and press <b>Q</b> to cast. Your class doesn't decide your side: any class can join the Purifiers or the Merciful.</p>
+</div></section>
+
+<section id="lumina" class="band-lumina"><div class="wrap">
+  <div class="section-head">
+    <div><div class="kicker">Press G in game</div><h2>Meet Lumina</h2></div>
+    <p class="muted">Your guide in the journal. Ask her "what do I do next?" and she answers from what is true for you right now. Here's what she knows, what she runs on, and how we built her.</p>
+  </div>
+
+  <div class="lum-intro">
+    <div class="panel lum-who">
+      <div class="lum-face" aria-hidden="true"><svg width="72" height="72" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="5" y="0" width="2" height="1" fill="#5a3a1c"/><rect x="4" y="1" width="4" height="1" fill="#2a2a33"/><rect x="3" y="2" width="6" height="1" fill="#2a2a33"/><rect x="3" y="3" width="1" height="6" fill="#2a2a33"/><rect x="8" y="3" width="1" height="6" fill="#2a2a33"/><rect x="4" y="3" width="4" height="6" fill="#ffcf3f"/><rect x="5" y="4" width="2" height="4" fill="#fff3a0"/><rect x="4" y="5" width="1" height="1" fill="#2a2a33"/><rect x="7" y="5" width="1" height="1" fill="#2a2a33"/><rect x="5" y="7" width="2" height="1" fill="#ff9b3f"/><rect x="3" y="9" width="6" height="1" fill="#2a2a33"/><rect x="4" y="10" width="4" height="1" fill="#5a3a1c"/></svg></div>
+      <div>
+        <h3>A small lantern spirit</h3>
+        <p>Lumina is the game's AI companion. She lives in a private journal that only you see. Press <b>G</b> (or type <code>/companion</code>), ask a question, and she answers in a few short, cheerful sentences. She's playful in how she talks, but never in the facts.</p>
+        <p>She's an AI model running on the server laptop, so she can be wrong. If she and the Quest Book disagree, trust the Quest Book.</p>
+        <div class="lum-tags"><span>Answers in 1 to 3 sentences</span><span>Your last 50 questions are saved</span><span>Gets more direct if you're stuck</span></div>
+      </div>
+    </div>
+
+    <div class="panel lum-flow">
+      <h3>How a question travels</h3>
+      <ol>
+        <li><b>You ask</b> in your journal. Your game also sends your own key bindings.</li>
+        <li><b>The server builds a snapshot</b> of you, and only you: class, quests, gear and where you're standing.</li>
+        <li><b>It adds only what the question needs</b>: lore, matching how-to notes, the mod list, real recipes, your keys.</li>
+        <li><b>The AI model writes the answer</b> on the server laptop. Nothing goes to an outside AI service.</li>
+        <li><b>Code checks it</b>: any key you don't actually have bound is cut, and emoji are stripped because Minecraft's font can't draw them.</li>
+        <li><b>The answer lands in your journal.</b> No answer in 20 seconds? She says she's resting, and the delay is flagged for an admin.</li>
+      </ol>
+    </div>
+  </div>
+
+  <h3 class="lum-h">What she knows</h3>
+  <div class="lum-know">
+    <div class="panel k" style="--k:var(--gold)"><h4>You, right now</h4><p>Your health and food, position and biome, the nearest named place, whether it's day or night, and what's in your inventory.</p></div>
+    <div class="panel k" style="--k:var(--redstone)"><h4>Your class</h4><p>Your class and what it gave you, class level and XP, unspent skill points and your skill tree, read straight from the class system.</p></div>
+    <div class="panel k" style="--k:var(--amethyst)"><h4>Your magic and gear</h4><p>Your mana and the spells in your spellbook. For magic questions, real cooldowns, cast times and magic stats. Also your bauble slots: spellbook, two rings and a necklace.</p></div>
+    <div class="panel k" style="--k:var(--grass)"><h4>Your quests</h4><p>Your open quests with their tasks and progress, plus the ones you just finished. Ask "what do I do next?" and she points to the next unfinished task. Hidden quests are never sent, so she can't spoil them.</p></div>
+    <div class="panel k" style="--k:var(--diamond)"><h4>Lore</h4><p>A spoiler-free summary of the kingdom: Queen Elsabet and Highcrest, the plague, the Purifiers and the Merciful and their leaders, Brindle and its people, the Crossroads halls, all eight class trainers, and which way is north. Secrets the story reveals later are left out.</p></div>
+    <div class="panel k" style="--k:var(--lapis)"><h4>Keybinds</h4><p>Your own key bindings, sent by your game when the journal opens, so remapped keys are right. She only names a key when you ask how to open or do something. If she still guesses one you don't have, code cuts it and sends you to Options, then Controls.</p></div>
+    <div class="panel k" style="--k:var(--emerald)"><h4>Mods</h4><p>The gameplay mods on the server and what each is for: quest book, spells, classes and skills, waystones, map, item list, talking characters, coins, coin travel and bauble slots. Name an item and she gets its real recipes from the server.</p></div>
+    <div class="panel k" style="--k:var(--puri)"><h4>How-to notes</h4><p>14 short notes on spellbooks, scrolls, mana, classes, the quest book, waystones, the map, baubles, recipes, the journal, talking to characters, magic crafting stations and the mod list. Only notes that match your question are sent. Admins can add or fix notes without rebuilding the mod.</p></div>
+    <div class="panel k" style="--k:var(--merc)"><h4>Your conversation</h4><p>Your recent questions act as her short memory. Ask about the same thing again, or say you're stuck, and she gets more direct: the exact next step, the place name and coordinates.</p></div>
+  </div>
+  <p class="note lum-wont"><b>What she won't do:</b> make up quests, places, people or recipes, talk about other players, or guess at what's ahead. When something isn't in what she's given, she says she isn't sure and points you to the Quest Book, the skills screen or the Controls menu.</p>
+
+  <h3 class="lum-h">What she runs on</h3>
+  <div class="lum-hw">
+    <div class="lum-specs">
+      <div class="fact"><b>RTX 3050</b><span>Laptop graphics card with 4 GB of video memory, in the same laptop that runs the Minecraft server</span></div>
+      <div class="fact"><b>Qwen3 4B</b><span>Qwen3 4B Instruct, a small free model, run by Ollama on that laptop</span></div>
+      <div class="fact"><b>~1.5 s</b><span>Per answer once loaded, writing about 38 tokens (word pieces) a second; ~8 s if the model has to load first</span></div>
+      <div class="fact"><b>4,096</b><span>Tokens of instructions and context she can be given per question</span></div>
+    </div>
+    <div class="panel lum-limits">
+      <h4>The limits that come with it, and what we did</h4>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Limit</th><th>What we did about it</th></tr></thead>
+        <tbody>
+          <tr><td><b>4 GB of video memory.</b> Even the 4B model doesn't fully fit: about two thirds runs on the graphics card and a third on the processor. A bigger, smarter model isn't an option.</td><td>Kept a small model and made her lean on facts we hand her instead of what the model remembers.</td></tr>
+          <tr><td><b>Small prompt.</b> 4,096 tokens can't hold the whole game.</td><td>Each question only gets the notes, recipes, mods and keys it's about. Detailed spell stats are added only for magic questions.</td></tr>
+          <tr><td><b>Cold starts.</b> Loading the model takes about 8 seconds.</td><td>The model loads when the server starts and when a player joins, and a tiny request every 20 minutes keeps it warm while anyone is online.</td></tr>
+          <tr><td><b>One laptop for everyone.</b> The game server and Lumina share it, and the model answers one question at a time.</td><td>A queue: each player can have one question waiting and is told their place in line. A long line is flagged for an admin.</td></tr>
+          <tr><td><b>Small models make things up.</b> In testing it guessed keys, ran long and used emoji.</td><td>Strict rules in her instructions, plus code that cuts guessed keys and strips emoji. A faster model, Llama 3.2 3B, invented places and names, so we didn't use it.</td></tr>
+          <tr><td><b>Only on while the laptop is.</b> If the model is down she can't answer.</td><td>Players see "Lumina is resting" instead of an error, and admins get an OFFLINE flag. <a href="build-notes.html#lumina-how-slow-failed-and-flagged-answers-are-reviewed">How flags are reviewed</a>.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <h3 class="lum-h">How we built her</h3>
+  <ol class="lum-time">
+    <li><span class="d">Step 1</span><b>Picked a model that fits the laptop.</b> Installed Ollama and tested three models. Qwen3 4B Instruct won. Llama 3.2 3B was faster but invented places, and the "thinking" version of Qwen3 was too slow and wordy.</li>
+    <li><span class="d">Step 2</span><b>Built the rpg_guide mod in phases</b> with Claude writing the code: first the question queue and health log, then the journal screen, then the player's real state. One jar runs on both the server (talks to the model) and the player's game (draws the journal).</li>
+    <li><span class="d">Step 3</span><b>Gave her a name and a voice.</b> Jack named her Lumina, and she became a playful lantern spirit. Her personality only changes how she says things, never the facts.</li>
+    <li><span class="d">Step 4</span><b>Fixed what testing turned up.</b> She guessed keybinds even when told not to, so players' games now send their real keys and code drops any guessed key. She learned about classes, spells, mana and baubles.</li>
+    <li><span class="d">Step 5</span><b>Made her faster and smarter.</b> Keep-warm loading, the real mod list and recipes, how-to notes, and getting more direct when a player is stuck.</li>
+    <li><span class="d">Step 6</span><b>Made the journal easy to use.</b> The first journal screen wasn't intuitive, and it took several rounds of changes before anyone could just open it and ask.</li>
+  </ol>
+  <p class="small muted">Built Nov 9 to 10, 2026, in rpg_guide 0.2.0 (<a href="downloads/rpg_guide-0.2.0.jar" download>download the jar</a>). Full history in the <a href="04-prove/changelog.html">changelog</a>; model choices in the <a href="tool-log.html">tool log</a>.</p>
 </div></section>
 
 <section id="parts" class="band-green"><div class="wrap">

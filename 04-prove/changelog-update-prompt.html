@@ -222,6 +222,45 @@ footer.site::before{content:"";display:block;height:28px;margin-bottom:2.2rem;
   background:linear-gradient(90deg,rgba(0,0,0,.14) 50%,transparent 50%) 0 0/32px 100%,linear-gradient(var(--grass) 0 8px,var(--grass-dark) 8px 11px,var(--dirt) 11px)}
 footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
 
+/* Lumina */
+.band-lumina{background:radial-gradient(ellipse at 85% 0%,rgba(255,207,63,.10),transparent 55%),linear-gradient(180deg,rgba(183,123,255,.06),transparent 60%)}
+.lum-intro{display:grid;grid-template-columns:1.05fr 1fr;gap:1rem;margin-bottom:2.2rem}
+.lum-who{display:flex;gap:1.2rem;padding:1.3rem 1.4rem;border-top:6px solid var(--gold)}
+.lum-who h3,.lum-flow h3{margin:0 0 .4rem}
+.lum-who p{margin:.3rem 0 .6rem}
+.lum-face{flex:none;width:88px;height:88px;display:grid;place-items:center;background:radial-gradient(circle,rgba(255,207,63,.35),rgba(0,0,0,.35) 70%);border:3px solid #0c0f19;animation:glow 3s ease-in-out infinite}
+.lum-face svg{image-rendering:pixelated}
+@keyframes glow{50%{box-shadow:0 0 22px rgba(255,207,63,.45)}}
+.lum-tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.lum-tags span{font:700 .74rem/1.2 var(--pixel);padding:.25rem .5rem;background:var(--gold-dim);border:2px solid rgba(255,207,63,.4);color:var(--gold)}
+.lum-flow{padding:1.3rem 1.4rem;border-top:6px solid var(--amethyst)}
+.lum-flow ol{list-style:none;margin:0;padding:0;counter-reset:f;display:grid;gap:.5rem}
+.lum-flow li{counter-increment:f;position:relative;padding-left:2.4rem;font-size:.93rem}
+.lum-flow li::before{content:counter(f);position:absolute;left:0;top:.05rem;width:1.7rem;height:1.7rem;display:grid;place-items:center;font:700 .95rem/1 var(--pixel);color:#1a1030;background:var(--amethyst);border:2px solid #0c0f19}
+.lum-h{font:700 1.5rem/1.2 var(--pixel);margin:0 0 1rem;color:var(--parch)}
+.lum-know{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.lum-know .k{padding:1rem 1.1rem;border-left:6px solid var(--k)}
+.lum-know h4{margin:0 0 .3rem;font:700 1.08rem/1.2 var(--pixel);color:var(--k)}
+.lum-know p{margin:0;font-size:.9rem}
+.lum-wont{margin:1rem 0 2.4rem}
+.lum-hw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1rem;margin-bottom:2.4rem;align-items:start}
+.lum-specs{display:grid;gap:.7rem}
+.lum-specs .fact{background:var(--stone-2);border-color:#0c0f19}
+.lum-limits{padding:1.2rem 1.3rem}
+.lum-limits h4{margin:0 0 .7rem;font:700 1.1rem/1.2 var(--pixel);color:var(--gold)}
+.lum-limits .table-wrap{border:0;margin:0}
+.lum-limits table{width:100%;border-collapse:collapse;font-size:.9rem}
+.lum-limits th{text-align:left;font:700 .85rem/1.2 var(--pixel);color:var(--parch);padding:.45rem .6rem;border-bottom:2px solid var(--edge)}
+.lum-limits td{vertical-align:top;padding:.55rem .6rem;border-bottom:1px solid var(--stone-3)}
+.lum-limits td:first-child{width:52%}
+.lum-time{list-style:none;margin:0 0 1rem;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.lum-time li{position:relative;padding:1rem 1.1rem;background:rgba(0,0,0,.22);border:2px solid #0c0f19;border-top:4px solid var(--grass);font-size:.9rem}
+.lum-time b{display:block;color:var(--parch);margin-bottom:.2rem}
+.lum-time .d{font:700 .74rem/1 var(--pixel);letter-spacing:.1em;text-transform:uppercase;color:var(--grass)}
+@media (max-width:1000px){.lum-intro,.lum-hw{grid-template-columns:1fr}.lum-know,.lum-time{grid-template-columns:repeat(2,1fr)}.lum-specs{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.lum-know,.lum-time,.lum-specs{grid-template-columns:1fr}.lum-who{flex-direction:column}.lum-limits td:first-child{width:auto}
+  .lum-limits thead{display:none}.lum-limits tr{display:block;border-bottom:2px solid var(--edge);padding:.3rem 0}.lum-limits td{display:block;border:0;padding:.3rem .2rem}}
+@media (prefers-reduced-motion:reduce){.lum-face{animation:none}}
 @media (max-width:1000px){.classes{grid-template-columns:repeat(2,1fr)}.cls-detail dl{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:860px){
   .hero-grid,.parts,.grid3{grid-template-columns:1fr}
@@ -235,16 +274,16 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
 <!-- /SITE:HEAD -->
 </head>
 <body>
-<!-- SITE:TOP --><header class="topbar"><div class="wrap"><a class="brand" href="../index.html"><span class="block" aria-hidden="true"></span>The Grey Plague</a><nav class="navlinks" aria-label="Site"><a class="nav" href="../index.html#classes">Classes</a><a class="nav" href="../index.html#parts">The four parts</a><a class="nav" href="../01-visualize/overview.html">Overview</a><a class="nav" href="../02-document/guide.html">Guide</a><a class="nav" href="../04-prove/changelog.html">Changelog</a><a class="nav" href="../build-notes.html">Build notes</a><a class="nav" href="../tool-log.html">Tool log</a></nav></div></header><!-- /SITE:TOP -->
+<!-- SITE:TOP --><header class="topbar"><div class="wrap"><a class="brand" href="../index.html"><span class="block" aria-hidden="true"></span>The Grey Plague</a><nav class="navlinks" aria-label="Site"><a class="nav" href="../index.html#classes">Classes</a><a class="nav" href="../index.html#lumina">Lumina</a><a class="nav" href="../index.html#parts">The four parts</a><a class="nav" href="../01-visualize/overview.html">Overview</a><a class="nav" href="../02-document/guide.html">Guide</a><a class="nav" href="../04-prove/changelog.html">Changelog</a><a class="nav" href="../build-notes.html">Build notes</a><a class="nav" href="../tool-log.html">Tool log</a></nav></div></header><!-- /SITE:TOP -->
 <header class="doc-head"><div class="wrap narrow">
   <div class="crumbs"><a href="../index.html">Handoff</a> / Part 4 · Prove</div>
   <h1>Updating the changelog</h1>
   <a class="small" href="changelog-update-prompt.md">View the Markdown source</a>
 </div></header>
 <main class="doc"><div class="wrap narrow">
-<h1>Updating the changelog</h1>
+<h1 id="updating-the-changelog">Updating the changelog</h1>
 <p>Use this to add new entries to <a href="changelog.html">changelog.md</a> after more work lands in the game repo.</p>
-<h2>1. Get the new commits</h2>
+<h2 id="1-get-the-new-commits">1. Get the new commits</h2>
 <p>From a clone of <code>JWebster019/RPG-Minecraft</code>:</p>
 <pre><code class="language-bash">git fetch --all
 # every non-merge commit on any branch since the last changelog date
@@ -254,7 +293,7 @@ gh api &quot;repos/JWebster019/RPG-Minecraft/pulls?state=all&amp;per_page=100&qu
   --jq '.[] | &quot;#\(.number) \(.state) \(.title) (\(.head.ref))&quot;'
 </code></pre>
 <p>Change <code>--since</code> to the date of the newest section in the changelog.</p>
-<h2>2. Prompt</h2>
+<h2 id="2-prompt">2. Prompt</h2>
 <p>Paste the output from step 1 into an AI assistant along with this prompt:</p>
 <blockquote>
 <p>Here is the git log (date, short hash, subject) and PR list for the RPG-Minecraft repo since [DATE]. Draft a new dated section for our changelog in the same format as the existing one: <strong>Added</strong>, <strong>Improved</strong>, <strong>Fixed</strong>, then update <strong>Known issues</strong>.
@@ -263,7 +302,7 @@ gh api &quot;repos/JWebster019/RPG-Minecraft/pulls?state=all&amp;per_page=100&qu
 - Only use what the log says. If a subject is ambiguous, write the bullet with "(check)" at the end instead of guessing.
 - Under Known issues, remove items that a commit clearly fixed and cite that commit.</p>
 </blockquote>
-<h2>3. Human check</h2>
+<h2 id="3-human-check">3. Human check</h2>
 <ul>
 <li>Open each commit marked "(check)" and fix or drop the bullet.</li>
 <li>Confirm that anything listed as Fixed was actually tested in game.</li>

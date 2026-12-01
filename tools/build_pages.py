@@ -36,6 +36,7 @@ SITE_PAGES = ["index.html", "01-visualize/overview.html", "02-document/guide.htm
 
 NAV = [
     ("index.html#classes", "Classes"),
+    ("index.html#lumina", "Lumina"),
     ("index.html#parts", "The four parts"),
     ("01-visualize/overview.html", "Overview"),
     ("02-document/guide.html", "Guide"),
@@ -75,7 +76,7 @@ def foot(page):
 
 def render(md_path, title, crumb):
     text = open(os.path.join(ROOT, md_path), encoding="utf-8").read()
-    body = markdown.markdown(text, extensions=["tables", "fenced_code", "sane_lists"])
+    body = markdown.markdown(text, extensions=["tables", "fenced_code", "sane_lists", "toc"])
     body = re.sub(r'href="(?!https?:)([^"#]+)\.md(#[^"]*)?"', lambda m: f'href="{m.group(1)}.html{m.group(2) or ""}"', body)
     body = body.replace("<table>", '<div class="table-wrap"><table>').replace("</table>", "</table></div>")
     prefix = "../" * md_path.count("/")

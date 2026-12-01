@@ -222,6 +222,45 @@ footer.site::before{content:"";display:block;height:28px;margin-bottom:2.2rem;
   background:linear-gradient(90deg,rgba(0,0,0,.14) 50%,transparent 50%) 0 0/32px 100%,linear-gradient(var(--grass) 0 8px,var(--grass-dark) 8px 11px,var(--dirt) 11px)}
 footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
 
+/* Lumina */
+.band-lumina{background:radial-gradient(ellipse at 85% 0%,rgba(255,207,63,.10),transparent 55%),linear-gradient(180deg,rgba(183,123,255,.06),transparent 60%)}
+.lum-intro{display:grid;grid-template-columns:1.05fr 1fr;gap:1rem;margin-bottom:2.2rem}
+.lum-who{display:flex;gap:1.2rem;padding:1.3rem 1.4rem;border-top:6px solid var(--gold)}
+.lum-who h3,.lum-flow h3{margin:0 0 .4rem}
+.lum-who p{margin:.3rem 0 .6rem}
+.lum-face{flex:none;width:88px;height:88px;display:grid;place-items:center;background:radial-gradient(circle,rgba(255,207,63,.35),rgba(0,0,0,.35) 70%);border:3px solid #0c0f19;animation:glow 3s ease-in-out infinite}
+.lum-face svg{image-rendering:pixelated}
+@keyframes glow{50%{box-shadow:0 0 22px rgba(255,207,63,.45)}}
+.lum-tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.lum-tags span{font:700 .74rem/1.2 var(--pixel);padding:.25rem .5rem;background:var(--gold-dim);border:2px solid rgba(255,207,63,.4);color:var(--gold)}
+.lum-flow{padding:1.3rem 1.4rem;border-top:6px solid var(--amethyst)}
+.lum-flow ol{list-style:none;margin:0;padding:0;counter-reset:f;display:grid;gap:.5rem}
+.lum-flow li{counter-increment:f;position:relative;padding-left:2.4rem;font-size:.93rem}
+.lum-flow li::before{content:counter(f);position:absolute;left:0;top:.05rem;width:1.7rem;height:1.7rem;display:grid;place-items:center;font:700 .95rem/1 var(--pixel);color:#1a1030;background:var(--amethyst);border:2px solid #0c0f19}
+.lum-h{font:700 1.5rem/1.2 var(--pixel);margin:0 0 1rem;color:var(--parch)}
+.lum-know{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.lum-know .k{padding:1rem 1.1rem;border-left:6px solid var(--k)}
+.lum-know h4{margin:0 0 .3rem;font:700 1.08rem/1.2 var(--pixel);color:var(--k)}
+.lum-know p{margin:0;font-size:.9rem}
+.lum-wont{margin:1rem 0 2.4rem}
+.lum-hw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1rem;margin-bottom:2.4rem;align-items:start}
+.lum-specs{display:grid;gap:.7rem}
+.lum-specs .fact{background:var(--stone-2);border-color:#0c0f19}
+.lum-limits{padding:1.2rem 1.3rem}
+.lum-limits h4{margin:0 0 .7rem;font:700 1.1rem/1.2 var(--pixel);color:var(--gold)}
+.lum-limits .table-wrap{border:0;margin:0}
+.lum-limits table{width:100%;border-collapse:collapse;font-size:.9rem}
+.lum-limits th{text-align:left;font:700 .85rem/1.2 var(--pixel);color:var(--parch);padding:.45rem .6rem;border-bottom:2px solid var(--edge)}
+.lum-limits td{vertical-align:top;padding:.55rem .6rem;border-bottom:1px solid var(--stone-3)}
+.lum-limits td:first-child{width:52%}
+.lum-time{list-style:none;margin:0 0 1rem;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.lum-time li{position:relative;padding:1rem 1.1rem;background:rgba(0,0,0,.22);border:2px solid #0c0f19;border-top:4px solid var(--grass);font-size:.9rem}
+.lum-time b{display:block;color:var(--parch);margin-bottom:.2rem}
+.lum-time .d{font:700 .74rem/1 var(--pixel);letter-spacing:.1em;text-transform:uppercase;color:var(--grass)}
+@media (max-width:1000px){.lum-intro,.lum-hw{grid-template-columns:1fr}.lum-know,.lum-time{grid-template-columns:repeat(2,1fr)}.lum-specs{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.lum-know,.lum-time,.lum-specs{grid-template-columns:1fr}.lum-who{flex-direction:column}.lum-limits td:first-child{width:auto}
+  .lum-limits thead{display:none}.lum-limits tr{display:block;border-bottom:2px solid var(--edge);padding:.3rem 0}.lum-limits td{display:block;border:0;padding:.3rem .2rem}}
+@media (prefers-reduced-motion:reduce){.lum-face{animation:none}}
 @media (max-width:1000px){.classes{grid-template-columns:repeat(2,1fr)}.cls-detail dl{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:860px){
   .hero-grid,.parts,.grid3{grid-template-columns:1fr}
@@ -235,19 +274,19 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
 <!-- /SITE:HEAD -->
 </head>
 <body>
-<!-- SITE:TOP --><header class="topbar"><div class="wrap"><a class="brand" href="../index.html"><span class="block" aria-hidden="true"></span>The Grey Plague</a><nav class="navlinks" aria-label="Site"><a class="nav" href="../index.html#classes">Classes</a><a class="nav" href="../index.html#parts">The four parts</a><a class="nav" href="../01-visualize/overview.html">Overview</a><a class="nav" href="../02-document/guide.html">Guide</a><a class="nav" href="../04-prove/changelog.html" aria-current="page">Changelog</a><a class="nav" href="../build-notes.html">Build notes</a><a class="nav" href="../tool-log.html">Tool log</a></nav></div></header><!-- /SITE:TOP -->
+<!-- SITE:TOP --><header class="topbar"><div class="wrap"><a class="brand" href="../index.html"><span class="block" aria-hidden="true"></span>The Grey Plague</a><nav class="navlinks" aria-label="Site"><a class="nav" href="../index.html#classes">Classes</a><a class="nav" href="../index.html#lumina">Lumina</a><a class="nav" href="../index.html#parts">The four parts</a><a class="nav" href="../01-visualize/overview.html">Overview</a><a class="nav" href="../02-document/guide.html">Guide</a><a class="nav" href="../04-prove/changelog.html" aria-current="page">Changelog</a><a class="nav" href="../build-notes.html">Build notes</a><a class="nav" href="../tool-log.html">Tool log</a></nav></div></header><!-- /SITE:TOP -->
 <header class="doc-head"><div class="wrap narrow">
   <div class="crumbs"><a href="../index.html">Handoff</a> / Part 4 · Prove</div>
   <h1>Changelog</h1>
   <a class="small" href="changelog.md">View the Markdown source</a>
 </div></header>
 <main class="doc"><div class="wrap narrow">
-<h1>Changelog</h1>
+<h1 id="changelog">Changelog</h1>
 <p>Every entry below comes from the git history of the game repository, JWebster019/RPG-Minecraft (private; ask Jack for access). Each one cites a commit hash or pull request.</p>
 <p><strong>How to read this.</strong> The project has no version tags, so entries are grouped by date. <code>main</code> holds the work up to Oct 29 (PRs #1–#8). Everything from Nov 4 onward sits in open pull requests (#9–#16) that build on each other. That work is already running on the live server, which was deployed from those branches. Generated Dec 1, 2026 from all branches. See <a href="changelog-update-prompt.html">changelog-update-prompt.md</a> to add new entries.</p>
 <hr />
-<h2>Late November: the full story (Nov 19 – Nov 30)</h2>
-<h3>Added</h3>
+<h2 id="late-november-the-full-story-nov-19-nov-30">Late November: the full story (Nov 19 – Nov 30)</h2>
+<h3 id="added">Added</h3>
 <ul>
 <li><strong>The Reveal and the ending</strong>: the Mire, the ledger, the truce, Vane Manor, the epilogue and a shared estate for every finisher. Also adds Brindle villagers' reactions and test shortcuts. <code>2eec3c1</code> (Nov 29, PR #13)</li>
 <li><strong>rpg_keys</strong> client mod: sets the pack's key layout so nothing clashes (R wheel, Q cast, V wallet, G journal, K tree). <code>c4ca1a9</code> (Nov 29)</li>
@@ -258,7 +297,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
 <li><strong>Brindle after dawn</strong>: Lauren's lines, the chained villager Odo, and NPCs who come and go with the story. <code>17c7570</code> (Nov 19)</li>
 <li><strong>Quill's notebook</strong>, a book on the archive desk for the Mage task. <code>cb260c6</code> (Nov 23)</li>
 </ul>
-<h3>Improved</h3>
+<h3 id="improved">Improved</h3>
 <ul>
 <li><strong>Faction camps</strong> stand closer together on a cleared meadow, and the Merciful take the higher ground. <code>21fa946</code>, <code>3fdfc5f</code> (Nov 30, PR #16)</li>
 <li><strong>Trainer tasks</strong> tell you in chat to go back to the trainer once a task is done. <code>b71b740</code> (Nov 24)</li>
@@ -266,7 +305,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
 <li><strong>Test shortcuts and <code>reset_me</code></strong> now set the quest book to match, using hidden helper quests. <code>2b6779c</code>, <code>7e56e91</code> (Nov 29)</li>
 <li><strong>Marigold's night line</strong> matches the night: dawn only comes once every wave is down. <code>73a6536</code> (Nov 23)</li>
 </ul>
-<h3>Fixed</h3>
+<h3 id="fixed">Fixed</h3>
 <ul>
 <li><strong>The Merciful trial</strong> needs a real cure again after a reset, because the Zombie Doctor advancement is now revoked. <code>2271483</code> (Nov 30)</li>
 <li><strong>Reveal books</strong> (the deed and the ledger) failed to load because of unescaped backslashes. <code>71c1d0c</code> (Nov 29)</li>
@@ -275,8 +314,8 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
 <li><strong>The cast key is Q</strong>, so the wallet keeps V. <code>48f5a4e</code> (Nov 23)</li>
 </ul>
 <hr />
-<h2>Mid November: systems (Nov 8 – Nov 13)</h2>
-<h3>Added</h3>
+<h2 id="mid-november-systems-nov-8-nov-13">Mid November: systems (Nov 8 – Nov 13)</h2>
+<h3 id="added_1">Added</h3>
 <ul>
 <li><strong>Lumina, the AI companion</strong> (<code>rpg_guide</code> mod): a journal screen (G), answers from a local Ollama model, and awareness of the player's real class, spells, mana and gear. <code>5c3ed86</code> → <code>d2d644f</code> (Nov 9–10, PR #12)</li>
 <li><strong>Story-reactive dialogue</strong>: every NPC follows the player's place in the story. <code>065b6c1</code> (Nov 9, PR #13)</li>
@@ -285,13 +324,13 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
 <li><strong>Waystone travel costs coins instead of XP</strong> (<code>rpg_travel</code> mod). <code>1cc1011</code> (Nov 10, PR #14)</li>
 <li><strong>Class trees v2</strong>: 49-node trees, class spell books, passives and paid resets. <code>7215bf5</code> (Nov 10, PR #15)</li>
 </ul>
-<h3>Improved</h3>
+<h3 id="improved_1">Improved</h3>
 <ul>
 <li><strong>Lumina</strong> loads the model when a player joins and keeps it warm. <code>6e34da2</code> (Nov 10)</li>
 <li><strong>Lumina</strong> gets real mod knowledge: the mod list, recipes and better notes. <code>b2488c5</code> (Nov 10)</li>
 <li><strong>General Store</strong> catalog trimmed (return scroll, bed and bucket dropped; arrow stacks added). <code>559a48a</code> (Nov 9)</li>
 </ul>
-<h3>Fixed</h3>
+<h3 id="fixed_1">Fixed</h3>
 <ul>
 <li><strong>Lumina</strong> no longer guesses keybinds: guessed keys are dropped from her answers in code. <code>9bd6e30</code> (Nov 9)</li>
 <li><strong>Lumina</strong> reaches the local AI model and shows the real connection error. <code>597504d</code> (Nov 9)</li>
@@ -299,26 +338,26 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
 <li><strong>Coin and Purse</strong> uses the server's reassigned quest IDs. <code>f03bfdd</code> (Nov 8)</li>
 </ul>
 <hr />
-<h2>Early November: multiplayer (Nov 4 – Nov 6)</h2>
-<h3>Added</h3>
+<h2 id="early-november-multiplayer-nov-4-nov-6">Early November: multiplayer (Nov 4 – Nov 6)</h2>
+<h3 id="added_2">Added</h3>
 <ul>
 <li><strong>Multiplayer rules</strong>: adventure mode in Brindle, a shared night, a regrowing field, and per-player resets. <code>b71826b</code> (Nov 4, PR #9)</li>
 <li><strong>Painted skins</strong> for all 13 story NPCs. <code>84adf29</code> (Nov 6, PR #10)</li>
 <li><strong>Quest Compass</strong> to the next area. Faction camps leave once nobody needs them. <code>178ded0</code> (Nov 6)</li>
 </ul>
-<h3>Improved</h3>
+<h3 id="improved_2">Improved</h3>
 <ul>
 <li><strong>The Night It Hits</strong>: the next wave comes as soon as the last one falls. <code>820af66</code> (Nov 5)</li>
 <li><strong>Ranger</strong> gets an Infinity longbow and a quiver that never runs dry. <code>48aaa7c</code> (Nov 5)</li>
 </ul>
-<h3>Fixed</h3>
+<h3 id="fixed_2">Fixed</h3>
 <ul>
 <li><strong>Kill counts</strong> no longer get stuck in multiplayer for Marigold's Vermin and The Night It Hits. <code>42b4b08</code> (Nov 5)</li>
 <li><strong>Bram's field</strong> replants itself, and Odo takes back coal and sticks. <code>0df1363</code> (Nov 5)</li>
 </ul>
 <hr />
-<h2>October: foundations (Oct 11 – Oct 29), merged to <code>main</code></h2>
-<h3>Added</h3>
+<h2 id="october-foundations-oct-11-oct-29-merged-to-main">October: foundations (Oct 11 – Oct 29), merged to <code>main</code></h2>
+<h3 id="added_3">Added</h3>
 <ul>
 <li><strong>Base pack</strong>: NeoForge 1.21.1 with the core mods, the setup guide and the <code>rpg-template</code> world. <code>fdc6650</code>, <code>ea9fb2a</code>, <code>06be727</code> (Oct 11)</li>
 <li><strong>Mod log</strong>. <code>8839528</code> (Oct 12, PR #1)</li>
@@ -331,14 +370,14 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
 <li><strong>Brindle villagers you can talk to</strong>, and a waystone to find. <code>918a782</code> (Oct 29)</li>
 <li><strong>Quest art as an always-on mod</strong> instead of a resource pack. <code>9707528</code> (Oct 28, PR #8)</li>
 </ul>
-<h3>Improved</h3>
+<h3 id="improved_3">Improved</h3>
 <ul>
 <li><strong>Players stay in Brindle until they join a faction</strong>; the faction camps recruit them. <code>870feaa</code> (Oct 22, PR #7)</li>
 <li><strong>Brindle tutorial</strong> says where everything is and hands over what's needed. <code>d53f4de</code> (Oct 29)</li>
 <li><strong>Casters start with spells.</strong> <code>eb793c5</code>, <code>90819ed</code> (Oct 29)</li>
 <li><strong>Quest rewards</strong> are paid in gold instead of emeralds. <code>689de44</code> (Oct 17)</li>
 </ul>
-<h3>Fixed</h3>
+<h3 id="fixed_3">Fixed</h3>
 <ul>
 <li><strong>Class Path quests</strong> use FTB Quests' gamestage task type. <code>b41acc8</code> (Oct 22)</li>
 <li><strong>The other class Paths</strong> hide once one is completed. <code>fb9253e</code> (Oct 22)</li>
@@ -347,7 +386,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
 <li><strong>Sodium pinned to 0.6.x</strong> after a crash with Iris 1.8.12. <code>69d25c7</code> (Oct 12)</li>
 </ul>
 <hr />
-<h2>Known issues (as of Dec 1, 2026)</h2>
+<h2 id="known-issues-as-of-dec-1-2026">Known issues (as of Dec 1, 2026)</h2>
 <ul>
 <li><strong>Queen Elsabet</strong> stands at a temporary spot for the final audience, until the throne-room coordinates are set. (Source: PR #13 notes, Nov 29)</li>
 <li><strong>Old quest progress can block "Choose Your Side"</strong> for players who finished it before the quest reset existed. Fix: <code>/ftbquests change_progress &lt;name&gt; reset 1C53F7DEBA2C87D5</code>. (Source: playtest, Nov 29)</li>
