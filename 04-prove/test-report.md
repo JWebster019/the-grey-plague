@@ -1,6 +1,6 @@
 # Test report
 
-> **Status: plan only.** Nothing has been run yet. The tests will be run by Claude operating the real game client on Jack's desktop (computer use), connected to the live server. Results, versions and evidence get filled in when they run.
+> **Status: workflows are planned; the before/after pair has its "before" image.** Nothing has been run yet. The tests will be run by Claude operating the real game client on Jack's desktop (computer use), connected to the live server. Results, versions and evidence get filled in when they run.
 
 ## Environment (fill in at run time)
 - Client: CurseForge "RPG Template" instance, Minecraft Java 1.21.1, NeoForge ___
@@ -35,14 +35,22 @@
 
 ---
 
-## Before/after comparison
+## Before/after comparison: story character skins (Easy NPC)
 
-**Candidate (needs Jack's OK):** the fix "reset_me: revoke the Zombie Doctor advancement" (`2271483`, Nov 30).
-- **Before:** after a reset, the Merciful trial completes on its own, with no real cure, for a player who already earned the advancement.
-- **After:** same steps with the fix deployed. The trial waits for a real cure.
-- The fix isn't on the server yet (per Nov 29 notes), so the "before" can be captured now and the "after" right after deploying it. Same account, same steps.
+**The problem:** story characters such as Herald Tobin use custom painted skins. The server only sends the *name* of a skin, not the image, so a player whose game didn't have the image file saw a magenta and black placeholder instead.
 
-**Alternative if that's too risky:** compare Waystone travel under two price settings, or the faction camps before and after the Nov 30 move, using matched screenshots from the same spot.
+**The fix:** the skin images were packed into our client mod (`rpg_assets`, PR #10, Nov 6). On Nov 8 the server also began sending them as a **required server resource pack**, so every player gets them automatically on joining.
+
+| | Before | After |
+|---|---|---|
+| Evidence | ![Herald Tobin shown as a magenta and black placeholder](evidence/before-tobin-missing-skin.png) | ![Herald Tobin with his painted skin](evidence/after-tobin-skin.png) |
+| What it shows | Tobin's name tag above a magenta and black block: the skin image is missing | Same character, same spot, painted skin visible *(screenshot to add)* |
+| Captured | Phone photo of the screen, date ___ (Jack to confirm). The Windows taskbar is cropped out; the image is otherwise unedited. | ___ |
+| Conditions | Client without the skin files | Current modpack + rpg_assets 1.0.0, server resource pack accepted |
+
+**How to capture the "after" so the pair matches:** stand in front of Tobin at the same distance and angle as the "before" shot, with the HUD on, and press F2.
+
+**Result:** _Pass/fail to fill in once the "after" screenshot is in._ If the "before" photo was taken when the bug happened, it's contemporaneous evidence. If it was recreated later, label it retrospective.
 
 ## Remaining failures and limits
 _Fill in after the runs._
