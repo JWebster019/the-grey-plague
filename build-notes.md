@@ -25,6 +25,7 @@ Player's PC ──▶ public playit.gg address ──▶ playit.gg relay ──�
 - New players ask Jack or Lauren to be added, and admins add them from inside the game.
 - The server only accepts **genuine Minecraft accounts**: it runs in online mode, so Microsoft verifies every login.
 - Admin (operator) rights go only to a small trusted group.
+- *Whitelist, enforced whitelist and online mode were confirmed on the live server on Dec 1, 2026.*
 
 ### 4. Data stays on the laptop
 - **Lumina** runs on a local AI model (Ollama) on the server laptop. Player questions are answered there and aren't sent to an outside AI service. While Lumina is being tuned, her conversations are logged on the laptop for debugging. That logging will be switched off afterwards.
