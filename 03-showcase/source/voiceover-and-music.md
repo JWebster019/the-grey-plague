@@ -52,9 +52,25 @@ Instrumental fantasy adventure theme, warm and hopeful with a hint of danger. Pl
 
 Suno blocks artist names in prompts, so describe the sound instead, as above.
 
+## Recorded lines (Dec 1)
+
+The seven lines are in [`audio/`](audio/). Total speech is 42.5 seconds, and every line fits its scene slot.
+
+| File | Length | Slot |
+|---|---|---|
+| vo-1a | 4.6 s | 6 s |
+| vo-1b | 4.9 s | 6 s |
+| vo-2 | 7.1 s | 12 s |
+| vo-3 | 9.2 s | 12 s |
+| vo-4a | 4.2 s | 8 s |
+| vo-4b | 2.1 s | 4 s |
+| vo-5 | 10.4 s | 12 s |
+
+The two scene 1 lines are about 9 dB quieter than the rest (the soft and ominous reads), so the edit levels every line to the same loudness.
+
 ## Mixing the two
 
 - Keep the voice on top and lower the music by about 10 to 12 dB under each line. Bring it back up in the gaps.
 - Line up the music's big hit with the Scene 5 line "and find out who is really behind the plague".
-- The voice is under 1 minute, so both free plans cover this. Free ElevenLabs output must credit ElevenLabs, so the end credits list "Voice: ElevenLabs (AI)" and "Music: Suno (AI)". The class rules also ask us to label AI-generated material.
+- Voice lines were made on Jack's paid ElevenLabs plan, so no ElevenLabs credit is required. The class rules still ask us to label AI-generated material, so the end credits list "Voice: ElevenLabs (AI)" and "Music: Suno (AI)".
 - Export the files as MP3 or WAV and keep the names above.
