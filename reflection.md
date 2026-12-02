@@ -1,6 +1,6 @@
 # Reflection
 
-> **Draft by Claude from Jack's notes (Dec 1).** Jack: rewrite it in your own voice. Items in [brackets] still need your answer. Current length: about 250 words.
+> **Draft by Claude from Jack's notes (Dec 1).** Jack: rewrite it in your own voice. Jack's answers added Dec 1. Current length: about 295 words.
 
 The next person is a new player joining our server. They own Minecraft, but may never have installed a mod. I wanted the game to work for anyone, whatever their skill level: they should be able to come in and just figure it out. That goal shaped every part of this handoff. The guide starts by explaining what CurseForge is, and every step says what you should see.
 
@@ -8,10 +8,10 @@ We built the game with Claude for nearly all the code and design work, and with 
 
 Fixing things by hand was minimal. The real work was iteration: tweaking changes until they behaved. Three things took the most effort. Quest exceptions had to be reworked so tasks complete automatically instead of needing checkmarks to click. The Easy NPC skins needed manual setup so the server forces them to download as a texture pack. Lumina's journal screen wasn't intuitive at first and took several passes.
 
-Comparing formats, [which was faster to read, the text summary or the visual overview, and what did each leave out?]
+Comparing formats, I preferred the visual overview because I tend to skim. It shows the whole game at a glance, but it leaves out the reasons behind each part. The text summary keeps that detail, though it takes longer to read.
 
 We reused the story map, the git history and gameplay footage across the guide, the video and the overview.
 
-[Still unverified: anything you haven't playtested yet.]
+Some of it is still unverified. A lot of the quest work still needs playtesting, and the AI companion needs more work.
 
-[Which workflow will you keep using, and why?]
+I'll keep using all of these workflows: Claude for the code, a separate thread for each feature, and playtesting with Lauren. The game isn't finished, so this work is ongoing.
