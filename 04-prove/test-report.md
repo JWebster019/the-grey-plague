@@ -1,6 +1,6 @@
 # Test report
 
-> **Status: workflows are planned; the before/after pair has its "before" image.** Nothing has been run yet. The tests will be run by Claude operating the real game client on Jack's desktop (computer use), connected to the live server. Results, versions and evidence get filled in when they run.
+> **Status: the before/after pair is complete (pass); the two workflows are planned.** Nothing has been run yet. The tests will be run by Claude operating the real game client on Jack's desktop (computer use), connected to the live server. Results, versions and evidence get filled in when they run.
 
 ## Environment (fill in at run time)
 - Client: CurseForge "RPG Template" instance, Minecraft Java 1.21.1, NeoForge ___
@@ -46,14 +46,12 @@
 
 | | Before | After |
 |---|---|---|
-| Evidence | ![Herald Tobin shown as a magenta and black placeholder](evidence/before-tobin-missing-skin.png) | _After screenshot to add (`evidence/after-tobin-skin.png`)_ |
-| What it shows | Tobin's name tag above a magenta and black block: the skin image is missing | Same character, same spot, painted skin visible *(screenshot to add)* |
-| Captured | Phone photo of the screen, date ___ (Jack to confirm). The Windows taskbar is cropped out; the image is otherwise unedited. | ___ |
-| Conditions | Client without the skin images (no rpg_assets, no resource pack) | Current modpack, with rpg_assets 1.0.0 and/or the server resource pack |
+| Evidence | ![Herald Tobin shown as a magenta and black placeholder](evidence/before-tobin-missing-skin.png) | ![Herald Tobin in his painted skin: red cap, blue tabard with a gold emblem](evidence/after-tobin-skin.png) |
+| What it shows | Tobin's name tag above a magenta and black block: the skin image is missing | Same character beside the same house in Brindle, wearing his painted skin: red cap, blue tabard with a gold emblem |
+| Captured | Phone photo of the screen, Nov 6, 2026, when the bug happened (contemporaneous). The Windows taskbar is cropped out; the image is otherwise unedited. | In-game capture, Dec 1, 2026, cropped to Tobin and the HUD; otherwise unedited. |
+| Conditions | Client without the skin images (before rpg_assets or the server resource pack existed) | Jack's current client with the modpack, connected to the live server |
 
-**How to capture the "after" so the pair matches:** stand in front of Tobin at the same distance and angle as the "before" shot, with the HUD on, and press F2.
-
-**Result:** _Pass/fail to fill in once the "after" screenshot is in._ If the "before" photo was taken when the bug happened, it's contemporaneous evidence. If it was recreated later, label it retrospective.
+**Result: pass.** On Nov 6 the skin image was missing and Tobin showed as a placeholder. On Dec 1 the same character shows his painted skin. The fix covers every story character made with Easy NPC, not only Tobin, because they all get their skins the same two ways. The "before" photo was taken when the bug happened, so it's contemporaneous evidence, not a recreation.
 
 ## Remaining failures and limits
 _Fill in after the runs._

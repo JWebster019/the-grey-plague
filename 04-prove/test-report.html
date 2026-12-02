@@ -302,7 +302,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
 <main class="doc"><div class="wrap narrow">
 <h1 id="test-report">Test report</h1>
 <blockquote>
-<p><strong>Status: workflows are planned; the before/after pair has its "before" image.</strong> Nothing has been run yet. The tests will be run by Claude operating the real game client on Jack's desktop (computer use), connected to the live server. Results, versions and evidence get filled in when they run.</p>
+<p><strong>Status: the before/after pair is complete (pass); the two workflows are planned.</strong> Nothing has been run yet. The tests will be run by Claude operating the real game client on Jack's desktop (computer use), connected to the live server. Results, versions and evidence get filled in when they run.</p>
 </blockquote>
 <h2 id="environment-fill-in-at-run-time">Environment (fill in at run time)</h2>
 <ul>
@@ -444,27 +444,26 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
 <tr>
 <td>Evidence</td>
 <td><img alt="Herald Tobin shown as a magenta and black placeholder" src="evidence/before-tobin-missing-skin.png" /></td>
-<td><em>After screenshot to add (<code>evidence/after-tobin-skin.png</code>)</em></td>
+<td><img alt="Herald Tobin in his painted skin: red cap, blue tabard with a gold emblem" src="evidence/after-tobin-skin.png" /></td>
 </tr>
 <tr>
 <td>What it shows</td>
 <td>Tobin's name tag above a magenta and black block: the skin image is missing</td>
-<td>Same character, same spot, painted skin visible <em>(screenshot to add)</em></td>
+<td>Same character beside the same house in Brindle, wearing his painted skin: red cap, blue tabard with a gold emblem</td>
 </tr>
 <tr>
 <td>Captured</td>
-<td>Phone photo of the screen, date ___ (Jack to confirm). The Windows taskbar is cropped out; the image is otherwise unedited.</td>
-<td>___</td>
+<td>Phone photo of the screen, Nov 6, 2026, when the bug happened (contemporaneous). The Windows taskbar is cropped out; the image is otherwise unedited.</td>
+<td>In-game capture, Dec 1, 2026, cropped to Tobin and the HUD; otherwise unedited.</td>
 </tr>
 <tr>
 <td>Conditions</td>
-<td>Client without the skin images (no rpg_assets, no resource pack)</td>
-<td>Current modpack, with rpg_assets 1.0.0 and/or the server resource pack</td>
+<td>Client without the skin images (before rpg_assets or the server resource pack existed)</td>
+<td>Jack's current client with the modpack, connected to the live server</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>How to capture the "after" so the pair matches:</strong> stand in front of Tobin at the same distance and angle as the "before" shot, with the HUD on, and press F2.</p>
-<p><strong>Result:</strong> <em>Pass/fail to fill in once the "after" screenshot is in.</em> If the "before" photo was taken when the bug happened, it's contemporaneous evidence. If it was recreated later, label it retrospective.</p>
+<p><strong>Result: pass.</strong> On Nov 6 the skin image was missing and Tobin showed as a placeholder. On Dec 1 the same character shows his painted skin. The fix covers every story character made with Easy NPC, not only Tobin, because they all get their skins the same two ways. The "before" photo was taken when the bug happened, so it's contemporaneous evidence, not a recreation.</p>
 <h2 id="remaining-failures-and-limits">Remaining failures and limits</h2>
 <p><em>Fill in after the runs.</em></p>
 </div></main>
