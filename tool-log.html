@@ -301,7 +301,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
 </div></header>
 <main class="doc"><div class="wrap narrow">
 <h1 id="tool-log">Tool log</h1>
-<p>Everyone and everything that built The Grey Plague, what each was used for, and what we had to correct. The handout asks for at least three tools investigated and at least two used successfully. Below, Claude and Ollama/Qwen3 were used; Llama 3.2 and Qwen3 (thinking build) were investigated and rejected.</p>
+<p>Everyone and everything that built The Grey Plague, what each was used for, and what we had to correct. The handout asks for at least three tools investigated and at least two used successfully. Below, Claude, Ollama/Qwen3, ElevenLabs, Suno and Remotion were used; Llama 3.2 and Qwen3 (thinking build) were investigated and rejected.</p>
 <h2 id="builders">Builders</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -349,6 +349,30 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
 <td>Answers player questions in Lumina's journal (G). Measured about 1.5 s warm, 8 s cold, 38 tokens/s.</td>
 <td>It guessed keybinds even when told not to, so code now drops guessed keys. Its answers ran long and used emoji, so they're limited in the prompt.</td>
 <td>Medium-high. Works offline and free, but a small model can be wrong.</td>
+</tr>
+<tr>
+<td><strong>ElevenLabs</strong> (AI voice)</td>
+<td>Eleven v3 voices, Jack's paid plan</td>
+<td>Web app</td>
+<td>The trailer's narration: seven lines in <a href="03-showcase/source/audio/">03-showcase/source/audio</a>, written from <a href="03-showcase/source/voiceover-and-music.html">the script</a>.</td>
+<td>Jack picked the voices and re-rolled lines until they sounded right. The two opening lines came out about 9 dB quieter, so they were levelled in the mix.</td>
+<td>High. Natural narration without recording ourselves.</td>
+</tr>
+<tr>
+<td><strong>Suno</strong> (AI music)</td>
+<td>Jack's paid plan</td>
+<td>Web app</td>
+<td>The trailer's music, "The Last Music Box", from the prompt in <a href="03-showcase/source/voiceover-and-music.html">the voice-over and music notes</a>.</td>
+<td>The 90-second track was cut by 10 bars on the beat to fit, and its abrupt ending was replaced with a 5-second fade at Jack's request.</td>
+<td>High. One take gave a usable build, drop and hit.</td>
+</tr>
+<tr>
+<td><strong>Remotion</strong> (video in code)</td>
+<td>4.0.548</td>
+<td>npm, in the Claude Code workspace</td>
+<td>Claude laid out the trailer (shots, captions, labels, title and end cards) from <a href="03-showcase/source/edit.json">edit.json</a> and rendered <a href="03-showcase/showcase.mp4">showcase.mp4</a>.</td>
+<td>Shots that caught the pause menu were re-cut, and the HUD crop was adjusted where tooltips showed.</td>
+<td>High. Every cut and caption is in the source, so the video can be rebuilt.</td>
 </tr>
 <tr>
 <td><strong>Llama 3.2 3B</strong> (investigated)</td>
