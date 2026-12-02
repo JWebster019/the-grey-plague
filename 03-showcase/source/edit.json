@@ -1,0 +1,244 @@
+{
+  "_note": "Picture edit for the showcase. Times in seconds. 'at' is video time; 'in' is the time inside the raw clip. Each shot runs until the next shot's 'at'. crop=true zooms past the HUD (hotbar, hearts, minimap). fade = frames of crossfade into this shot.",
+  "fps": 30,
+  "length": 64.0,
+  "shots": [
+    {
+      "at": 0.0,
+      "clip": "w5-npc-dialogue",
+      "in": 2.3,
+      "crop": true
+    },
+    {
+      "at": 3.3,
+      "clip": "p1-brindle-dusk-pan",
+      "in": 5.0,
+      "crop": true,
+      "bright": true,
+      "fade": 12
+    },
+    {
+      "at": 6.8,
+      "clip": "p2-night-attack",
+      "in": 5.6,
+      "crop": true,
+      "zoom": 1.1,
+      "origin": "50% 32%"
+    },
+    {
+      "at": 9.4,
+      "clip": "p2-night-attack",
+      "in": 16.8,
+      "crop": true
+    },
+    {
+      "at": 12.3,
+      "clip": "w1-class-picker",
+      "in": 13.3,
+      "fade": 10,
+      "label": "8 classes"
+    },
+    {
+      "at": 16.6,
+      "clip": "w1-class-picker",
+      "in": 18.5,
+      "label": "8 classes"
+    },
+    {
+      "at": 19.4,
+      "clip": "w2-spell-cast",
+      "in": 9.5,
+      "crop": true,
+      "label": "Spells and skill trees"
+    },
+    {
+      "at": 21.6,
+      "clip": "w2-spell-cast",
+      "in": 14.9,
+      "crop": true,
+      "label": "Spells and skill trees"
+    },
+    {
+      "at": 23.9,
+      "clip": "w3-camps-wide",
+      "in": 2.2,
+      "crop": true,
+      "fade": 10,
+      "label": "2 factions"
+    },
+    {
+      "at": 26.2,
+      "clip": "w4-odo-dawn",
+      "in": 3.0,
+      "crop": true,
+      "label": "The Purifiers",
+      "origin": "50% 58%"
+    },
+    {
+      "at": 28.8,
+      "clip": "w3-camps-wide",
+      "in": 4.6,
+      "crop": true,
+      "label": "The Merciful"
+    },
+    {
+      "at": 31.0,
+      "clip": "w4-odo-dawn",
+      "in": 8.0,
+      "crop": true,
+      "label": "2 factions",
+      "origin": "50% 58%"
+    },
+    {
+      "at": 33.6,
+      "clip": "w3-camps-wide",
+      "in": 6.9,
+      "crop": true,
+      "label": "2 factions"
+    },
+    {
+      "at": 36.8,
+      "clip": "w5-npc-dialogue",
+      "in": 8.9,
+      "fade": 10,
+      "label": "Characters remember you"
+    },
+    {
+      "at": 40.0,
+      "clip": "w6-lumina-question",
+      "in": 2.55,
+      "crop": true
+    },
+    {
+      "at": 41.8,
+      "clip": "w6-lumina-question",
+      "in": 5.8,
+      "label": "Lumina, your AI guide (G)"
+    },
+    {
+      "at": 44.2,
+      "clip": "w6-lumina-question",
+      "in": 15.4,
+      "label": "Lumina, your AI guide (G)"
+    },
+    {
+      "at": 46.9,
+      "clip": "r1-manor-approach",
+      "in": 2.2,
+      "crop": true,
+      "fade": 15
+    },
+    {
+      "at": 54.32,
+      "clip": "p1-brindle-dusk-pan",
+      "in": 15.2,
+      "crop": true,
+      "bright": true,
+      "dim": true,
+      "title": true
+    },
+    {
+      "at": 58.3,
+      "clip": "w5-npc-dialogue",
+      "in": 2.0,
+      "crop": true,
+      "rate": 0.8,
+      "blur": true,
+      "endcard": true,
+      "fade": 15
+    }
+  ],
+  "captions": [
+    [
+      0.4,
+      2.7,
+      "Brindle was a quiet farming village..."
+    ],
+    [
+      3.34,
+      5.1,
+      "...until the grey plague came."
+    ],
+    [
+      6.8,
+      9.67,
+      "Now the sick don't stay in their beds."
+    ],
+    [
+      10.5,
+      11.6,
+      "They rise."
+    ],
+    [
+      12.6,
+      13.7,
+      "Choose your path."
+    ],
+    [
+      14.04,
+      16.6,
+      "Eight classes, from Fighter to Mage,"
+    ],
+    [
+      16.6,
+      19.7,
+      "each with its own skills and spells to master."
+    ],
+    [
+      24.2,
+      25.7,
+      "Then choose a side."
+    ],
+    [
+      26.24,
+      28.4,
+      "The Purifiers would burn the plague out."
+    ],
+    [
+      28.82,
+      30.6,
+      "The Merciful would heal the sick."
+    ],
+    [
+      31.04,
+      33.5,
+      "Both swear they can save the kingdom."
+    ],
+    [
+      37.2,
+      39.6,
+      "Every character remembers what you've done."
+    ],
+    [
+      40.0,
+      41.5,
+      "And when you lose your way..."
+    ],
+    [
+      42.6,
+      44.8,
+      "Lost? Just ask me!",
+      "lumina"
+    ],
+    [
+      47.76,
+      48.75,
+      "Follow the trail,"
+    ],
+    [
+      49.14,
+      50.6,
+      "all the way to the top..."
+    ],
+    [
+      51.13,
+      53.7,
+      "and find out who is really behind the plague."
+    ],
+    [
+      55.93,
+      57.9,
+      "Your story starts in Brindle."
+    ]
+  ]
+}
