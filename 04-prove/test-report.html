@@ -302,15 +302,15 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
 <main class="doc"><div class="wrap narrow">
 <h1 id="test-report">Test report</h1>
 <blockquote>
-<p><strong>Status: the before/after pair is complete (pass); the two workflows are planned.</strong> Nothing has been run yet. The tests will be run by Claude operating the real game client on Jack's desktop (computer use), connected to the live server. Results, versions and evidence get filled in when they run.</p>
+<p><strong>Status: all tests run.</strong> The before/after pair passed on Dec 1. Both workflows ran on Dec 3, 2026. Workflow 1 passed every step. Workflow 2 failed on the first run and passed on a retry: it found a real gap for new players (details below). Claude ran both workflows itself in the Claude desktop app, using computer use to drive the real game client, connected to the live server. Screenshots are the agent's captures, shrunk to half size.</p>
 </blockquote>
-<h2 id="environment-fill-in-at-run-time">Environment (fill in at run time)</h2>
+<h2 id="environment">Environment</h2>
 <ul>
-<li>Client: CurseForge "RPG Template" instance, Minecraft Java 1.21.1, NeoForge ___</li>
+<li>Client: CurseForge "RPG Template" instance, Minecraft Java 1.21.1, NeoForge 21.1.259 (37 mods)</li>
 <li>Client mods: rpg_guide 0.2.0, rpg_assets 1.0.0, rpg_keys 1.0.0</li>
-<li>Server: the server laptop, NeoForge 21.1.259, deployed from branch <code>claude/project-thread-m1fo4t</code> (game repo commit ___)</li>
-<li>Test account: ___ (fresh progress, reset with <code>rpg:dev/reset_me</code>)</li>
-<li>Date/time: ___</li>
+<li>Server: the server laptop, NeoForge 21.1.259, deployed from branch <code>claude/project-thread-m1fo4t</code>. Its newest dialogue build is commit <code>3fdfc5f</code>, from Nov 30.</li>
+<li>Test machine and account: teammate Lauren's PC and her operator account, laurendian1, with her approval. Her progress was reset with <code>rpg:dev/reset_me</code> for Workflow 1.</li>
+<li>Date and time: Dec 3, 2026, 2:32 to 3:02 PM Central</li>
 </ul>
 <hr />
 <h2 id="workflow-1-a-new-player-joins-and-starts-the-story">Workflow 1: a new player joins and starts the story</h2>
@@ -329,54 +329,55 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
 <tbody>
 <tr>
 <td>1</td>
-<td>Launch RPG Template from CurseForge</td>
+<td>Reset the account (<code>/function rpg:dev/reset_me</code>), quit, and look at the title screen</td>
 <td>Main menu loads, no missing-mod screen</td>
-<td></td>
-<td></td>
-<td></td>
+<td>Reset confirmed in chat. The title screen shows Minecraft 1.21.1 and NeoForge 21.1.259 (37 mods), with no missing-mod screen</td>
+<td>Pass</td>
+<td><a href="evidence/run-2026-12-03/J1-1-menu.jpg">J1-1</a></td>
 </tr>
 <tr>
 <td>2</td>
 <td>Multiplayer → join the server address</td>
 <td>Resource pack prompt, then you spawn in Brindle</td>
-<td></td>
-<td></td>
-<td></td>
+<td>The pack had been accepted before, so it loaded without a prompt. Spawned in Brindle next to Herald Tobin, holding only the quest book</td>
+<td>Pass</td>
+<td><a href="evidence/run-2026-12-03/J1-2-spawn.jpg">J1-2</a></td>
 </tr>
 <tr>
 <td>3</td>
 <td>Open the quest book (button in the inventory screen)</td>
 <td>Welcome quest visible</td>
-<td></td>
-<td></td>
-<td></td>
+<td>FTB Quests opened with the first quest, "Answer the Summons" ("A new arrival."), highlighted and the rest locked</td>
+<td>Pass</td>
+<td><a href="evidence/run-2026-12-03/J1-3-quests.jpg">J1-3</a></td>
 </tr>
 <tr>
 <td>4</td>
 <td>Talk to Herald Tobin</td>
 <td>Dialogue opens, first quest moves on</td>
-<td></td>
-<td></td>
-<td></td>
+<td>"Welcome to Brindle, laurendian1! Herald Tobin, at your service..." Clicking "I've come to answer the Queen's call." showed the toast "Quest completed! Answer the Summons"</td>
+<td>Pass</td>
+<td><a href="evidence/run-2026-12-03/J1-4-tobin.jpg">J1-4</a>, <a href="evidence/run-2026-12-03/J1-4b-quest-completed.jpg">toast</a></td>
 </tr>
 <tr>
 <td>5</td>
 <td>Press K, pick a class</td>
 <td>Class tree opens, starter kit given, Path quest completes</td>
-<td></td>
-<td></td>
-<td></td>
+<td>8 classes and 1 point shown. Picked Mage: "Quest completed! Path of the Mage", a Mage tab appeared, and a leather tunic and 2 healing potions arrived</td>
+<td>Pass</td>
+<td><a href="evidence/run-2026-12-03/J1-5-class.jpg">J1-5</a>, <a href="evidence/run-2026-12-03/J1-5b-starter-kit.jpg">kit</a></td>
 </tr>
 <tr>
 <td>6</td>
-<td>Press G</td>
-<td>Lumina's journal opens and answers a question</td>
-<td></td>
-<td></td>
-<td></td>
+<td>Press G, ask "What should I do next?"</td>
+<td>Lumina's journal opens and answers</td>
+<td>"Next, talk to Herald Tobin by the bridge (x 164, z -580) to ask about the Crown's purse."</td>
+<td>Pass</td>
+<td><a href="evidence/run-2026-12-03/J1-6-lumina.jpg">J1-6</a></td>
 </tr>
 </tbody>
 </table></div>
+<p><img alt="Lumina answers in her journal" src="evidence/run-2026-12-03/J1-6-lumina.jpg" /></p>
 <h2 id="workflow-2-waystone-travel-charges-coins">Workflow 2: waystone travel charges coins</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -394,37 +395,46 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
 <td>1</td>
 <td>Note wallet balance (V)</td>
 <td>Balance shown</td>
-<td></td>
-<td></td>
-<td></td>
+<td>"No wallet equipped to your wallet slot. Cannot open wallet." The account had 440 copper's worth of coins loose in its inventory and no wallet</td>
+<td><strong>Fail</strong></td>
+<td><a href="evidence/run-2026-12-03/J2-1-wallet-before.jpg">J2-1</a>, <a href="evidence/run-2026-12-03/J2-1b-inventory-before.jpg">inventory</a></td>
 </tr>
 <tr>
 <td>2</td>
-<td>Travel between two found waystones</td>
+<td>Travel between two found waystones (Old Mott → Brindle, 1717 blocks)</td>
 <td>Teleport succeeds</td>
-<td></td>
-<td></td>
-<td></td>
+<td>Refused: "You need 3 Blue 9 Green to travel there" (39 copper), even with 440 copper in the inventory</td>
+<td><strong>Fail</strong></td>
+<td><a href="evidence/run-2026-12-03/J2-2-travel-refused-with-coins.jpg">J2-2</a></td>
+</tr>
+<tr>
+<td>2, retry</td>
+<td>Same, after giving a copper wallet, equipping it in the wallet slot and moving the coins in</td>
+<td>Teleport succeeds</td>
+<td>Teleported to Brindle</td>
+<td>Pass</td>
+<td><a href="evidence/run-2026-12-03/J2-1-retry-wallet-before.jpg">wallet before</a></td>
 </tr>
 <tr>
 <td>3</td>
 <td>Check wallet again</td>
-<td>Balance drops by the price in <code>rpg_travel.properties</code> (5 copper + 2 per 100 blocks); XP unchanged</td>
-<td></td>
-<td></td>
-<td></td>
+<td>Balance drops by 5 copper + 2 per 100 blocks; XP unchanged</td>
+<td>440 → 401: <strong>charged 39 = 5 + 2 × 17</strong>. XP level 11 before and after</td>
+<td>Pass</td>
+<td><a href="evidence/run-2026-12-03/J2-3-wallet-after.jpg">J2-3</a></td>
 </tr>
 <tr>
 <td>4</td>
 <td>Try with an empty wallet</td>
 <td>Travel refused with a message</td>
-<td></td>
-<td></td>
-<td></td>
+<td>All coins moved to a chest. Brindle → Old Mott refused with "You need 3 Blue 9 Green to travel there." Coins and wallet put back, chest removed</td>
+<td>Pass</td>
+<td><a href="evidence/run-2026-12-03/J2-4-refused.jpg">J2-4</a></td>
 </tr>
 </tbody>
 </table></div>
-<hr />
+<p>(This client shows coins as rupees: Green = 1 copper, Blue = 10, Red = 100.)</p>
+<p><strong>What the failure means:</strong> coins only count when they're inside a wallet worn in the wallet slot. The price is right, but a new player carrying coins without a wallet can't travel, and the message says how much they need without mentioning the wallet. That's a real gap for this guide's audience. The fix is either a line in the guide ("put your coins in a wallet and wear it") or a clearer refusal message. <strong>Not fixed yet.</strong></p>
 <h2 id="beforeafter-comparison-story-character-skins-easy-npc">Before/after comparison: story character skins (Easy NPC)</h2>
 <p><strong>The problem:</strong> Easy NPC skins aren't built into the server. The server only tells each player's game the <em>name</em> of a character's skin, and the image itself has to come from the player's side. A player who doesn't have the image sees a magenta and black placeholder, as Tobin shows below.</p>
 <p><strong>The fix:</strong> players now get the skin images in one of two ways, so nobody is left with the placeholder:</p>
@@ -465,7 +475,13 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
 </table></div>
 <p><strong>Result: pass.</strong> On Nov 6 the skin image was missing and Tobin showed as a placeholder. On Dec 1 the same character shows his painted skin. The fix covers every story character made with Easy NPC, not only Tobin, because they all get their skins the same two ways. The "before" photo was taken when the bug happened, so it's contemporaneous evidence, not a recreation.</p>
 <h2 id="remaining-failures-and-limits">Remaining failures and limits</h2>
-<p><em>Fill in after the runs.</em></p>
+<ul>
+<li><strong>Travel needs a worn wallet</strong> (Workflow 2). Not fixed yet. The waystone menu also doesn't show the price before you pick a destination.</li>
+<li><strong>The G key has three jobs</strong> in this client: Lumina's journal, Curios and a JourneyMap toggle. The journal still opened during the test.</li>
+<li><strong>Lumina's journal keeps its history</strong> after <code>rpg:dev/reset_me</code>.</li>
+<li><strong>The test harness:</strong> computer-use clicks turned the camera, so the agent bound "use" to H, faced each character with <code>/tp</code> and pressed H. It reset the key afterwards. A player who hasn't sworn to a faction can't leave Brindle, so Workflow 2 ran while the account had a faction tag.</li>
+<li><strong>One machine, one account.</strong> The run used a teammate's PC rather than the main test desktop.</li>
+</ul>
 </div></main>
 <!-- SITE:FOOT --><footer class="site"><div class="wrap"><span>The Grey Plague · class project handoff by Jack and Lauren, Fall 2026. Map: Falcon's Rock by Studio-Winthor. Not affiliated with Mojang or Microsoft.</span><span><a href="../index.html">Handoff home</a> · <a href="https://github.com/JWebster019/the-grey-plague">Repository</a></span></div></footer><!-- /SITE:FOOT -->
 </body>
